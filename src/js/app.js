@@ -1465,9 +1465,28 @@ document.addEventListener('keydown', e => {
   }
 });
 
+
+// Recordar si estamos en escritorio o móvil
+let lastEditorWide = window.innerWidth >= 900;
+
 window.addEventListener('resize', () => {
   autoGrowAll();
-  if (fullEditorCardId) renderFullEditor();
+
+  // Detectar únicamente cambios reales entre móvil y escritorio
+  const isNowWide = window.innerWidth >= 900;
+
+  if (isNowWide !== lastEditorWide) {
+    lastEditorWide = isNowWide;
+
+    // Reconstruir el editor solamente si cambia el modo de pantalla
+    if (fullEditorCardId) {
+      if (!isNowWide && fullEditorMode === 'split') {
+        fullEditorMode = 'edit';
+      }
+
+      renderFullEditor();
+    }
+  }
 });
 
 // ==================== BOOT ====================
