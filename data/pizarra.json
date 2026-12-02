@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T09:49:19.666Z",
+  "updatedAt": "2026-12-02T10:33:31.227Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -17,12 +17,14 @@
         {
           "id": "c_4_p1b",
           "title": "VIAJE FIN DE CURSO",
-          "subtitle": "Formación Oficial del Grupo de Culos"
+          "subtitle": "Formación Oficial del Grupo de Culos",
+          "width": 756
         },
         {
           "id": "c_4_p2",
           "title": "2.ª PARTE · POST-PASCUA",
-          "subtitle": "26 abr - 17 jun 2022"
+          "subtitle": "26 abr - 17 jun 2022",
+          "width": 326
         },
         {
           "id": "c_4_ver",
@@ -40,7 +42,7 @@
           "collapsed": false,
           "foldedSections": {
             "sec_1": false,
-            "sec_2": true
+            "sec_2": false
           }
         },
         {
@@ -97,8 +99,8 @@
           "col": "c_4_p1b",
           "color": "yellow",
           "title": "Cazador de Gatitas",
-          "body": "/* Williams */\nDesde hace tiempo que espero este viaje de fin de curso, a lo largo del curso posiblemente ya he conocido a todos y cada uno de mis compañeros de clase. Entre ellos se encuentran dos chicas que se podría decir que están bastante locas, aunque no deberían ser palabras que salgan de mi boca, ya que sin duda ##Peter## y yo no estamos ni cerca mejor que ellas. \n\nÚltimamente a ##Peter##, la ha dado por denominarse mi maestro, solo hace que hablar de como seducir mujeres y que me va a enseñar a ser un buen \"cazador\". No, por si había alguna duda ##Peter## no tiene pareja y tampoco lo he visto ligar más alla de usar su preciosa carita para atraer a alguna chica, pero bueno no me importa es divertido, además estamos incluso hablando de escribir un libro \"El Cazador de Gatitas\" quien sabe tal vez así no tenga que vender las papeletas para el viaje de fin de curso a mi inocente familia.",
-          "collapsed": true,
+          "body": "/* Williams */\nDesde hace tiempo que espero este viaje de fin de curso, a lo largo del curso posiblemente ya he conocido a todos y cada uno de mis compañeros de clase. Entre estos nuevos conocidos se encuentran dos chicas que se podría decir que están bastante locas, aunque no deberían ser palabras que salgan de mi boca, ya que sin duda ##Peter## y yo no estamos ni cerca mejor que ellas. Se llaman ##Noah## y ##Samara##, desde hace tiempo hablamos de todo a la hora del patio, a veces de romance, otras aprovechamos para criticar a ##Ethan## que también forma parte de este grupo y otras para hablar de gustos amorosos.\n\nAdemás últimamente a ##Peter##, la ha dado por denominarse mi maestro, solo hace que hablar de como seducir mujeres y que me va a enseñar a ser un buen \"cazador\". No, por si había alguna duda ##Peter## no tiene pareja y tampoco lo he visto ligar más allá de usar su preciosa carita para atraer a alguna chica desprevenida (creo que ##Samara## hga sido otra victima ), pero bueno no me importa es divertido. Además últimamente estamos incluso hablando de escribir un libro \"El Cazador de Gatitas\", quien sabe tal vez así no tenga que vender las papeletas para el viaje de fin de curso a mi inocente familia.",
+          "collapsed": false,
           "foldedSections": {
             "sec_1": false
           }
@@ -107,8 +109,8 @@
           "id": "x_7stwrsg",
           "col": "c_4_p1b",
           "color": "blue",
-          "title": "Viaje de Fin de Curso",
-          "body": "/* Evelyn */",
+          "title": "Preparación Viaje de Fin",
+          "body": "/* Evelyn */\n¿?",
           "collapsed": false,
           "foldedSections": {}
         }
