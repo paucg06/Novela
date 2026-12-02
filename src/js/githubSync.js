@@ -1,6 +1,9 @@
 export const DEFAULT_REPO_OWNER = 'paucg06';
 export const DEFAULT_REPO_NAME = 'Novela';
 export const DEFAULT_FILE_PATH = 'data/pizarra.json';
+// Si el repositorio es privado, puedes pegar aqui tu token por defecto.
+// En repositorios publicos GitHub bloquea y revoca tokens subidos al codigo: en ese caso pegalo una vez en la app o via #token=TU_TOKEN.
+export const DEFAULT_GITHUB_TOKEN = '';
 
 const GH_CFG_KEY = 'novela_pv_gh_config_v1';
 
@@ -8,17 +11,17 @@ export function getGitHubConfig() {
   try {
     const raw = localStorage.getItem(GH_CFG_KEY);
     if (!raw) {
-      return { owner: DEFAULT_REPO_OWNER, repo: DEFAULT_REPO_NAME, branch: 'main', token: '' };
+      return { owner: DEFAULT_REPO_OWNER, repo: DEFAULT_REPO_NAME, branch: 'main', token: DEFAULT_GITHUB_TOKEN };
     }
     const parsed = JSON.parse(raw);
     return {
       owner: parsed.owner || DEFAULT_REPO_OWNER,
       repo: parsed.repo || DEFAULT_REPO_NAME,
       branch: parsed.branch || 'main',
-      token: parsed.token || ''
+      token: parsed.token || DEFAULT_GITHUB_TOKEN
     };
   } catch (e) {
-    return { owner: DEFAULT_REPO_OWNER, repo: DEFAULT_REPO_NAME, branch: 'main', token: '' };
+    return { owner: DEFAULT_REPO_OWNER, repo: DEFAULT_REPO_NAME, branch: 'main', token: DEFAULT_GITHUB_TOKEN };
   }
 }
 
@@ -49,6 +52,7 @@ export async function fetchRepoBoard() {
     try {
       const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${DEFAULT_FILE_PATH}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`;
       const res = await fetch(apiUrl, {
+        cache: 'no-store',
         headers: {
           Authorization: `Bearer ${cfg.token}`,
           Accept: 'application/vnd.github+json'
@@ -83,7 +87,7 @@ export async function pushRepoBoard(stateObj) {
 
   let currentSha = null;
   try {
-    const getRes = await fetch(`${endpoint}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`, { headers });
+    const getRes = await fetch(`${endpoint}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`, { cache: 'no-store', headers });
     if (getRes.ok) {
       const meta = await getRes.json();
       currentSha = meta.sha || null;

@@ -226,8 +226,13 @@
         <input id="gh-branch" type="text" class="field-inp" />
       </div>
       <div>
-        <label class="field-label">Token GitHub (guardado solo en este dispositivo)</label>
+        <label class="field-label">Token GitHub (guardado en este dispositivo)</label>
         <input id="gh-token" type="password" placeholder="github_pat_..." class="field-inp" />
+        <p style="margin:6px 0 0;font-size:11px;line-height:1.4;color:var(--text-muted);">
+          Generalo en <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" style="color:#93c5fd;">GitHub Fine-grained tokens</a>:
+          Repository access = Only select (Novela) y Permissions &gt; Contents = Read and write.
+          Una vez guardado aqui, el boton Guardar actualizara directamente <code>data/pizarra.json</code>.
+        </p>
       </div>
       <div class="modal-actions">
         <button type="button" id="gh-save-cfg" class="btn-primary">Guardar configuracion</button>

@@ -551,6 +551,7 @@ function renderFullEditor() {
         <input type="text" id="full-title-inp" value="${esc(card.title)}" placeholder="Titulo..." class="full-title-inp chalk-font" />
       </div>
       <div class="full-controls">
+        <button type="button" id="full-cloud-save" class="full-btn dark">Guardar</button>
         <button type="button" id="full-add-sub" class="full-btn">+ Subtitulo</button>
         <button type="button" data-full-mode="edit" class="full-btn ${mode === 'edit' ? 'active' : ''}">Editar</button>
         <button type="button" data-full-mode="preview" class="full-btn ${mode === 'preview' ? 'active' : ''}">Vista</button>
@@ -581,6 +582,7 @@ function renderFullEditor() {
   `;
 
   document.getElementById('full-back').addEventListener('click', closeFullEditor);
+  document.getElementById('full-cloud-save').addEventListener('click', e => handleCloudSave(e.currentTarget));
   document.getElementById('full-pin').addEventListener('click', () => {
     fullShowColors = !fullShowColors;
     renderFullEditor();
@@ -1319,23 +1321,34 @@ document.getElementById('gh-save-cfg').addEventListener('click', async () => {
   if (cfg.token) await handleCloudSave();
 });
 
-async function handleCloudSave() {
-  const btn = document.getElementById('btn-cloud-save');
-  btn.classList.add('saving');
-  btn.disabled = true;
+async function handleCloudSave(extraBtn = null) {
+  const topBtn = document.getElementById('btn-cloud-save');
+  const btns = [topBtn, extraBtn].filter(Boolean);
+  btns.forEach(b => {
+    b.classList.add('saving');
+    b.disabled = true;
+  });
+  if (extraBtn) extraBtn.textContent = 'Guardando...';
   saveLocal();
 
   const res = await pushRepoBoard(state);
-  btn.classList.remove('saving');
-  btn.disabled = false;
+  btns.forEach(b => {
+    b.classList.remove('saving');
+    b.disabled = false;
+  });
 
   if (res.ok) {
     state.updatedAt = res.updatedAt;
     writeLocalState(state);
     updateSavePill(`Nube ${timeNowStr()}`);
+    if (extraBtn) {
+      extraBtn.textContent = 'Guardado';
+      setTimeout(() => { if (document.body.contains(extraBtn)) extraBtn.textContent = 'Guardar'; }, 1800);
+    }
     return;
   }
 
+  if (extraBtn) extraBtn.textContent = 'Guardar';
   if (res.reason === 'NO_TOKEN') {
     openGhModal('Pega tu Token de GitHub para guardar directamente en el repositorio.');
   } else {
@@ -1343,7 +1356,7 @@ async function handleCloudSave() {
   }
 }
 
-document.getElementById('btn-cloud-save').addEventListener('click', handleCloudSave);
+document.getElementById('btn-cloud-save').addEventListener('click', () => handleCloudSave());
 
 async function syncFromCloud(force = false) {
   const remoteRaw = await fetchRepoBoard();
@@ -1422,7 +1435,23 @@ window.addEventListener('resize', () => {
 });
 
 // ==================== BOOT ====================
+function captureTokenFromHash() {
+  try {
+    const hash = window.location.hash || '';
+    const m = /#(?:.*&)?token=([^&]+)/.exec(hash);
+    if (m && m[1]) {
+      const tok = decodeURIComponent(m[1]).trim();
+      if (tok) {
+        const cfg = getGitHubConfig();
+        saveGitHubConfig({ ...cfg, token: tok });
+      }
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  } catch (e) {}
+}
+
 async function boot() {
+  captureTokenFromHash();
   const local = readLocalState();
   if (local) {
     state = local;
