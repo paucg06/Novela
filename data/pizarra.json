@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T10:44:57.808Z",
+  "updatedAt": "2026-12-02T10:45:27.751Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -206,17 +206,20 @@
         {
           "id": "c_1_p1a",
           "title": "1.ª PARTE · SEP - DIC",
-          "subtitle": "12 sep - 22 dic 2022"
+          "subtitle": "12 sep - 22 dic 2022",
+          "width": 453
         },
         {
           "id": "c_1_nav",
           "title": "NAVIDAD 2022",
-          "subtitle": "23 dic - 6 ene 2023"
+          "subtitle": "23 dic - 6 ene 2023",
+          "width": 528
         },
         {
           "id": "c_1_pre",
           "title": "ENE - 13 FEB 2023",
-          "subtitle": "9 ene - 13 feb"
+          "subtitle": "9 ene - 13 feb",
+          "width": 566
         }
       ],
       "cards": []
