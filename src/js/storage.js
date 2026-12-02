@@ -1,0 +1,132 @@
+export const STORAGE_KEY = 'novela_pv_web_boards_v1';
+export const HISTORY_KEY = 'novela_pv_web_history_v1';
+export const IDB_NAME = 'NovelaPV_WebDB';
+export const IDB_STORE = 'backups';
+
+export const NOTE_COLORS = {
+  yellow: { label: 'Amarillo', bg: '#fde047', fold: '#eab308', pin: '#ef4444' },
+  blue:   { label: 'Azul',     bg: '#7dd3fc', fold: '#0284c7', pin: '#2563eb' },
+  pink:   { label: 'Morado',   bg: '#f0abfc', fold: '#c026d3', pin: '#db2777' },
+  green:  { label: 'Verde',    bg: '#86efac', fold: '#16a34a', pin: '#059669' },
+  orange: { label: 'Naranja',  bg: '#fdba74', fold: '#ea580c', pin: '#dc2626' },
+  coral:  { label: 'Rosa',     bg: '#fda4af', fold: '#e11d48', pin: '#be123c' }
+};
+
+export function uid(p = 'x') {
+  return p + '_' + Math.random().toString(36).slice(2, 9);
+}
+
+export function normalizeCard(c) {
+  let body = c.body || '';
+  let folded = (c.foldedSections && typeof c.foldedSections === 'object') ? { ...c.foldedSections } : {};
+  const legacySub = String(c.subtitle || '').trim();
+
+  if (legacySub) {
+    const trimmedBody = body.replace(/^\n+/, '');
+    body = trimmedBody ? `/* ${legacySub} */\n${trimmedBody}` : `/* ${legacySub} */`;
+    const shifted = {};
+    Object.keys(folded).forEach(k => {
+      const m = /^sec_(\d+)$/.exec(k);
+      if (m) shifted[`sec_${Number(m[1]) + 1}`] = folded[k];
+      else shifted[k] = folded[k];
+    });
+    folded = shifted;
+  }
+
+  return {
+    id: c.id || uid(),
+    col: c.col,
+    color: NOTE_COLORS[c.color] ? c.color : 'yellow',
+    title: c.title || '',
+    body,
+    collapsed: Boolean(c.collapsed),
+    foldedSections: folded
+  };
+}
+
+export function normalizeState(rawState) {
+  if (!rawState || !Array.isArray(rawState.boards) || !rawState.boards.length) return null;
+  const copy = JSON.parse(JSON.stringify(rawState));
+  copy.boards.forEach(b => {
+    b.columns = (b.columns || []).map(col => ({
+      id: col.id,
+      title: col.title || '',
+      subtitle: col.subtitle || '',
+      ...(col.width ? { width: col.width } : {})
+    }));
+    b.cards = (b.cards || []).map(normalizeCard);
+  });
+  return copy;
+}
+
+function openBackupDB() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject(new Error('no-idb'));
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+export async function writeIDB(payload) {
+  try {
+    const db = await openBackupDB();
+    const tx = db.transaction(IDB_STORE, 'readwrite');
+    tx.objectStore(IDB_STORE).put(payload, STORAGE_KEY);
+  } catch (e) {}
+}
+
+export async function readIDB() {
+  try {
+    const db = await openBackupDB();
+    return await new Promise(resolve => {
+      const tx = db.transaction(IDB_STORE, 'readonly');
+      const req = tx.objectStore(IDB_STORE).get(STORAGE_KEY);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => resolve(null);
+    });
+  } catch (e) {
+    return null;
+  }
+}
+
+export function readLocalState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    return normalizeState(JSON.parse(raw));
+  } catch (e) {
+    return null;
+  }
+}
+
+export function writeLocalState(stateObj) {
+  try {
+    const serialized = JSON.stringify(stateObj);
+    localStorage.setItem(STORAGE_KEY, serialized);
+    writeIDB(serialized);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+export function loadHistory() {
+  try {
+    const raw = localStorage.getItem(HISTORY_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+export function saveHistory(stack) {
+  try {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(stack.slice(-25)));
+  } catch (e) {}
+}
