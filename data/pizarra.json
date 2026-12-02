@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T10:33:31.227Z",
+  "updatedAt": "2026-12-02T10:41:04.417Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -12,7 +12,7 @@
           "id": "c_4_p1a",
           "title": "1.ª PARTE · CLASES",
           "subtitle": "Transcurso Primera Parte del Curso",
-          "width": 746
+          "width": 760
         },
         {
           "id": "c_4_p1b",
@@ -24,7 +24,7 @@
           "id": "c_4_p2",
           "title": "2.ª PARTE · POST-PASCUA",
           "subtitle": "26 abr - 17 jun 2022",
-          "width": 326
+          "width": 629
         },
         {
           "id": "c_4_ver",
@@ -39,7 +39,7 @@
           "color": "yellow",
           "title": "Comienzo Curso",
           "body": "/* Williams */\nDesde años que no entiendo porque al acabar verano hay que volver a clase y mucho menos porque hay que madrugar, para ir a dar clase con los profesores de siempre y a las horas de siempre. Además me parece absurdo que todos los años barajen los cursos y los compañeros cambien cada año, por suerte sigue estando mi mejor amigo con quien construí una increíble amistad el año pasado.\n\nPor suerte mi mejor amigo ##Peter##, sigue en clase conmigo y descripciones físicas de ambos algunas personas los llegan a confundir casi con primos.\n\n__Williams percibe a dos gemelas en la clase, le parece curioso ya que es la primera vez que comparte clase con estas chicas casi idénticas en el instituto.__\n\nDa las gracias a __DIOS__ por no tener clase con el profesor de matemáticas ##Fidel##, aunque por desgracia no se ha podido librar de la profesora de clases de lenguas.\n\n/* Evelyn */\nLa vuelta a clase no le desagrada, pero preferiría estar en Urbanova con sus amigos, aún así la parte de tener un horario fijo y el archivador limpio y organizado para comenzar el curso le transmite tranquilidad.\n\nNo lo convence del todo la idea de tener que compartir clase con su hermana ##Katelyn## ya que los profesores son incapaces de diferenciar ni aprender sus nombre con propiedad.\n\n__Evelyn percibe a un chico alto que no conoce que esta haciendo bulla en clase desde el primer día con su compañero de mesa__\n\n",
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {
             "sec_1": false,
             "sec_2": false
@@ -100,7 +100,7 @@
           "color": "yellow",
           "title": "Cazador de Gatitas",
           "body": "/* Williams */\nDesde hace tiempo que espero este viaje de fin de curso, a lo largo del curso posiblemente ya he conocido a todos y cada uno de mis compañeros de clase. Entre estos nuevos conocidos se encuentran dos chicas que se podría decir que están bastante locas, aunque no deberían ser palabras que salgan de mi boca, ya que sin duda ##Peter## y yo no estamos ni cerca mejor que ellas. Se llaman ##Noah## y ##Samara##, desde hace tiempo hablamos de todo a la hora del patio, a veces de romance, otras aprovechamos para criticar a ##Ethan## que también forma parte de este grupo y otras para hablar de gustos amorosos.\n\nAdemás últimamente a ##Peter##, la ha dado por denominarse mi maestro, solo hace que hablar de como seducir mujeres y que me va a enseñar a ser un buen \"cazador\". No, por si había alguna duda ##Peter## no tiene pareja y tampoco lo he visto ligar más allá de usar su preciosa carita para atraer a alguna chica desprevenida (creo que ##Samara## hga sido otra victima ), pero bueno no me importa es divertido. Además últimamente estamos incluso hablando de escribir un libro \"El Cazador de Gatitas\", quien sabe tal vez así no tenga que vender las papeletas para el viaje de fin de curso a mi inocente familia.",
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {
             "sec_1": false
           }
@@ -111,6 +111,51 @@
           "color": "blue",
           "title": "Preparación Viaje de Fin",
           "body": "/* Evelyn */\n¿?",
+          "collapsed": false,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_hne5zwp",
+          "col": "c_4_p1b",
+          "color": "green",
+          "title": "Creamos ¡Viva los Culos!",
+          "body": "",
+          "collapsed": false,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_hz0dk3m",
+          "col": "c_4_p1b",
+          "color": "coral",
+          "title": "Reuniones Habitación",
+          "body": "",
+          "collapsed": false,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_jyywbin",
+          "col": "c_4_p1b",
+          "color": "pink",
+          "title": "Caldea",
+          "body": "",
+          "collapsed": false,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_xvasgav",
+          "col": "c_4_p1b",
+          "color": "orange",
+          "title": "Patinaje Sobre Hielo",
+          "body": "",
+          "collapsed": false,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_ucyxobi",
+          "col": "c_4_p1b",
+          "color": "yellow",
+          "title": "Vuelta Bus",
+          "body": "",
           "collapsed": false,
           "foldedSections": {}
         }
