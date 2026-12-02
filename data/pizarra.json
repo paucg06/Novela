@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T11:59:22.023Z",
+  "updatedAt": "2026-12-02T12:06:18.577Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -18,18 +18,19 @@
           "id": "c_4_p1b",
           "title": "VIAJE FIN DE CURSO",
           "subtitle": "Formación Oficial del Grupo de Culos",
-          "width": 448
+          "width": 340
         },
         {
           "id": "c_4_p2",
           "title": "2.ª PARTE · POST-PASCUA",
           "subtitle": "26 abr - 17 jun 2022",
-          "width": 417
+          "width": 279
         },
         {
           "id": "c_4_ver",
           "title": "VERANO 2022",
-          "subtitle": "18 jun - 11 sep 2022"
+          "subtitle": "18 jun - 11 sep 2022",
+          "width": 321
         }
       ],
       "cards": [
@@ -98,9 +99,9 @@
           "id": "x_74n006h",
           "col": "c_4_p1b",
           "color": "yellow",
-          "title": "Cazador de Gatitas ##WILLIAMS##",
+          "title": "Cazador de Gatitas",
           "body": "/* Williams */\nDesde hace tiempo que espero este viaje de fin de curso, a lo largo del curso posiblemente ya he conocido a todos y cada uno de mis compañeros de clase. Entre estos nuevos conocidos se encuentran dos chicas que se podría decir que están bastante locas, aunque no deberían ser palabras que salgan de mi boca, ya que sin duda ##Peter## y yo no estamos ni cerca mejor que ellas. Se llaman ##Noah## y ##Samara##, desde hace tiempo hablamos de todo a la hora del patio, a veces de romance, otras aprovechamos para criticar a ##Ethan## que también forma parte de este grupo y otras para hablar de gustos amorosos.\n\nAdemás últimamente a ##Peter##, la ha dado por denominarse mi maestro, solo hace que hablar de como seducir mujeres y que me va a enseñar a ser un buen \"cazador\". No, por si había alguna duda ##Peter## no tiene pareja y tampoco lo he visto ligar más allá de usar su preciosa carita para atraer a alguna chica desprevenida (creo que ##Samara## hga sido otra victima ), pero bueno no me importa es divertido. Además últimamente estamos incluso hablando de escribir un libro \"El Cazador de Gatitas\", quien sabe tal vez así no tenga que vender las papeletas para el viaje de fin de curso a mi inocente familia.",
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {
             "sec_1": false
           }
@@ -165,16 +166,7 @@
           "color": "green",
           "title": "Presentación Historia",
           "body": "",
-          "collapsed": false,
-          "foldedSections": {}
-        },
-        {
-          "id": "x_y4pcote",
-          "col": "c_4_p2",
-          "color": "blue",
-          "title": "Baile Educación Física",
-          "body": "",
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         },
         {
@@ -183,7 +175,16 @@
           "color": "orange",
           "title": "Dibujo Will Smith",
           "body": "",
-          "collapsed": false,
+          "collapsed": true,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_y4pcote",
+          "col": "c_4_p2",
+          "color": "blue",
+          "title": "Baile Educación Física",
+          "body": "",
+          "collapsed": true,
           "foldedSections": {}
         },
         {
@@ -192,7 +193,52 @@
           "color": "pink",
           "title": "Raquetazo a Vic",
           "body": "",
-          "collapsed": false,
+          "collapsed": true,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_72u5b0r",
+          "col": "c_4_p2",
+          "color": "yellow",
+          "title": "Llamada Accidental",
+          "body": "",
+          "collapsed": true,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_v1xvood",
+          "col": "c_4_p2",
+          "color": "green",
+          "title": "Vela y final de curso",
+          "body": "",
+          "collapsed": true,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_ndqke3v",
+          "col": "c_4_ver",
+          "color": "yellow",
+          "title": "Cine",
+          "body": "",
+          "collapsed": true,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_1seusr2",
+          "col": "c_4_ver",
+          "color": "blue",
+          "title": "Playa",
+          "body": "",
+          "collapsed": true,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_eh850lw",
+          "col": "c_4_ver",
+          "color": "pink",
+          "title": "Bolos",
+          "body": "",
+          "collapsed": true,
           "foldedSections": {}
         }
       ]
