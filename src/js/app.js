@@ -16,9 +16,10 @@ import {
   fetchRepoBoard,
   pushRepoBoard
 } from './githubSync.js';
+import { loadVaultDescriptor, decryptVaultToken } from './vault.js';
 
-const ACCESS_PASS = 'Contraseña';
 const AUTH_STORAGE_KEY = 'novela_pv_unlocked_v1';
+let cachedVault = null;
 
 const FALLBACK_PRESET = {
   updatedAt: '2026-12-02T01:33:34.000Z',
@@ -1394,22 +1395,57 @@ document.getElementById('toggle-pass-vis').addEventListener('click', () => {
   inp.type = inp.type === 'password' ? 'text' : 'password';
 });
 
-document.getElementById('lock-form').addEventListener('submit', e => {
+document.getElementById('lock-form').addEventListener('submit', async e => {
   e.preventDefault();
-  const val = document.getElementById('lock-input').value;
-  if (val === ACCESS_PASS) {
+  const inp = document.getElementById('lock-input');
+  const errEl = document.getElementById('lock-error');
+  const submitBtn = e.currentTarget.querySelector('button[type="submit"]');
+  const val = inp.value;
+
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Verificando...';
+  }
+  errEl.classList.add('hidden');
+
+  try {
+    if (!cachedVault) cachedVault = await loadVaultDescriptor();
+    if (!cachedVault) {
+      errEl.textContent = 'Boveda no encontrada. Despliega con GitHub Actions.';
+      errEl.classList.remove('hidden');
+      return;
+    }
+
+    const decryptedToken = await decryptVaultToken(cachedVault, val);
+    const cfg = getGitHubConfig();
+    saveGitHubConfig({ ...cfg, token: decryptedToken });
     try { localStorage.setItem(AUTH_STORAGE_KEY, '1'); } catch (err) {}
-    document.getElementById('lock-error').classList.add('hidden');
-    document.getElementById('lock-input').value = '';
+
+    inp.value = '';
     unlockApp();
-  } else {
-    document.getElementById('lock-error').classList.remove('hidden');
+    await syncFromCloud(false);
+  } catch (err) {
+    if (err && err.message === 'WEBCRYPTO_UNAVAILABLE') {
+      errEl.textContent = 'Se requiere HTTPS o localhost para descifrar la clave.';
+    } else {
+      errEl.textContent = 'Clave incorrecta.';
+    }
+    errEl.classList.remove('hidden');
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Entrar';
+    }
   }
 });
 
 document.getElementById('btn-lock-app').addEventListener('click', () => {
   closeDrawer();
   try { localStorage.removeItem(AUTH_STORAGE_KEY); } catch (e) {}
+  if (cachedVault) {
+    const cfg = getGitHubConfig();
+    saveGitHubConfig({ ...cfg, token: '' });
+  }
   document.getElementById('app-shell').classList.add('hidden');
   document.getElementById('lock-screen').classList.remove('hidden');
   document.getElementById('lock-input').focus();
@@ -1452,6 +1488,7 @@ function captureTokenFromHash() {
 
 async function boot() {
   captureTokenFromHash();
+  cachedVault = await loadVaultDescriptor();
   const local = readLocalState();
   if (local) {
     state = local;
@@ -1470,9 +1507,13 @@ async function boot() {
 
   let isUnlocked = false;
   try { isUnlocked = localStorage.getItem(AUTH_STORAGE_KEY) === '1'; } catch (e) {}
-  if (isUnlocked) unlockApp();
-
-  await syncFromCloud(false);
+  if (isUnlocked && cachedVault && !getGitHubConfig().token) {
+    isUnlocked = false;
+  }
+  if (isUnlocked) {
+    unlockApp();
+    await syncFromCloud(false);
+  }
 
   setInterval(() => saveLocal(true), 30000);
   window.addEventListener('beforeunload', () => saveLocal(false));
