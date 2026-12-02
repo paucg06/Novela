@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T10:42:02.194Z",
+  "updatedAt": "2026-12-02T10:44:57.808Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -157,6 +157,42 @@
           "title": "Vuelta Bus",
           "body": "",
           "collapsed": true,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_eoh8twc",
+          "col": "c_4_p2",
+          "color": "green",
+          "title": "Presentación Historia",
+          "body": "",
+          "collapsed": false,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_y4pcote",
+          "col": "c_4_p2",
+          "color": "blue",
+          "title": "Baile Educación Física",
+          "body": "",
+          "collapsed": false,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_q8jxuel",
+          "col": "c_4_p2",
+          "color": "orange",
+          "title": "Dibujo Will Smith",
+          "body": "",
+          "collapsed": false,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_biohelp",
+          "col": "c_4_p2",
+          "color": "pink",
+          "title": "Raquetazo a Vic",
+          "body": "",
+          "collapsed": false,
           "foldedSections": {}
         }
       ]
