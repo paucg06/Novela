@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T17:58:59.083Z",
+  "updatedAt": "2026-12-03T19:08:56.934Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -156,9 +156,9 @@
           "pov": [
             "E"
           ],
-          "title": "Preparación Viaje de Fin / Llegada",
+          "title": "Nuevo Grupo",
           "body": "/* Evelyn */\n¿?",
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         },
         {
@@ -172,7 +172,7 @@
           ],
           "title": "Creamos ¡Viva los Culos!",
           "body": "",
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         },
         {
@@ -186,7 +186,7 @@
           ],
           "title": "Reuniones Habitación",
           "body": "",
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         },
         {
@@ -210,7 +210,7 @@
           ],
           "title": "Escape Habitación Chicas",
           "body": "",
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         },
         {
@@ -223,11 +223,12 @@
           ],
           "title": "Caldea",
           "body": "",
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         },
         {
           "id": "x_7zaraju",
+          "type": "note",
           "col": "c_4_p1b",
           "color": "green",
           "pov": [
@@ -236,7 +237,7 @@
           ],
           "title": "Paseo Nieve",
           "body": "",
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         },
         {
@@ -249,7 +250,7 @@
           ],
           "title": "Patinaje Sobre Hielo",
           "body": "",
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         },
         {
@@ -262,6 +263,17 @@
           ],
           "title": "Vuelta Bus",
           "body": "",
+          "collapsed": true,
+          "foldedSections": {}
+        },
+        {
+          "id": "chap_qtutr0v",
+          "type": "chapter",
+          "col": "c_4_p2",
+          "color": "yellow",
+          "pov": [],
+          "title": "Capitulo 5",
+          "body": "",
           "collapsed": false,
           "foldedSections": {}
         },
@@ -270,10 +282,12 @@
           "type": "note",
           "col": "c_4_p2",
           "color": "green",
-          "pov": [],
+          "pov": [
+            "W"
+          ],
           "title": "Presentación Historia",
           "body": "",
-          "collapsed": true,
+          "collapsed": false,
           "foldedSections": {}
         },
         {
@@ -362,6 +376,28 @@
           "title": "Bolos",
           "body": "",
           "collapsed": true,
+          "foldedSections": {}
+        },
+        {
+          "id": "chap_k53qtch",
+          "type": "chapter",
+          "col": "c_4_ver",
+          "color": "yellow",
+          "pov": [],
+          "title": "Capitulo 7",
+          "body": "",
+          "collapsed": false,
+          "foldedSections": {}
+        },
+        {
+          "id": "chap_116gwbr",
+          "type": "chapter",
+          "col": "c_4_p2",
+          "color": "yellow",
+          "pov": [],
+          "title": "Capitulo 6",
+          "body": "",
+          "collapsed": false,
           "foldedSections": {}
         }
       ]
