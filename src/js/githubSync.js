@@ -1,6 +1,7 @@
 export const DEFAULT_REPO_OWNER = 'paucg06';
 export const DEFAULT_REPO_NAME = 'Novela';
 export const DEFAULT_FILE_PATH = 'data/pizarra.json';
+export const DEFAULT_BOOK_FILE_PATH = 'data/libro.json';
 // Si el repositorio es privado, puedes pegar aqui tu token por defecto.
 // En repositorios publicos GitHub bloquea y revoca tokens subidos al codigo: en ese caso pegalo una vez en la app o via #token=TU_TOKEN.
 export const DEFAULT_GITHUB_TOKEN = '';
@@ -46,11 +47,11 @@ function fromBase64Utf8(b64) {
   return new TextDecoder().decode(bytes);
 }
 
-export async function fetchRepoBoard() {
+export async function fetchRepoFile(filePath = DEFAULT_FILE_PATH) {
   const cfg = getGitHubConfig();
   if (cfg.token) {
     try {
-      const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${DEFAULT_FILE_PATH}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`;
+      const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${filePath}?ref=${encodeURIComponent(cfg.branch)}&t=${Date.now()}`;
       const res = await fetch(apiUrl, {
         cache: 'no-store',
         headers: {
@@ -66,19 +67,19 @@ export async function fetchRepoBoard() {
   }
 
   try {
-    const res = await fetch(`./${DEFAULT_FILE_PATH}?t=${Date.now()}`, { cache: 'no-store' });
+    const res = await fetch(`./${filePath}?t=${Date.now()}`, { cache: 'no-store' });
     if (res.ok) return await res.json();
   } catch (e) {}
   return null;
 }
 
-export async function pushRepoBoard(stateObj) {
+export async function pushRepoFile(filePath, dataObj, commitMessage = 'Actualizacion desde app web') {
   const cfg = getGitHubConfig();
   if (!cfg.token) {
     return { ok: false, reason: 'NO_TOKEN' };
   }
 
-  const endpoint = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${DEFAULT_FILE_PATH}`;
+  const endpoint = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${filePath}`;
   const headers = {
     Authorization: `Bearer ${cfg.token}`,
     Accept: 'application/vnd.github+json',
@@ -95,12 +96,12 @@ export async function pushRepoBoard(stateObj) {
   } catch (e) {}
 
   const payload = {
-    ...stateObj,
+    ...dataObj,
     updatedAt: new Date().toISOString()
   };
 
   const body = {
-    message: 'Actualizacion pizarra desde app web',
+    message: commitMessage,
     content: toBase64Utf8(JSON.stringify(payload, null, 2)),
     branch: cfg.branch
   };
@@ -122,4 +123,20 @@ export async function pushRepoBoard(stateObj) {
   }
 
   return { ok: true, updatedAt: payload.updatedAt };
+}
+
+export async function fetchRepoBoard() {
+  return fetchRepoFile(DEFAULT_FILE_PATH);
+}
+
+export async function pushRepoBoard(stateObj) {
+  return pushRepoFile(DEFAULT_FILE_PATH, stateObj, 'Actualizacion pizarra desde app web');
+}
+
+export async function fetchRepoBook() {
+  return fetchRepoFile(DEFAULT_BOOK_FILE_PATH);
+}
+
+export async function pushRepoBook(bookObj) {
+  return pushRepoFile(DEFAULT_BOOK_FILE_PATH, bookObj, 'Actualizacion libro y anotaciones desde app web');
 }

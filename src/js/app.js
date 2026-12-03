@@ -18,6 +18,7 @@ import {
   pushRepoBoard
 } from './githubSync.js';
 import { loadVaultDescriptor, decryptVaultToken } from './vault.js';
+import { createBookReader } from './bookReader.js';
 
 const AUTH_STORAGE_KEY = 'novela_pv_unlocked_v1';
 let cachedVault = null;
@@ -1381,6 +1382,15 @@ function openGhModal(msg = '') {
 }
 
 document.getElementById('btn-gh-config').addEventListener('click', () => openGhModal(''));
+
+const bookReader = createBookReader({
+  openGhModal: msg => openGhModal(msg),
+  updateSavePill: txt => updateSavePill(txt)
+});
+document.getElementById('btn-open-book').addEventListener('click', () => {
+  closeDrawer();
+  bookReader.open();
+});
 document.getElementById('gh-close').addEventListener('click', () => ghModal.classList.add('hidden'));
 document.getElementById('gh-save-cfg').addEventListener('click', async () => {
   const cfg = {

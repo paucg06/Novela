@@ -1,0 +1,400 @@
+{
+  "updatedAt": "2026-12-03T13:50:57.758Z",
+  "meta": {
+    "title": "Libro I",
+    "subtitle": "Minicapítulos por Bloques del JSON",
+    "author": "Pau"
+  },
+  "chapters": [
+    {
+      "id": "ch_gwn1z3c",
+      "num": "CAPÍTULO 1",
+      "title": "Comienzo de curso",
+      "blocks": [
+        {
+          "id": "b_1xm7h18",
+          "type": "pov",
+          "name": "Williams"
+        },
+        {
+          "id": "b_sk5e0w4",
+          "type": "para",
+          "text": "Williams seguía sin entender por qué las vacaciones de verano tenían que terminar, ni mucho menos por qué tenías que levantarte todas las mañanas a las siete para asistir a clase. En verano dormía hasta tarde, así que coger el autobús a primera hora para encerrarse en un aula con los mismos profesores de siempre le parecía de lo más absurdo. Llevaba semanas acostumbrado a vivir sin reloj y sin horarios, y de repente tocaba volver al mismo sitio de siempre como si los dos meses anteriores no hubieran existido."
+        },
+        {
+          "id": "b_3m63uhx",
+          "type": "para",
+          "text": "Tampoco comprendía la manía del instituto para barajar al alumnado todos los años y obligar a que las amistades comenzaran desde cero. Tenías tu grupo hecho, sabías con quién te sentabas y con quién te reías en los cambios de clase, y cada septiembre volvían a repartir los nombres por grupos distintos sin ninguna necesidad real."
+        },
+        {
+          "id": "b_dcsppdw",
+          "type": "para",
+          "text": "Por suerte, al menos este año le había vuelto a tocar con su mejor amigo Peter, con el cual había construido una amistad increíble el curso anterior. Se llevaban muy bien, al punto de que incluso algunas personas por los pasillos los habían confundido como primos por el pelo rubio y un aire parecido, aunque en realidad no tuvieran nada que ver en familia."
+        },
+        {
+          "id": "b_sjcmf21",
+          "type": "para",
+          "text": "—Tío, no des por culo, que odio levantarme —soltó Williams nada más sentarse a su lado, todavía con la cara de quien no ha terminado de despertarse."
+        },
+        {
+          "id": "b_yf7auq8",
+          "type": "para",
+          "text": "Peter se rio antes de inclinarse un poco hacia él con cara de tener una buena noticia."
+        },
+        {
+          "id": "b_h85djk3",
+          "type": "para",
+          "text": "—¿Te has enterado ya de que este año cambiamos de profesor de Matemáticas?"
+        },
+        {
+          "id": "b_biqk7i8",
+          "type": "para",
+          "text": "—No me jodas —se incorporó Williams casi de golpe, esperando que no fuera una broma—. ¿Por fin me puedo escapar de Fidel?"
+        },
+        {
+          "id": "b_xtsuv6s",
+          "type": "para",
+          "text": "—Sí, sí, pero de la vieja no nos salvamos —remató Peter señalando el resto del horario."
+        },
+        {
+          "id": "b_50537x7",
+          "type": "para",
+          "text": "Williams resopló pensando en la profesora de Lengua. Había dado gracias en silencio por librarse por fin de Fidel después de tantos cursos aguantándolo, pero con ella no había tenido la misma suerte; seguía exactamente ahí un año más."
+        },
+        {
+          "id": "b_81kxo7k",
+          "type": "para",
+          "text": "Mientras pasaban lista y la clase se iba llenando del ruido de siempre, Williams levantó la vista un momento hacia otra fila y se fijó en dos chicas. Eran gemelas. Le pareció bastante curioso, porque era la primera vez en todo el instituto que compartía aula con dos gemelas idénticas, aunque después de observarlas un par de segundos volvió rápido a sus tonterías con Peter."
+        },
+        {
+          "id": "b_ij0qita",
+          "type": "scene"
+        },
+        {
+          "id": "b_kzoju7g",
+          "type": "pov",
+          "name": "Evelyn"
+        },
+        {
+          "id": "b_xknnblc",
+          "type": "para",
+          "text": "A Evelyn la vuelta a clase no le desagradaba del todo. Seguía prefiriendo sin dudarlo las tardes en Urbanova con sus amigos —donde el verano se pasaba improvisando planes sin mirar la hora—, pero empezar el curso también tenía una parte que le transmitía bastante tranquilidad: volver a tener un horario fijo, saber qué tocaba cada día y abrir su archivador limpio y organizado desde la primera semana."
+        },
+        {
+          "id": "b_oowl3qm",
+          "type": "para",
+          "text": "Lo que no la convencía del todo era la idea de tener que compartir otra vez clase con su hermana gemela, Kaitlyn. No era por ella, evidentemente, sino por los profesores, que año tras año demostraban ser incapaces de diferenciarlas ni de aprenderse sus nombres con propiedad. Sabía de sobra que le tocaría pasarse medio septiembre corrigiéndolos cada vez que pasaran lista."
+        },
+        {
+          "id": "b_sotblrj",
+          "type": "para",
+          "text": "—Evelyn —dijo tranquila desde su pupitre la primera vez que el tutor dudó mirando hacia su mesa."
+        },
+        {
+          "id": "b_k10ritz",
+          "type": "para",
+          "text": "—Kaitlyn —corrigió su hermana al lado con la misma calma cansada de siempre."
+        },
+        {
+          "id": "b_up6v09h",
+          "type": "para",
+          "text": "Desde su sitio, Evelyn aprovechó el primer día para ubicar quién había caído en su grupo. Entre caras conocidas de otros años y gente nueva, no tardó en percibir a un chico alto al que no conocía absolutamente de nada y que llevaba haciendo bulla desde el minuto uno con su compañero de mesa. No sabía ni cómo se llamaba todavía, pero parecía tener claro que pasar desapercibido no entraba en sus planes."
+        }
+      ]
+    },
+    {
+      "id": "ch_5ks86jy",
+      "num": "CAPÍTULO 2",
+      "title": "Rutina diaria",
+      "blocks": [
+        {
+          "id": "b_2pmboi0",
+          "type": "pov",
+          "name": "Evelyn"
+        },
+        {
+          "id": "b_5b6qh66",
+          "type": "para",
+          "text": "A Evelyn nunca le había gustado cabrear a los profesores, aunque más de una vez por dentro hubiera enviado a más de uno a la mierda sin pensarlo dos veces. Tenía muy claro cómo funcionaba un instituto: si te ponías a luchar contra ellos o a darles motivos para fijarse en ti, tenías mucho más que perder que de ganar. Su prioridad eran sus notas, y no pensaba complicarse la vida por una tontería en mitad de una clase."
+        },
+        {
+          "id": "b_7n4455f",
+          "type": "para",
+          "text": "Por eso, conforme avanzaban los días, le parecía cada vez más curiosa la forma que tenía aquel chico —Williams— de pasar absolutamente de todo. Al principio pensó que era el típico alumno que no hacía ni el huevo y se dedicaba solo a molestar, pero en cuanto empezaron a entregar los primeros controles y ejercicios se percató de un detalle que le descolocó bastante: de tonto no tenía un pelo. No sacaba malas notas ni mucho menos."
+        },
+        {
+          "id": "b_rdwwp9w",
+          "type": "para",
+          "text": "Observándolo desde su mesa, Evelyn llegó a la conclusión de que tal vez simplemente era un chico al que le gustaba llamar la atención animando las clases para no aburrirse. Eso sí, discreto ni especialmente cuidado no era: mientras el compañero rubio de al lado iba bastante más arreglado, Williams tenía una apariencia bastante más descuidada y llegó a aparecer por clase hasta siete días seguidos con exactamente la misma sudadera."
+        },
+        {
+          "id": "b_6hmua4a",
+          "type": "scene"
+        },
+        {
+          "id": "b_n7ul1j1",
+          "type": "pov",
+          "name": "Williams"
+        },
+        {
+          "id": "b_5t3us8y",
+          "type": "para",
+          "text": "Para Williams, en cambio, la rutina de cuarto era bastante más simple y bastante más pesada. Odiaba madrugar y odiaba el trayecto en autobús de primera hora, con medio sueño encima y sin ganas de hablar con nadie hasta llegar al instituto. En realidad, lo único que le animaba un poco las mañanas entre semana eran las clases de Educación Física y cualquier rato muerto en el que pudiera hablar y soltar tonterías con Peter."
+        },
+        {
+          "id": "b_nvep1ts",
+          "type": "para",
+          "text": "El resto de horas seguían siempre el mismo guion. A Williams le caía la bronca de manera frecuente por hablar en clase, incluso cuando todo el mundo alrededor estaba hablando al mismo tiempo. El problema era que él tenía una voz bastante más fuerte y llamativa que el resto, así que en cuanto el murmullo subía un poco, las miradas de los profesores iban directas hacia su pupitre."
+        },
+        {
+          "id": "b_ybcbfbr",
+          "type": "para",
+          "text": "De todo el profesorado, la que más manía le tenía —y él estaba convencido de que directamente lo odiaba— era la profesora de Lengua. No era algo nuevo de cuarto; llevaba ya tres años exactamente igual con ella desde que empezó a darle clase, acumulando expulsiones como si formaran parte del horario oficial."
+        },
+        {
+          "id": "b_hqebsj2",
+          "type": "para",
+          "text": "Una de aquellas mañanas de Lengua, mientras la profesora seguía explicando de espaldas al grupo, Peter decidió que era buen momento para lanzarle un papel doblado a Williams desde su sitio. Calculó fatal la fuerza y la dirección, y el papel acabó dándole directo a la profesora."
+        },
+        {
+          "id": "b_ebo15ik",
+          "type": "para",
+          "text": "Se hizo un silencio incómodo en cuestión de un segundo. Ni Peter abrió la boca para confesar ni a la profesora le hizo falta investigar mucho para decidir de dónde había salido aquello. Miró directa a Williams y le señaló la puerta sin dudar."
+        },
+        {
+          "id": "b_u8mh8e8",
+          "type": "para",
+          "text": "—Williams, fuera de clase."
+        },
+        {
+          "id": "b_vmtaat2",
+          "type": "para",
+          "text": "Williams resopló, recogió sus cosas sin discutir porque ya sabía que daba igual lo que dijera, y salió al pasillo otra vez. Aunque a cualquiera de fuera le habría parecido extraño tomárselo con tanta calma, él ya estaba más que acostumbrado a que esa profesora lo echara de clase."
+        }
+      ]
+    },
+    {
+      "id": "ch_zxdr4oc",
+      "num": "CAPÍTULO 3",
+      "title": "Extraescolares",
+      "blocks": [
+        {
+          "id": "b_3406j0u",
+          "type": "pov",
+          "name": "Williams"
+        },
+        {
+          "id": "b_vaxai26",
+          "type": "para",
+          "text": "Fuera de las aulas, lo que de verdad llenaba las tardes de Williams era el baloncesto. Llevaba años jugando, aunque no había sido hasta hacía poco cuando había empezado a tomárselo en serio de verdad, entrenando con otras ganas y compitiendo cada partido como tocaba."
+        },
+        {
+          "id": "b_qzxmzwp",
+          "type": "para",
+          "text": "Justo en su misma clase tenía a Ethan, compañero suyo en el equipo. Ethan acababa de empezar a salir con una de las caras más conocidas del curso: Kaitlyn, la hermana gemela de Evelyn."
+        },
+        {
+          "id": "b_x4kebev",
+          "type": "para",
+          "text": "En la pista, Ethan tenía una manía insoportable cada vez que le tocaba emparejarse con él: defender pellizcando culos cuando el entrenador no estaba mirando. Cada entrenamiento acababa convirtiéndose en un pique constante entre los dos por ver quién era el mejor defensor del equipo, soltándose empujones, comentarios por lo bajo y protestas en cada jugada."
+        },
+        {
+          "id": "b_s0l8768",
+          "type": "para",
+          "text": "—Quita las manos de ahí, enfermo —le soltaba Williams en mitad de los ejercicios cuando volvía a notar el pellizco."
+        },
+        {
+          "id": "b_7cu4jel",
+          "type": "para",
+          "text": "A raíz del noviazgo, Kaitlyn se acercaba de vez en cuando al pabellón para mirar los entrenamientos de Ethan. Al principio saludaba de lejos o cruzaba dos frases rápidas con ellos al terminar, pero así, casi sin buscarlo y de forma bastante indirecta, empezó a conocer un poco más a Williams. Ese pequeño contacto de las tardes acabó saltando también al instituto, haciendo que empezaran a hablar bastante más a menudo entre clase y clase."
+        },
+        {
+          "id": "b_yj6hli4",
+          "type": "scene"
+        },
+        {
+          "id": "b_o1g0xgn",
+          "type": "pov",
+          "name": "Evelyn"
+        },
+        {
+          "id": "b_bti4za1",
+          "type": "para",
+          "text": "Las tardes de Evelyn y Kaitlyn tenían poco que ver con la imagen tranquila y discreta que proyectaban en el aula. Las dos iban juntas a clases de Muay Thai, y allí dentro aprovechaban cada asalto para golpearse sin piedad entre ellas. Entre guantes, patadas y defensas, descargaban toda la energía de la semana y dejaban bastante claro que, si algún día a alguien se le ocurría meterse con ellas, no habría contemplaciones."
+        },
+        {
+          "id": "b_qgt9ltb",
+          "type": "para",
+          "text": "Al terminar los entrenamientos y recoger las cosas, aprovechaban para ponerse al día de todo sin filtros. Evelyn sabía desde hacía tiempo que Kaitlyn estaba saliendo con Ethan. Entre hermanas podían llover golpes sin miramientos encima del tatami, pero fuera de él no se ocultaban absolutamente ningún secreto."
+        }
+      ]
+    },
+    {
+      "id": "ch_kk6c8cd",
+      "num": "CAPÍTULO 4",
+      "title": "Clase de Educación Física",
+      "blocks": [
+        {
+          "id": "b_z1ur98g",
+          "type": "pov",
+          "name": "Williams"
+        },
+        {
+          "id": "b_pbt9zx9",
+          "type": "para",
+          "text": "Educación Física era, posiblemente, la mejor asignatura de todo el año para Williams. Era la única hora en la que no tenías que quedarte quieto en una silla escuchando a nadie y podías moverte un rato sin que te echaran al pasillo. Lástima que aquel trimestre el profesor hubiera decidido meter en la rutina una prueba de «saltar a la comba»."
+        },
+        {
+          "id": "b_18pt0nk",
+          "type": "para",
+          "text": "¿Qué clase de invento era ese? Entre la comba y el examen de elasticidad —donde Williams había firmado un cero rotundo sin despeinarse—, parecía que este año, si quería acercarse al diez en la nota final, iba a tener que aprender a hacer saltos cruzados como fuera."
+        },
+        {
+          "id": "b_21izteh",
+          "type": "para",
+          "text": "Lo peor no era solo coordinar brazos y pies; lo peor era tener al cabrón de Peter al lado. En lugar de echar una mano o animar un poco, Peter solo hacía que descojonarse mientras lo grababa con el móvil intentando hacer la rutina al detalle y sin errores para poder enviársela al profesor."
+        },
+        {
+          "id": "b_xy3o69w",
+          "type": "para",
+          "text": "Williams respiraba hondo, empezaba la serie y conseguía encadenar varios saltos seguidos con buena pinta. Todo iba perfecto hasta el final. No sabía cómo demonios lo hacía, pero cuando ya solo quedaba el remate, siempre acababa fallando en el último salto cruzado y enganchándose la cuerda en los pies entre las risas imparables de Peter detrás de la pantalla."
+        },
+        {
+          "id": "b_1zx3ik4",
+          "type": "para",
+          "text": "Al acabar por fin la clase, sudado y medio reventado después de tantos intentos, Williams se quedó recuperando el aliento a un lado cuando vio cómo Kaitlyn llamaba a Ethan desde la otra punta."
+        },
+        {
+          "id": "b_w8tntvb",
+          "type": "para",
+          "text": "Su compañero de equipo no dudó ni un segundo: echó a correr hacia ella feliz, con toda la inocencia del mundo, igual que un perro yendo hacia su amo en cuanto lo silban."
+        },
+        {
+          "id": "b_xq8evt0",
+          "type": "para",
+          "text": "Y entonces ocurrió algo tan rápido como extraño. En cuanto Ethan llegó junto a Kaitlyn, ella lo enganchó y le soltó una llave lateral limpia que lo mandó directo contra el suelo."
+        },
+        {
+          "id": "b_snihqs2",
+          "type": "para",
+          "text": "*Plop.*"
+        },
+        {
+          "id": "b_ogpxojl",
+          "type": "para",
+          "text": "El golpe sonó fatal contra la pista. Durante un segundo Williams pensó si su compañero se habría hecho daño de verdad en la espalda, pero al instante, viéndolo tirado en el suelo con cara de no entender qué acababa de pasar, no pudo aguantarse la risa."
+        },
+        {
+          "id": "b_n65bulu",
+          "type": "para",
+          "text": "—Pobre desgraciado —pensó mientras no dejaba de reírse de la situación."
+        }
+      ]
+    },
+    {
+      "id": "ch_ox5ocem",
+      "num": "CAPÍTULO 5",
+      "title": "Clase de Lengua",
+      "blocks": [
+        {
+          "id": "b_py2joyg",
+          "type": "pov",
+          "name": "Evelyn"
+        },
+        {
+          "id": "b_gldcw36",
+          "type": "para",
+          "text": "Desde que Kaitlyn estaba saliendo con Ethan, ver a Williams cerca de la mesa de Evelyn se había vuelto algo de lo más habitual. A veces se pasaba simplemente a saludar a su hermana y otras a hablar con su compañero de baloncesto, que desde hacía unos meses parecía una lapa incapaz de despegarse de Kaitlyn. A Evelyn le hacía gracia —y un punto de fastidio— pensar si aquel chico tendría casa propia o algo parecido, porque vivía literalmente a dos calles de la suya y aun así esos dos no sabían separarse ni cinco minutos, dejando siempre a Evelyn atrapada en medio."
+        },
+        {
+          "id": "b_5nw5m5s",
+          "type": "para",
+          "text": "La clase de Lengua empezó tan pesada como siempre. La profesora intentaba avanzar con la explicación, pero prácticamente todo el aula seguía hablando por lo bajo, incluida la propia Evelyn. Las clases eran muy aburridas y últimamente pasarlas se había vuelto bastante más entretenido gracias a su nuevo grupo de amigas. Con quien mejor se llevaba era con Alba; a veces la pillaba imitando a escondidas la pronunciación y los gestos exagerados de la profesora, y por mucho que quisiera mantenerse seria, no podía evitar reírse."
+        },
+        {
+          "id": "b_dwhptzq",
+          "type": "para",
+          "text": "En mitad del barullo general de toda la clase, la profesora cortó en seco señalando hacia el fondo:"
+        },
+        {
+          "id": "b_uyppq6i",
+          "type": "para",
+          "text": "—Williams, fora de classe."
+        },
+        {
+          "id": "b_z099lx1",
+          "type": "para",
+          "text": "—¿Otra vez yo? Lo tuyo es manía, si estaban hablando todos —protestó él."
+        },
+        {
+          "id": "b_pfyela2",
+          "type": "para",
+          "text": "En cierta parte tenía toda la razón del mundo. Estaban hablando prácticamente todos en el aula, pero parecía que su voz llamativa no solo conseguía atraer la atención de Evelyn desde su pupitre, sino también la de los profesores. Evelyn sintió por un segundo algo de pena —*pobrecito*, pensó—, aunque el resultado ya estaba más que decidido."
+        },
+        {
+          "id": "b_qcff8uj",
+          "type": "para",
+          "text": "Williams salió solo al pasillo resoplando y la profesora retomó la clase aprovechando el ambiente un poco más callado."
+        },
+        {
+          "id": "b_gu7sxpg",
+          "type": "para",
+          "text": "Al cabo de unos minutos, la profesora se giró hacia la fila de Evelyn para hacerle una pregunta sobre lo que estaban dando. Justo mientras empezaba a contestar, vio por la puerta a Williams entrando en clase arrastrándose como un gusano por el suelo."
+        },
+        {
+          "id": "b_6q9zbk3",
+          "type": "para",
+          "text": "Evelyn tuvo que improvisar la cara de póker de su vida para disimular la sorpresa y las ganas de reírse sin que la profesora se diera cuenta de nada. Mientras seguía respondiendo con el tono más serio que encontró, veía cómo Williams avanzaba cada vez más hacia su sitio. No comprendía cómo la profesora seguía sin enterarse si por toda el aula empezaba a percibirse un murmullo nervioso y risas contenidas, mientras él había recorrido ya casi cinco metros por el suelo como si se tratara de una misión secreta."
+        },
+        {
+          "id": "b_2aiwoou",
+          "type": "para",
+          "text": "Entonces la profesora se giró y lo vio allí, tirado en el suelo, completamente quieto como si pensara que si no se movía se volvería invisible."
+        },
+        {
+          "id": "b_qc2pj5u",
+          "type": "para",
+          "text": "—¡Williammm! ¡Fuera de clase!"
+        },
+        {
+          "id": "b_9jt1c0l",
+          "type": "para",
+          "text": "Toda la clase rompió a reír. Evelyn tampoco se libró, aunque disimulara hacia su cuaderno; no entendía cómo aquel chico era capaz de crear situaciones tan surrealistas dentro de un simple aula de instituto."
+        }
+      ]
+    },
+    {
+      "id": "ch_cywa7dg",
+      "num": "CAPÍTULO 6",
+      "title": "El cazador de gatitas",
+      "blocks": [
+        {
+          "id": "b_lhbwayt",
+          "type": "pov",
+          "name": "Williams"
+        },
+        {
+          "id": "b_i23yc5h",
+          "type": "para",
+          "text": "Desde hacía bastante tiempo Williams esperaba con ganas el viaje de fin de curso. A estas alturas de cuarto sentía que ya había conocido prácticamente a todos y cada uno de sus compañeros de clase. Entre ellos había un par de chicas que se podría decir que estaban bastante locas, aunque tampoco deberían ser palabras que salieran de su boca, teniendo en cuenta que ni Peter ni él estaban ni de lejos mucho mejor que ellas."
+        },
+        {
+          "id": "b_rp11raa",
+          "type": "para",
+          "text": "Últimamente a Peter le había dado por autoproclamarse su maestro. En los descansos o entre clase y clase solo hacía que hablarle de cómo seducir mujeres y asegurarle que le iba a enseñar a ser un buen «cazador». No —por si quedaba alguna duda—, Peter no tenía pareja ni Williams lo había visto jamás ligar más allá de usar su preciosa carita para atraer a alguna chica sin demasiado esfuerzo."
+        },
+        {
+          "id": "b_kbtk37q",
+          "type": "para",
+          "text": "Pero a Williams le daba igual; escuchar sus teorías era de lo más divertido del día. Tanto se vinieron arriba entre broma y broma que empezaron incluso a hablar de escribir un libro juntos, *El cazador de gatitas*."
+        },
+        {
+          "id": "b_3jf2ifa",
+          "type": "para",
+          "text": "—Quién sabe, tío —bromeó Williams riéndose con él—. Igual así por fin no tengo que ir vendiéndole las papeletas del viaje de fin de curso a mi inocente familia."
+        }
+      ]
+    }
+  ],
+  "annotations": []
+}

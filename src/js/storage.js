@@ -1,4 +1,5 @@
 export const STORAGE_KEY = 'novela_pv_web_boards_v1';
+export const BOOK_STORAGE_KEY = 'novela_pv_book_v1';
 export const HISTORY_KEY = 'novela_pv_web_history_v1';
 export const IDB_NAME = 'NovelaPV_WebDB';
 export const IDB_STORE = 'backups';
@@ -93,26 +94,83 @@ function openBackupDB() {
   });
 }
 
-export async function writeIDB(payload) {
+export async function writeIDB(payload, key = STORAGE_KEY) {
   try {
     const db = await openBackupDB();
     const tx = db.transaction(IDB_STORE, 'readwrite');
-    tx.objectStore(IDB_STORE).put(payload, STORAGE_KEY);
+    tx.objectStore(IDB_STORE).put(payload, key);
   } catch (e) {}
 }
 
-export async function readIDB() {
+export async function readIDB(key = STORAGE_KEY) {
   try {
     const db = await openBackupDB();
     return await new Promise(resolve => {
       const tx = db.transaction(IDB_STORE, 'readonly');
-      const req = tx.objectStore(IDB_STORE).get(STORAGE_KEY);
+      const req = tx.objectStore(IDB_STORE).get(key);
       req.onsuccess = () => resolve(req.result || null);
       req.onerror = () => resolve(null);
     });
   } catch (e) {
     return null;
   }
+}
+
+export function normalizeBookState(raw) {
+  if (!raw || !Array.isArray(raw.chapters)) return null;
+  return {
+    updatedAt: raw.updatedAt || new Date().toISOString(),
+    meta: {
+      title: (raw.meta && raw.meta.title) || 'Mi Novela',
+      subtitle: (raw.meta && raw.meta.subtitle) || '',
+      author: (raw.meta && raw.meta.author) || ''
+    },
+    chapters: raw.chapters.map((ch, idx) => ({
+      id: ch.id || `ch_${idx + 1}`,
+      num: ch.num || `CAPÍTULO ${idx + 1}`,
+      title: ch.title || '',
+      blocks: Array.isArray(ch.blocks) ? ch.blocks.map((b, bIdx) => ({
+        id: b.id || `b_${idx + 1}_${bIdx + 1}`,
+        type: b.type || 'para',
+        ...(b.name !== undefined ? { name: b.name } : {}),
+        ...(b.text !== undefined ? { text: b.text } : {})
+      })) : []
+    })),
+    annotations: Array.isArray(raw.annotations) ? raw.annotations.map(a => ({
+      id: a.id || uid('ann'),
+      chapterId: a.chapterId || '',
+      chapterTitle: a.chapterTitle || '',
+      blockId: a.blockId || '',
+      quote: a.quote || '',
+      note: a.note || '',
+      createdAt: a.createdAt || new Date().toISOString()
+    })) : []
+  };
+}
+
+export function readLocalBook() {
+  try {
+    const raw = localStorage.getItem(BOOK_STORAGE_KEY);
+    if (!raw) return null;
+    return normalizeBookState(JSON.parse(raw));
+  } catch (e) {
+    return null;
+  }
+}
+
+export function writeLocalBook(bookObj) {
+  const serialized = JSON.stringify(bookObj);
+  writeIDB(serialized, BOOK_STORAGE_KEY);
+  try {
+    localStorage.setItem(BOOK_STORAGE_KEY, serialized);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+export async function readBookIDB() {
+  return readIDB(BOOK_STORAGE_KEY);
 }
 
 export function readLocalState() {
