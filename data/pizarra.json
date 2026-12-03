@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T17:53:42.166Z",
+  "updatedAt": "2026-12-03T17:53:45.018Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -189,8 +189,8 @@
           "col": "c_4_p1b",
           "color": "coral",
           "pov": [
-            "W",
-            "E"
+            "E",
+            "W"
           ],
           "title": "Reuniones Habitación",
           "body": "",
