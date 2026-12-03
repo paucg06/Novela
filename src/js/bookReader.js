@@ -21,7 +21,47 @@ import {
 } from './storage.js';
 import { fetchRepoBook, pushRepoBook } from './githubSync.js';
 
-const ORNAMENT_SVG = '<svg class="book-ornament-svg" viewBox="0 0 280 28" aria-hidden="true"><line x1="12" y1="14" x2="94" y2="14" stroke="#292524" stroke-width="1.8" stroke-linecap="round"/><path d="M98 14 C107 6, 121 7, 127 14 C121 21, 107 22, 98 14 Z" fill="none" stroke="#1c1917" stroke-width="2"/><circle cx="140" cy="14" r="10.5" fill="#1c1917"/><polygon points="140,7 147,14 140,21 133,14" fill="#faf6ed"/><path d="M182 14 C173 6, 159 7, 153 14 C159 21, 173 22, 182 14 Z" fill="none" stroke="#1c1917" stroke-width="2"/><line x1="186" y1="14" x2="268" y2="14" stroke="#292524" stroke-width="1.8" stroke-linecap="round"/></svg>';
+function buildOrnamentSvg() {
+  const cx = 130;
+  const y0 = 21;
+  const spiral = (x0, yC, r0, r1, a0, a1, steps = 20) => {
+    const pts = [];
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const a = a0 + (a1 - a0) * t;
+      const r = r0 + (r1 - r0) * t;
+      pts.push(`${i === 0 ? 'M' : 'L'}${(x0 + r * Math.cos(a)).toFixed(1)} ${(yC - r * Math.sin(a)).toFixed(1)}`);
+    }
+    return pts.join(' ');
+  };
+  const side = sign => {
+    const gap = 11;
+    const armEnd = 88;
+    const bendR = 10;
+    const arm = [`M${(cx + sign * gap).toFixed(1)} ${y0}`, `L${(cx + sign * armEnd).toFixed(1)} ${y0}`];
+    for (let i = 1; i <= 10; i++) {
+      const ang = -Math.PI / 2 + (Math.PI / 2) * (i / 10);
+      arm.push(`L${(cx + sign * (armEnd + bendR * Math.cos(ang))).toFixed(1)} ${(y0 - (bendR + bendR * Math.sin(ang))).toFixed(1)}`);
+    }
+    const sx = cx + sign * (armEnd + bendR);
+    const sy = y0 - bendR;
+    const inSp = sign === -1
+      ? spiral(sx - sign * 6.2, sy, 6.2, 1.2, Math.PI, Math.PI - 2.65 * Math.PI)
+      : spiral(sx - sign * 6.2, sy, 6.2, 1.2, 0, 2.65 * Math.PI);
+    const outSp = sign === -1
+      ? spiral(sx + sign * 4.2, sy, 4.2, 0.9, 0, 2.45 * Math.PI)
+      : spiral(sx + sign * 4.2, sy, 4.2, 0.9, Math.PI, Math.PI - 2.45 * Math.PI);
+    return (
+      `<path d="${arm.join(' ')}" fill="none" stroke="#292524" stroke-width="1.7" stroke-linecap="round"/>` +
+      `<path d="${inSp}" fill="none" stroke="#292524" stroke-width="1.7" stroke-linecap="round"/>` +
+      `<path d="${outSp}" fill="none" stroke="#292524" stroke-width="1.7" stroke-linecap="round"/>` +
+      `<circle cx="${sx.toFixed(1)}" cy="${(sy - 9.2).toFixed(1)}" r="1.8" fill="#292524"/>`
+    );
+  };
+  return `<svg class="book-ornament-svg" viewBox="0 0 260 28" aria-hidden="true">${side(-1)}${side(1)}<circle cx="130" cy="21" r="6.2" fill="#1c1917"/><polygon points="130,17.2 133.8,21 130,24.8 126.2,21" fill="#faf6ed"/></svg>`;
+}
+
+const ORNAMENT_SVG = buildOrnamentSvg();
 
 const CHECK_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
 
