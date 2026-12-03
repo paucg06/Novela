@@ -411,3 +411,161 @@ export function buildAnnotationsExport(book) {
 
   return lines.join('\n');
 }
+
+export function isPageLocked(page) {
+  if (!page || page.kind !== 'chapter') return false;
+  const blocks = Array.isArray(page.blocks) ? page.blocks : [];
+  return blocks.length > 0 && blocks.every(b => Boolean(b.locked));
+}
+
+export function isChapterLocked(ch) {
+  const blocks = ch && Array.isArray(ch.blocks) ? ch.blocks : [];
+  return blocks.length > 0 && blocks.every(b => Boolean(b.locked));
+}
+
+export function setPageRangeLocked(book, pagesCache, fromPageNum, toPageNum, lockedValue) {
+  if (!book || !Array.isArray(book.chapters) || !Array.isArray(pagesCache)) return;
+  const lo = Math.max(1, Math.min(fromPageNum, toPageNum));
+  const hi = Math.min(pagesCache.length, Math.max(fromPageNum, toPageNum));
+  const targetBlockIds = new Set();
+
+  for (let i = lo - 1; i <= hi - 1; i++) {
+    const pg = pagesCache[i];
+    if (!pg || pg.kind !== 'chapter') continue;
+    (pg.blocks || []).forEach(b => {
+      if (b.id) targetBlockIds.add(b.id);
+    });
+  }
+
+  book.chapters.forEach(ch => {
+    (ch.blocks || []).forEach(b => {
+      if (targetBlockIds.has(b.id)) {
+        b.locked = Boolean(lockedValue);
+      }
+    });
+  });
+}
+
+function formatPageNumberRanges(nums) {
+  if (!nums.length) return 'Ninguna';
+  const sorted = [...new Set(nums)].sort((a, b) => a - b);
+  const ranges = [];
+  let start = sorted[0];
+  let prev = sorted[0];
+  for (let i = 1; i < sorted.length; i++) {
+    if (sorted[i] === prev + 1) {
+      prev = sorted[i];
+    } else {
+      ranges.push(start === prev ? `${start}` : `${start}-${prev}`);
+      start = sorted[i];
+      prev = sorted[i];
+    }
+  }
+  ranges.push(start === prev ? `${start}` : `${start}-${prev}`);
+  return ranges.join(', ');
+}
+
+export function getVerificationSummary(pagesCache) {
+  const verifiedNums = [];
+  const editableNums = [];
+  (pagesCache || []).forEach((p, idx) => {
+    if (p.kind !== 'chapter') return;
+    const pNum = p.pageNum || (idx + 1);
+    if (isPageLocked(p)) verifiedNums.push(pNum);
+    else editableNums.push(pNum);
+  });
+  return {
+    verifiedPagesText: formatPageNumberRanges(verifiedNums),
+    editablePagesText: formatPageNumberRanges(editableNums),
+    verifiedCount: verifiedNums.length,
+    totalChapterPages: verifiedNums.length + editableNums.length
+  };
+}
+
+export function buildAiRevisionPackage(book, pagesCache, boardState) {
+  const meta = (book && book.meta) || {};
+  const title = meta.title || 'Novela';
+  const summary = getVerificationSummary(pagesCache);
+  const anns = (book && Array.isArray(book.annotations)) ? book.annotations : [];
+
+  const out = [
+    `# PAQUETE DE REVISION Y REGENERACION PARA IA - ${title}`,
+    '',
+    '## INSTRUCCIONES ESTRICTAS',
+    '- NO reescribir, resumir ni alterar ningun bloque marcado como `[VERIFICADO - NO TOCAR]`.',
+    '- Regenerar o corregir UNICAMENTE los bloques marcados como `[EDITABLE]` aplicando las anotaciones indicadas y los post-its de la pizarra.',
+    '',
+    '## ESTADO DE PAGINAS',
+    `- Paginas verificadas (CONGELADAS, NO TOCAR): ${summary.verifiedPagesText} (${summary.verifiedCount}/${summary.totalChapterPages})`,
+    `- Paginas editables (ABIERTAS A CAMBIOS): ${summary.editablePagesText}`,
+    ''
+  ];
+
+  // Map blockId -> pageNum for quick reference
+  const blockPageMap = new Map();
+  (pagesCache || []).forEach(pg => {
+    if (pg.kind !== 'chapter') return;
+    (pg.blocks || []).forEach(b => {
+      if (b.id) blockPageMap.set(b.id, pg.pageNum);
+    });
+  });
+
+  out.push(`## ANOTACIONES Y CORRECCIONES (${anns.length})`);
+  if (!anns.length) {
+    out.push('- Sin anotaciones registradas.');
+  } else {
+    anns.forEach((a, idx) => {
+      const pgLabel = a.blockId && blockPageMap.has(a.blockId) ? `Pag. ${blockPageMap.get(a.blockId)}` : 'Capitulo';
+      out.push(`${idx + 1}. **${a.chapterTitle || 'General'} (${pgLabel})**`);
+      if (a.quote) out.push(`   - Cita: "${a.quote}"`);
+      out.push(`   - Observacion: ${a.note ? a.note : '(sin observacion)'}`);
+    });
+  }
+  out.push('');
+
+  out.push('## CONTENIDO DEL LIBRO POR BLOQUES (VERIFICADO VS EDITABLE)');
+  (book && Array.isArray(book.chapters) ? book.chapters : []).forEach(ch => {
+    const chHeading = ch.title ? `${ch.num}: ${ch.title}` : ch.num;
+    out.push(`### ${chHeading}`);
+    const blocks = ch.blocks || [];
+    let currentState = null;
+
+    blocks.forEach(b => {
+      const stateTag = b.locked ? 'VERIFICADO - NO TOCAR' : 'EDITABLE';
+      if (stateTag !== currentState) {
+        currentState = stateTag;
+        out.push(`#### [${currentState}]`);
+      }
+      if (b.type === 'pov') out.push(`POV: ${b.name || ''}`);
+      else if (b.type === 'scene') out.push('***');
+      else if (b.type === 'para') out.push(b.text || '');
+      out.push('');
+    });
+  });
+
+  out.push('## POSITS ACTUALES DE LA PIZARRA');
+  if (boardState && Array.isArray(boardState.boards)) {
+    boardState.boards.forEach(b => {
+      out.push(`### Pizarra: ${b.name}${b.subtitle ? ' (' + b.subtitle + ')' : ''}`);
+      (b.columns || []).forEach(col => {
+        const cards = (b.cards || []).filter(c => c.col === col.id);
+        if (!cards.length) return;
+        out.push(`#### Columna: ${col.title}`);
+        cards.forEach((c, idx) => {
+          const povTxt = Array.isArray(c.pov) && c.pov.length
+            ? ` [POV: ${c.pov.map(k => (k === 'W' ? 'Williams' : 'Evelyn')).join(' + ')}]`
+            : '';
+          out.push(`${idx + 1}. **${c.title || 'Sin titulo'}**${povTxt}`);
+          if (c.body && c.body.trim()) {
+            c.body.split('\n').forEach(line => out.push(`   ${line}`));
+          }
+        });
+        out.push('');
+      });
+    });
+  } else {
+    out.push('- Sin datos de pizarra disponibles.');
+  }
+
+  return out.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+}

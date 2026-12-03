@@ -132,6 +132,7 @@ export function normalizeBookState(raw) {
       blocks: Array.isArray(ch.blocks) ? ch.blocks.map((b, bIdx) => ({
         id: b.id || `b_${idx + 1}_${bIdx + 1}`,
         type: b.type || 'para',
+        locked: Boolean(b.locked),
         ...(b.name !== undefined ? { name: b.name } : {}),
         ...(b.text !== undefined ? { text: b.text } : {})
       })) : []

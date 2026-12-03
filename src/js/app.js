@@ -1385,7 +1385,8 @@ document.getElementById('btn-gh-config').addEventListener('click', () => openGhM
 
 const bookReader = createBookReader({
   openGhModal: msg => openGhModal(msg),
-  updateSavePill: txt => updateSavePill(txt)
+  updateSavePill: txt => updateSavePill(txt),
+  getBoardState: () => state
 });
 document.getElementById('btn-open-book').addEventListener('click', () => {
   closeDrawer();

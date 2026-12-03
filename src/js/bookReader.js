@@ -4,7 +4,12 @@ import {
   serializeChapterCleanTxt,
   paginateBook,
   renderParagraphWithHighlights,
-  buildAnnotationsExport
+  buildAnnotationsExport,
+  isPageLocked,
+  isChapterLocked,
+  setPageRangeLocked,
+  getVerificationSummary,
+  buildAiRevisionPackage
 } from './bookModel.js';
 import {
   normalizeBookState,
@@ -14,11 +19,13 @@ import {
 } from './storage.js';
 import { fetchRepoBook, pushRepoBook } from './githubSync.js';
 
+const CHECK_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+
 function uidAnn() {
   return 'ann_' + Math.random().toString(36).slice(2, 9);
 }
 
-export function createBookReader({ openGhModal, updateSavePill }) {
+export function createBookReader({ openGhModal, updateSavePill, getBoardState }) {
   const container = document.getElementById('book-view');
   let bookState = null;
   let pagesCache = [];
@@ -27,11 +34,12 @@ export function createBookReader({ openGhModal, updateSavePill }) {
   let flipDir = ''; // 'next' | 'prev' | ''
   let showToc = window.innerWidth >= 1040;
   let showNotes = window.innerWidth >= 920;
+  let showRangeBar = false;
   let notesFilter = 'page'; // 'page' | 'chapter' | 'all'
   let isEditingPage = false;
   let activeAnnId = null;
   let pendingSelection = null; // { chapterId, chapterTitle, blockId, quote }
-  let exportMode = null; // null | 'notes' | 'txt'
+  let exportMode = null; // null | 'ai' | 'notes' | 'txt'
   let isOpen = false;
   let touchStartX = null;
   let touchStartY = null;
@@ -304,6 +312,9 @@ export function createBookReader({ openGhModal, updateSavePill }) {
 
     const page = pagesCache[currentPageIdx];
     const totalPages = pagesCache.length;
+    const pageVerified = isPageLocked(page);
+    if (pageVerified && isEditingPage) isEditingPage = false;
+    const verSummary = getVerificationSummary(pagesCache);
     const allAnns = bookState.annotations || [];
     const visibleAnns = getFilteredAnnotations(page);
     const chapterAnnsCount = new Map();
@@ -314,7 +325,7 @@ export function createBookReader({ openGhModal, updateSavePill }) {
     const tocHtml = showToc ? `
       <aside class="book-toc">
         <div class="book-toc-head">
-          <span>Capítulos</span>
+          <span>Capítulos (${verSummary.verifiedCount}/${verSummary.totalChapterPages} ok)</span>
           <button type="button" id="bk-toc-close" class="book-mini-btn">Cerrar</button>
         </div>
         <button type="button" data-bk-goto="0" class="book-toc-item ${currentPageIdx === 0 ? 'active' : ''}">
@@ -325,10 +336,12 @@ export function createBookReader({ openGhModal, updateSavePill }) {
           const startIdx = chapterStartMap[ch.id] ?? 0;
           const cnt = chapterAnnsCount.get(ch.id) || 0;
           const isCur = page.chapterId === ch.id;
+          const chDone = isChapterLocked(ch);
           return `
             <button type="button" data-bk-goto="${startIdx}" class="book-toc-item ${isCur ? 'active' : ''}">
               <span class="book-toc-name">${escHtml(ch.num)}${ch.title ? ': ' + escHtml(ch.title) : ''}</span>
               <span class="book-toc-right">
+                ${chDone ? `<span class="book-toc-check" title="Capitulo verificado">${CHECK_SVG}</span>` : ''}
                 ${cnt ? `<span class="book-toc-badge">${cnt}</span>` : ''}
                 <span class="book-toc-pg">${startIdx + 1}</span>
               </span>
@@ -389,7 +402,10 @@ export function createBookReader({ openGhModal, updateSavePill }) {
       sheetBodyHtml = `
         <div class="book-page-head">
           <span>${escHtml(page.chapterLabel)}</span>
-          <span>${page.activePov ? 'POV: ' + escHtml(page.activePov) : ''}</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            ${pageVerified ? `<span class="book-verified-pill">${CHECK_SVG}<span>Verificada · No reescribir</span></span>` : ''}
+            <span>${page.activePov ? 'POV: ' + escHtml(page.activePov) : ''}</span>
+          </div>
         </div>
         ${page.startBlockIdx === 0 ? `
           <div class="book-chap-banner">
@@ -438,23 +454,39 @@ export function createBookReader({ openGhModal, updateSavePill }) {
       </aside>
     ` : '';
 
+    const exportTextValue = exportMode === 'ai'
+      ? buildAiRevisionPackage(bookState, pagesCache, getBoardState ? getBoardState() : null)
+      : (exportMode === 'notes' ? buildAnnotationsExport(bookState) : serializeChapterCleanTxt(bookState));
+
     const exportModalHtml = exportMode ? `
       <div class="backdrop" id="bk-export-backdrop" style="z-index:85;">
         <div class="modal-box wide">
           <div class="modal-head">
-            <h2>${exportMode === 'notes' ? 'Exportar anotaciones' : 'Exportar libro TXT'}</h2>
+            <h2>${exportMode === 'ai' ? 'Exportar paquete para IA' : (exportMode === 'notes' ? 'Exportar anotaciones' : 'Exportar libro TXT')}</h2>
             <button type="button" id="bk-exp-close" class="icon-btn">Cerrar</button>
           </div>
-          <div style="display:flex;gap:8px;">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" id="bk-exp-mode-ai" class="btn-secondary ${exportMode === 'ai' ? 'active' : ''}" style="flex:1;">Paquete IA (.md)</button>
             <button type="button" id="bk-exp-mode-notes" class="btn-secondary ${exportMode === 'notes' ? 'active' : ''}" style="flex:1;">Anotaciones (${allAnns.length})</button>
-            <button type="button" id="bk-exp-mode-txt" class="btn-secondary ${exportMode === 'txt' ? 'active' : ''}" style="flex:1;">Novela completa (.txt)</button>
+            <button type="button" id="bk-exp-mode-txt" class="btn-secondary ${exportMode === 'txt' ? 'active' : ''}" style="flex:1;">Libro completo (.txt)</button>
           </div>
-          <textarea id="bk-exp-ta" readonly rows="13" class="field-inp" style="font-family:monospace;font-size:12px;">${escHtml(exportMode === 'notes' ? buildAnnotationsExport(bookState) : serializeChapterCleanTxt(bookState))}</textarea>
+          <textarea id="bk-exp-ta" readonly rows="13" class="field-inp" style="font-family:monospace;font-size:12px;">${escHtml(exportTextValue)}</textarea>
           <div class="modal-actions">
             <button type="button" id="bk-exp-copy" class="btn-primary">Copiar</button>
             <button type="button" id="bk-exp-dl" class="btn-secondary">Descargar</button>
           </div>
         </div>
+      </div>
+    ` : '';
+
+    const rangeBarHtml = showRangeBar ? `
+      <div id="bk-range-bar" class="book-range-bar">
+        <span style="font-size:12px;font-weight:700;">Verificación por rango de páginas:</span>
+        <label class="book-range-lbl">Desde <input id="bk-range-from" type="number" min="0" max="${totalPages}" value="1" class="book-range-inp" /></label>
+        <label class="book-range-lbl">Hasta <input id="bk-range-to" type="number" min="1" max="${totalPages}" value="${Math.max(2, page.pageNum)}" class="book-range-inp" /></label>
+        <button type="button" id="bk-range-lock" class="book-btn verified">${CHECK_SVG}<span>Bloquear rango</span></button>
+        <button type="button" id="bk-range-unlock" class="book-btn">Hacer editables</button>
+        <button type="button" id="bk-range-close" class="book-mini-btn">Cerrar</button>
       </div>
     ` : '';
 
@@ -473,18 +505,25 @@ export function createBookReader({ openGhModal, updateSavePill }) {
             Subir TXT
             <input id="bk-upload-txt" type="file" accept=".txt" class="hidden" />
           </label>
-          ${page.kind === 'chapter' ? `<button type="button" id="bk-edit-page" class="book-btn ${isEditingPage ? 'active' : ''}">${isEditingPage ? 'Leyendo' : 'Editar página'}</button>` : ''}
+          ${page.kind === 'chapter' ? `
+            <button type="button" id="bk-verify-page" class="book-btn ${pageVerified ? 'verified' : ''}" title="${pageVerified ? 'Pagina bloqueada (no tocar con IA). Pulsa para desbloquear' : 'Marcar pagina como verificada y no modificable'}">
+              ${CHECK_SVG}<span>${pageVerified ? 'Verificada' : 'Verificar'}</span>
+            </button>
+          ` : ''}
+          <button type="button" id="bk-verify-range-btn" class="book-btn ${showRangeBar ? 'active' : ''}">Rango check</button>
+          ${page.kind === 'chapter' ? `<button type="button" id="bk-edit-page" class="book-btn ${isEditingPage ? 'active' : ''}" ${pageVerified ? 'disabled title="Quita el check para editar esta pagina"' : ''}>${isEditingPage ? 'Leyendo' : 'Editar página'}</button>` : ''}
           <button type="button" id="bk-notes-btn" class="book-btn ${showNotes ? 'active' : ''}">Notas (${allAnns.length})</button>
           <button type="button" id="bk-export-btn" class="book-btn">Exportar</button>
           <button type="button" id="bk-cloud-save" class="book-btn accent">Guardar</button>
         </div>
       </header>
+      ${rangeBarHtml}
 
       <div class="book-body">
         ${tocHtml}
         <main class="book-desk">
           <div class="book-sheet-wrap">
-            <article class="book-sheet ${flipClass}">
+            <article class="book-sheet ${pageVerified ? 'verified' : ''} ${flipClass}">
               ${sheetBodyHtml}
             </article>
           </div>
@@ -528,7 +567,44 @@ export function createBookReader({ openGhModal, updateSavePill }) {
     document.getElementById('bk-add-chap-note')?.addEventListener('click', addChapterNote);
     document.getElementById('bk-add-sel-ann')?.addEventListener('click', addAnnotationFromSelection);
 
+    document.getElementById('bk-verify-page')?.addEventListener('click', () => {
+      const pg = pagesCache[currentPageIdx];
+      if (!pg || pg.kind !== 'chapter') return;
+      const nextVal = !isPageLocked(pg);
+      setPageRangeLocked(bookState, pagesCache, pg.pageNum, pg.pageNum, nextVal);
+      if (nextVal) isEditingPage = false;
+      saveBookLocal();
+      render();
+    });
+    document.getElementById('bk-verify-range-btn')?.addEventListener('click', () => {
+      showRangeBar = !showRangeBar;
+      render();
+    });
+    document.getElementById('bk-range-close')?.addEventListener('click', () => {
+      showRangeBar = false;
+      render();
+    });
+    document.getElementById('bk-range-lock')?.addEventListener('click', () => {
+      const fromVal = Number(document.getElementById('bk-range-from')?.value || 1);
+      const toVal = Number(document.getElementById('bk-range-to')?.value || 1);
+      setPageRangeLocked(bookState, pagesCache, fromVal, toVal, true);
+      isEditingPage = false;
+      showRangeBar = false;
+      saveBookLocal();
+      render();
+    });
+    document.getElementById('bk-range-unlock')?.addEventListener('click', () => {
+      const fromVal = Number(document.getElementById('bk-range-from')?.value || 1);
+      const toVal = Number(document.getElementById('bk-range-to')?.value || 1);
+      setPageRangeLocked(bookState, pagesCache, fromVal, toVal, false);
+      showRangeBar = false;
+      saveBookLocal();
+      render();
+    });
+
     document.getElementById('bk-edit-page')?.addEventListener('click', () => {
+      const pg = pagesCache[currentPageIdx];
+      if (isPageLocked(pg)) return;
       isEditingPage = !isEditingPage;
       pendingSelection = null;
       render();
@@ -626,11 +702,15 @@ export function createBookReader({ openGhModal, updateSavePill }) {
 
     // Export modal controls
     document.getElementById('bk-export-btn')?.addEventListener('click', () => {
-      exportMode = 'notes';
+      exportMode = 'ai';
       render();
     });
     document.getElementById('bk-exp-close')?.addEventListener('click', () => {
       exportMode = null;
+      render();
+    });
+    document.getElementById('bk-exp-mode-ai')?.addEventListener('click', () => {
+      exportMode = 'ai';
       render();
     });
     document.getElementById('bk-exp-mode-notes')?.addEventListener('click', () => {
@@ -651,7 +731,9 @@ export function createBookReader({ openGhModal, updateSavePill }) {
     document.getElementById('bk-exp-dl')?.addEventListener('click', () => {
       const ta = document.getElementById('bk-exp-ta');
       if (!ta) return;
-      const fname = exportMode === 'notes' ? 'anotaciones_novela.md' : 'novela_actualizada.txt';
+      const fname = exportMode === 'ai'
+        ? 'revision_novela_ia.md'
+        : (exportMode === 'notes' ? 'anotaciones_novela.md' : 'novela_actualizada.txt');
       const blob = new Blob([ta.value], { type: 'text/plain;charset=utf-8' });
       const u = URL.createObjectURL(blob);
       const a = document.createElement('a');
