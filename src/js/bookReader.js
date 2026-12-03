@@ -111,13 +111,6 @@ const POV_SPRIG_E_R = buildPovSprigSvg('evelyn', 1);
 
 function buildPovBlockHtml(rawName) {
   const name = String(rawName || '').trim();
-  const low = name.toLowerCase();
-  if (low.includes('william')) {
-    return `<div class="book-pov-div">${POV_SPRIG_W_L}<span>${escHtml(name)}</span>${POV_SPRIG_W_R}</div>`;
-  }
-  if (low.includes('evelyn')) {
-    return `<div class="book-pov-div">${POV_SPRIG_E_L}<span>${escHtml(name)}</span>${POV_SPRIG_E_R}</div>`;
-  }
   return `<div class="book-pov-div">— ${escHtml(name)} —</div>`;
 }
 
