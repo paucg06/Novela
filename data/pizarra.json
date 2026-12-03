@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T19:09:00.974Z",
+  "updatedAt": "2026-12-03T19:22:23.899Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -156,7 +156,7 @@
           "pov": [
             "E"
           ],
-          "title": "Nuevo Grupo",
+          "title": "Mi Nuevo Grupo",
           "body": "/* Evelyn */\n¿?",
           "collapsed": true,
           "foldedSections": {}
@@ -285,21 +285,8 @@
           "pov": [
             "W"
           ],
-          "title": "Presentación Historia",
-          "body": "",
-          "collapsed": false,
-          "foldedSections": {}
-        },
-        {
-          "id": "x_q8jxuel",
-          "type": "note",
-          "col": "c_4_p2",
-          "color": "orange",
-          "pov": [
-            "W"
-          ],
-          "title": "Dibujo Will Smith",
-          "body": "",
+          "title": "Historia y Arte",
+          "body": "Dibujo Will Smith",
           "collapsed": false,
           "foldedSections": {}
         },
