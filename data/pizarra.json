@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T19:22:23.899Z",
+  "updatedAt": "2026-12-03T19:22:35.080Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -298,7 +298,7 @@
           "pov": [],
           "title": "Baile Educación Física",
           "body": "",
-          "collapsed": true,
+          "collapsed": false,
           "foldedSections": {}
         },
         {
@@ -306,10 +306,12 @@
           "type": "note",
           "col": "c_4_p2",
           "color": "pink",
-          "pov": [],
+          "pov": [
+            "E"
+          ],
           "title": "Raquetazo a Vic",
           "body": "",
-          "collapsed": true,
+          "collapsed": false,
           "foldedSections": {}
         },
         {
