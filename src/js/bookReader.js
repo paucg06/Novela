@@ -110,7 +110,10 @@ const POV_SPRIG_E_L = buildPovSprigSvg('evelyn', -1);
 const POV_SPRIG_E_R = buildPovSprigSvg('evelyn', 1);
 
 function buildPovBlockHtml(rawName) {
-  const name = String(rawName || '').trim();
+  const name = String(rawName || '')
+    .trim()
+    .toLowerCase()
+    .replace(/\b\p{L}/gu, ch => ch.toUpperCase());
   return `<div class="book-pov-div">— ${escHtml(name)} —</div>`;
 }
 
