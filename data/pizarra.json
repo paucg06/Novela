@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T17:52:44.244Z",
+  "updatedAt": "2026-12-03T17:53:17.248Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -236,10 +236,12 @@
           "type": "note",
           "col": "c_4_p1b",
           "color": "yellow",
-          "pov": [],
+          "pov": [
+            "E"
+          ],
           "title": "Vuelta Bus",
           "body": "",
-          "collapsed": true,
+          "collapsed": false,
           "foldedSections": {}
         },
         {
