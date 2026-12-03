@@ -79,7 +79,9 @@ const SVG = {
   chevDown: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>',
   chevRight: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>',
   trash: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>',
-  check: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
+  check: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  povW: '<svg class="pov-token" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/><line x1="8" y1="8" x2="16" y2="16" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/><line x1="16" y1="8" x2="8" y2="16" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/></svg>',
+  povE: '<svg class="pov-token" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2.4"/><circle cx="12" cy="12" r="5" fill="none" stroke="#ffffff" stroke-width="2.6"/></svg>'
 };
 
 let state = normalizeState(FALLBACK_PRESET);
@@ -298,8 +300,8 @@ function renderPovBadges(pov) {
   return `<div class="card-pov-row">${list.map(k => {
     const isW = k === 'W';
     const label = isW ? 'Williams' : 'Evelyn';
-    const cls = isW ? 'w' : 'e';
-    return `<span class="card-pov-pill" title="POV: ${label}"><span class="pov-dot ${cls}">${k}</span><span>${label}</span></span>`;
+    const icon = isW ? SVG.povW : SVG.povE;
+    return `<span class="card-pov-item" title="POV: ${label}">${icon}<span>${label}</span></span>`;
   }).join('')}</div>`;
 }
 
@@ -334,13 +336,6 @@ function renderActiveBoard() {
                     class="swatch-dot ${card.color === ck ? 'selected' : ''}"
                     style="background-color:${cv.bg};" title="${cv.label}"></button>
           `).join('')}
-          <span style="width:100%;height:1px;background:rgba(15,23,42,0.14);margin:2px 0;"></span>
-          <button type="button" data-toggle-card-pov="W" data-id="${card.id}" class="pov-opt ${cardPov.includes('W') ? 'selected' : ''}">
-            <span class="pov-dot w">W</span><span>Williams</span>
-          </button>
-          <button type="button" data-toggle-card-pov="E" data-id="${card.id}" class="pov-opt ${cardPov.includes('E') ? 'selected' : ''}">
-            <span class="pov-dot e">E</span><span>Evelyn</span>
-          </button>
         </div>
       ` : '';
 
@@ -349,7 +344,6 @@ function renderActiveBoard() {
           ${povBadgesHtml}
           <div class="card-head ${isCollapsed ? '' : 'expanded'}">
             <span class="drag-handle card-grip" data-drag-card="${card.id}" title="Mover">${SVG.grip}</span>
-            <button type="button" data-action="toggle-color" data-id="${card.id}" class="pin-btn" style="background-color:${theme.pin};" title="Color y POV"></button>
             <textarea data-edit-field="title" data-id="${card.id}" data-min-h="20" rows="1" placeholder="Titulo..." class="auto-field card-title-inp chalk-font">${esc(card.title)}</textarea>
             <button type="button" data-action="open-full" data-id="${card.id}" class="card-act-btn" title="Abrir hoja completa">${SVG.pencil}</button>
             <button type="button" data-action="toggle-collapse" data-id="${card.id}" class="card-act-btn" title="${isCollapsed ? 'Desplegar' : 'Plegar'}">${isCollapsed ? SVG.expand : SVG.minus}</button>
@@ -582,19 +576,19 @@ function renderFullEditor() {
         <div class="pov-picker">
           <button type="button" id="full-back" class="full-btn dark">Volver</button>
           <button type="button" data-full-pov="W" class="pov-opt ${cardPov.includes('W') ? 'selected' : ''}" title="POV Williams">
-            <span class="pov-dot w">W</span><span>Williams</span>
+            ${SVG.povW}<span>Williams</span>
           </button>
           <button type="button" data-full-pov="E" class="pov-opt ${cardPov.includes('E') ? 'selected' : ''}" title="POV Evelyn">
-            <span class="pov-dot e">E</span><span>Evelyn</span>
+            ${SVG.povE}<span>Evelyn</span>
           </button>
         </div>
         <div class="full-title-row">
-          <button type="button" id="full-pin" class="pin-btn" style="background-color:${theme.pin};width:20px;height:20px;" title="Color"></button>
           <input type="text" id="full-title-inp" value="${esc(card.title)}" placeholder="Titulo..." class="full-title-inp chalk-font" />
         </div>
       </div>
       <div class="full-controls">
         <button type="button" id="full-cloud-save" class="full-btn dark">Guardar</button>
+        <button type="button" id="full-color-btn" class="full-btn ${fullShowColors ? 'active' : ''}">Color</button>
         <button type="button" id="full-add-sub" class="full-btn">+ Subtitulo</button>
         <button type="button" data-full-mode="edit" class="full-btn ${mode === 'edit' ? 'active' : ''}">Editar</button>
         <button type="button" data-full-mode="preview" class="full-btn ${mode === 'preview' ? 'active' : ''}">Vista</button>
@@ -626,7 +620,7 @@ function renderFullEditor() {
 
   document.getElementById('full-back').addEventListener('click', closeFullEditor);
   document.getElementById('full-cloud-save').addEventListener('click', e => handleCloudSave(e.currentTarget));
-  document.getElementById('full-pin').addEventListener('click', () => {
+  document.getElementById('full-color-btn').addEventListener('click', () => {
     fullShowColors = !fullShowColors;
     renderFullEditor();
   });
