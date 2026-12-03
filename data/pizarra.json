@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T12:06:24.521Z",
+  "updatedAt": "2026-12-03T13:54:21.204Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -12,25 +12,25 @@
           "id": "c_4_p1a",
           "title": "1.ª PARTE · CLASES",
           "subtitle": "Transcurso Primera Parte del Curso",
-          "width": 388
+          "width": 402
         },
         {
           "id": "c_4_p1b",
           "title": "VIAJE FIN DE CURSO",
           "subtitle": "Formación Oficial del Grupo de Culos",
-          "width": 340
+          "width": 457
         },
         {
           "id": "c_4_p2",
-          "title": "2.ª PARTE · POST-PASCUA",
-          "subtitle": "26 abr - 17 jun 2022",
-          "width": 279
+          "title": "2.ª PARTE · CLASES",
+          "subtitle": "Transcurso Segunda Parte del Curso",
+          "width": 470
         },
         {
           "id": "c_4_ver",
           "title": "VERANO 2022",
           "subtitle": "18 jun - 11 sep 2022",
-          "width": 321
+          "width": 454
         }
       ],
       "cards": [
@@ -38,9 +38,13 @@
           "id": "x_ndlccd1",
           "col": "c_4_p1a",
           "color": "yellow",
+          "pov": [
+            "W",
+            "E"
+          ],
           "title": "Comienzo Curso",
-          "body": "/* Williams */\nDesde años que no entiendo porque al acabar verano hay que volver a clase y mucho menos porque hay que madrugar, para ir a dar clase con los profesores de siempre y a las horas de siempre. Además me parece absurdo que todos los años barajen los cursos y los compañeros cambien cada año, por suerte sigue estando mi mejor amigo con quien construí una increíble amistad el año pasado.\n\nPor suerte mi mejor amigo ##Peter##, sigue en clase conmigo y descripciones físicas de ambos algunas personas los llegan a confundir casi con primos.\n\n__Williams percibe a dos gemelas en la clase, le parece curioso ya que es la primera vez que comparte clase con estas chicas casi idénticas en el instituto.__\n\nDa las gracias a __DIOS__ por no tener clase con el profesor de matemáticas ##Fidel##, aunque por desgracia no se ha podido librar de la profesora de clases de lenguas.\n\n/* Evelyn */\nLa vuelta a clase no le desagrada, pero preferiría estar en Urbanova con sus amigos, aún así la parte de tener un horario fijo y el archivador limpio y organizado para comenzar el curso le transmite tranquilidad.\n\nNo lo convence del todo la idea de tener que compartir clase con su hermana ##Katelyn## ya que los profesores son incapaces de diferenciar ni aprender sus nombre con propiedad.\n\n__Evelyn percibe a un chico alto que no conoce que esta haciendo bulla en clase desde el primer día con su compañero de mesa__\n\n",
-          "collapsed": true,
+          "body": "/* Williams */\nDesde años que no entiendo porque al acabar verano hay que volver a clase y mucho menos porque hay que madrugar, para ir a dar clase con los profesores de siempre y a las horas de siempre. Además me parece absurdo que todos los años barajen los cursos y los compañeros cambien cada año.\n\nPor suerte mi mejor amigo ##Peter##, sigue en clase conmigo y desde el año pasado que nos llevamos increíble. Con él, el tiempo pasa más rápido y las clases son más fluidas.\n\n\n__Williams percibe a dos gemelas en la clase, le parece curioso ya que es la primera vez que comparte clase con estas chicas casi idénticas en el instituto.__\n\nDa las gracias a __DIOS__ por no tener clase con el profesor de matemáticas ##Fidel##, aunque por desgracia no se ha podido librar de la profesora de clases de lenguas.\n\n/* Evelyn */\nLa vuelta a clase no le desagrada, pero preferiría estar en Urbanova con sus amigos, aún así la parte de tener un horario fijo y el archivador limpio y organizado para comenzar el curso le transmite tranquilidad.\n\nNo lo convence del todo la idea de tener que compartir clase con su hermana ##Katelyn## ya que los profesores son incapaces de diferenciar ni aprender sus nombre con propiedad.\n\n__Evelyn percibe a un chico alto que no conoce que esta haciendo bulla en clase desde el primer día con su compañero de mesa__\n\n",
+          "collapsed": false,
           "foldedSections": {
             "sec_1": false,
             "sec_2": false
@@ -50,6 +54,10 @@
           "id": "x_q6ts6z9",
           "col": "c_4_p1a",
           "color": "green",
+          "pov": [
+            "W",
+            "E"
+          ],
           "title": "Rutina Diaria",
           "body": "/* Williams */\nDesde el primer día odia madrugar e ir a clase usando el bus, lo único que le anima son las clases de Educación Física y hablar con ##Peter##.\n\nLe tiran de manera frecuente la bronca por hablar incluso cuando todos hablan por tener una voz más fuerte, la profesora que más lo \"odia\" es la profesora de Lenguas. En una clase ##Peter## le fue a lanzar un papel a Williams y le dió a la profesora. \n\nA ##Williams## lo tiran de clase y aunque parece extraño ya está acostumbrado a que esta profesora lo eche fuera es algo recurrente desde que comenzó a dar clases con ella __(hace ya 3 años)__.\n/* Evelyn */\nNo le gusta cabrear a los profesores aunque a más de uno lo habría enviado a la mierda, tiene claro que si lucha contra ellos tiene más que perder que de ganar. Le parece curiosa la forma de ##Wiliams## de pasar de todo, se ha percatado de que no __tonto__ porque no saca malas notas y que tal vez solo es un chico que le gusta llamar la atención animando las clases.\n\n__Evelyn ve también como su apariencia es un poco descuidad y como llega a venir a clase 7 días con la misma sudadera__",
           "collapsed": true,
@@ -62,6 +70,10 @@
           "id": "x_40f32d4",
           "col": "c_4_p1a",
           "color": "pink",
+          "pov": [
+            "W",
+            "E"
+          ],
           "title": "Extra Curriculares",
           "body": "/* Williams */\nLleva años jugando a baloncesto, pero no es hasta hace poco que se lo está tomando enserio. Justo en su clase tiene un compañero de equipo ##Ethan##, que ha comenzado a salir con una de las celebritos del curso la hermana gemela de Evelyn, es decir ##Katelyn##.\n\n##Ethan## tiene la manía de defender en baloncesto pellizcando culos, siempre esta compitiendo con ##Williams## sobre quien es el mejor defensor del equipo.\n\n__Katelyn a veces va a mirar los entrenos de Ethan y acaba conociendo de forma indirecta a Williams, comenzado a hablar más en clase.__\n/* Evelyn */\nVa a clases de Muay-Thay con su hermana, allí aprovechan para golpearse sin piedad entre ellas y demostrar que si alguien se mete con estas chicas no habrá piedad alguna. Desde hace un tiempo sabe que ##Ethan## está saliendo con  ##Katelyn##, porque entre hermanas pueden llover golpes pero no se oculta ningún secreto.",
           "collapsed": true,
@@ -74,7 +86,10 @@
         {
           "id": "x_bamaeu2",
           "col": "c_4_p1a",
-          "color": "orange",
+          "color": "coral",
+          "pov": [
+            "W"
+          ],
           "title": "Clase Educación Física",
           "body": "/* Williams */\nPosiblemente educación física sea la mejor asignatura del año, lastima que el profesor haya decidido meter en la rutina \"Saltar a la Comba\". ¿Qué es esto? Entre eso y el examen de elasticidad donde sacó un expendido cero, parece que este año para llegar al 10 va a tener que aprender a hacer saltos cruzados.\n\nAdemás el puto ##Peter## solo hace que descojonarse mientras me graba con el móvil intentando hacer la rutina al detalle y sin errores para enviársela al profesor. No se como lo hago para acabar siempre fallando en el último salto cruzado.\n\n__Al acabar la clase sudado veo como ##Katelyn## llama a ##Ethan##, y mi compañero de equipo corre como perro a su amo con toda la inocencia del mundo. \n\n__Entonces algo extraño sucede, ##Katelyn## le asenta una llave laterar cayendo de plomo contra el suelo. Suena fatal y en cierta parte me preocupo, pobre desgraciado - pienso mientras me rió de la situación.__",
           "collapsed": true,
@@ -85,7 +100,10 @@
         {
           "id": "x_kzawb73",
           "col": "c_4_p1a",
-          "color": "coral",
+          "color": "blue",
+          "pov": [
+            "E"
+          ],
           "title": "Clase Lenguas",
           "body": "/* Evelyn */\nDesde que ##Katelyn## está saliendo con ##Ethan##, es más frecuente ver a ##Williams## cerca de mi mesa a veces pasa a saludar a mi hermana y otras a hablar con su compañero de baloncesto que desde hace unos meses parece una lapa y no se despega de mi hermana. A veces me pregunto si de verdad tiene casa o algo vive a dos calles de la mía pero aún así esos dos no saben separarse uno de otro y yo siempre acabo en medio.\n\nHablar de distribución de bolis y de entregas de clase, como ##Williams## le enseña siempre los mismos deberes y la profesora no se entera de nada, a veces entregan los y se lo pasan entre compañeros. __Posit con faltas de ortografía__\n\n__La profesora de lenguas empieza a dar clase, pero toda la clase sigue hablando, incluso yo las clases son muy aburridas y últimamente pasarlas es más entretenido gracias a mi nuevo grupo de amigas. Me llevo especialmente bien con ##Alba## a veces la veo imitando la pronunciación y gestos de la profesora y no puedo evitar reírme.__\n\nMientras se escucha un barullo generar en toda la clase la profesora suelta:\n- ##Williams## fora de clase.\n- Otra vez, ¿Yo? Lo tuyo es manía, si estaban hablando todos.\n\n__En cierta parte es verdad, todos hablábamos pero parece que su voz llamativa no solo consigue llamar mi atención sino también la de los profesores. En cierta parte pienso pobrecito, pero bueno el resultado ya esta decidido.__\n\n##Williams## sale solo fuera resoplando y la profesora, continua la clase ahora con un ambiente más callado. Al cabo de unos minutos, la profesora se pone a hacerme una pregunta. Entonces lo veo a ##Williams## arrastrándose como un gusano por la puerta de clase, comienzo a intentar disimular mi sorpresa y las ganas de reírme mientras hago la cara de poker de mi vida para que la profesora no se entere. Mientras contesto veo como cada vez se acerca más a su sitio, no comprendo como la profesora no se entera si ahora se percibe un murmullo y risa general y ha avanzado casi 5 metros hacía su sitio como si de una misión secreta se tratara.\n\nEntonces veo a la profesora girarse y verlo tirado en el suelo, sin moverse como si pensara que si no se movía sería invisible o algo.\n\n- ##Williammm!!! Fuera de clase.##\n\nToda la clase se comienza a reír obviamente, yo no esta exenta no sé como este chico es capaz de crear situaciones tan surrealistas en un aula de instituto pienso mientras me río en mi mente.",
           "collapsed": true,
@@ -99,6 +117,9 @@
           "id": "x_74n006h",
           "col": "c_4_p1b",
           "color": "yellow",
+          "pov": [
+            "W"
+          ],
           "title": "Cazador de Gatitas",
           "body": "/* Williams */\nDesde hace tiempo que espero este viaje de fin de curso, a lo largo del curso posiblemente ya he conocido a todos y cada uno de mis compañeros de clase. Entre estos nuevos conocidos se encuentran dos chicas que se podría decir que están bastante locas, aunque no deberían ser palabras que salgan de mi boca, ya que sin duda ##Peter## y yo no estamos ni cerca mejor que ellas. Se llaman ##Noah## y ##Samara##, desde hace tiempo hablamos de todo a la hora del patio, a veces de romance, otras aprovechamos para criticar a ##Ethan## que también forma parte de este grupo y otras para hablar de gustos amorosos.\n\nAdemás últimamente a ##Peter##, la ha dado por denominarse mi maestro, solo hace que hablar de como seducir mujeres y que me va a enseñar a ser un buen \"cazador\". No, por si había alguna duda ##Peter## no tiene pareja y tampoco lo he visto ligar más allá de usar su preciosa carita para atraer a alguna chica desprevenida (creo que ##Samara## hga sido otra victima ), pero bueno no me importa es divertido. Además últimamente estamos incluso hablando de escribir un libro \"El Cazador de Gatitas\", quien sabe tal vez así no tenga que vender las papeletas para el viaje de fin de curso a mi inocente familia.",
           "collapsed": true,
@@ -110,6 +131,9 @@
           "id": "x_7stwrsg",
           "col": "c_4_p1b",
           "color": "blue",
+          "pov": [
+            "E"
+          ],
           "title": "Preparación Viaje de Fin / Llegada",
           "body": "/* Evelyn */\n¿?",
           "collapsed": true,
@@ -119,6 +143,7 @@
           "id": "x_hne5zwp",
           "col": "c_4_p1b",
           "color": "green",
+          "pov": [],
           "title": "Creamos ¡Viva los Culos!",
           "body": "",
           "collapsed": true,
@@ -128,7 +153,18 @@
           "id": "x_hz0dk3m",
           "col": "c_4_p1b",
           "color": "coral",
+          "pov": [],
           "title": "Reuniones Habitación",
+          "body": "",
+          "collapsed": true,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_2ebj5re",
+          "col": "c_4_p1b",
+          "color": "blue",
+          "pov": [],
+          "title": "Escape Habitación Chicas",
           "body": "",
           "collapsed": true,
           "foldedSections": {}
@@ -137,6 +173,7 @@
           "id": "x_jyywbin",
           "col": "c_4_p1b",
           "color": "pink",
+          "pov": [],
           "title": "Caldea",
           "body": "",
           "collapsed": true,
@@ -146,6 +183,7 @@
           "id": "x_xvasgav",
           "col": "c_4_p1b",
           "color": "orange",
+          "pov": [],
           "title": "Patinaje Sobre Hielo",
           "body": "",
           "collapsed": true,
@@ -155,6 +193,7 @@
           "id": "x_ucyxobi",
           "col": "c_4_p1b",
           "color": "yellow",
+          "pov": [],
           "title": "Vuelta Bus",
           "body": "",
           "collapsed": true,
@@ -164,6 +203,7 @@
           "id": "x_eoh8twc",
           "col": "c_4_p2",
           "color": "green",
+          "pov": [],
           "title": "Presentación Historia",
           "body": "",
           "collapsed": true,
@@ -173,6 +213,7 @@
           "id": "x_q8jxuel",
           "col": "c_4_p2",
           "color": "orange",
+          "pov": [],
           "title": "Dibujo Will Smith",
           "body": "",
           "collapsed": true,
@@ -182,6 +223,7 @@
           "id": "x_y4pcote",
           "col": "c_4_p2",
           "color": "blue",
+          "pov": [],
           "title": "Baile Educación Física",
           "body": "",
           "collapsed": true,
@@ -191,6 +233,7 @@
           "id": "x_biohelp",
           "col": "c_4_p2",
           "color": "pink",
+          "pov": [],
           "title": "Raquetazo a Vic",
           "body": "",
           "collapsed": true,
@@ -200,6 +243,7 @@
           "id": "x_72u5b0r",
           "col": "c_4_p2",
           "color": "yellow",
+          "pov": [],
           "title": "Llamada Accidental",
           "body": "",
           "collapsed": true,
@@ -209,7 +253,8 @@
           "id": "x_v1xvood",
           "col": "c_4_p2",
           "color": "green",
-          "title": "Vela y final de curso",
+          "pov": [],
+          "title": "Vela",
           "body": "",
           "collapsed": true,
           "foldedSections": {}
@@ -218,6 +263,7 @@
           "id": "x_ndqke3v",
           "col": "c_4_ver",
           "color": "yellow",
+          "pov": [],
           "title": "Cine",
           "body": "",
           "collapsed": true,
@@ -227,6 +273,7 @@
           "id": "x_1seusr2",
           "col": "c_4_ver",
           "color": "blue",
+          "pov": [],
           "title": "Playa",
           "body": "",
           "collapsed": true,
@@ -236,6 +283,7 @@
           "id": "x_eh850lw",
           "col": "c_4_ver",
           "color": "pink",
+          "pov": [],
           "title": "Bolos",
           "body": "",
           "collapsed": true,
