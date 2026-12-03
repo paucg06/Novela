@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T19:22:52.038Z",
+  "updatedAt": "2026-12-03T19:23:05.796Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -357,10 +357,12 @@
           "type": "note",
           "col": "c_4_ver",
           "color": "blue",
-          "pov": [],
+          "pov": [
+            "E"
+          ],
           "title": "Playa",
           "body": "",
-          "collapsed": true,
+          "collapsed": false,
           "foldedSections": {}
         },
         {
