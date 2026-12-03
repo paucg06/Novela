@@ -1498,10 +1498,14 @@ html, body {
   margin: 24px 0 20px;
 }
 
+.book-scene-div.book-toc-divider {
+  margin: 4px 0 10px;
+}
+
 .book-ornament-svg {
-  width: 145px;
-  max-width: 68%;
-  height: 18px;
+  width: 176px;
+  max-width: 74%;
+  height: 24px;
   display: block;
 }
 

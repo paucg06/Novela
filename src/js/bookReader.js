@@ -22,8 +22,8 @@ import {
 import { fetchRepoBook, pushRepoBook } from './githubSync.js';
 
 function buildOrnamentSvg() {
-  const cx = 130;
-  const y0 = 21;
+  const cx = 140;
+  const y0 = 20;
   const spiral = (x0, yC, r0, r1, a0, a1, steps = 20) => {
     const pts = [];
     for (let i = 0; i <= steps; i++) {
@@ -34,10 +34,33 @@ function buildOrnamentSvg() {
     }
     return pts.join(' ');
   };
+  const leafPath = (ax, ay, len, wid, angleDeg, sign) => {
+    const rad = (angleDeg * Math.PI) / 180;
+    const ux = sign * Math.cos(rad);
+    const uy = -Math.sin(rad);
+    const nx = -uy;
+    const ny = ux;
+    const tx = ax + ux * len;
+    const ty = ay + uy * len;
+    const c1x = ax + ux * (0.34 * len) + nx * (0.52 * wid);
+    const c1y = ay + uy * (0.34 * len) + ny * (0.52 * wid);
+    const c2x = ax + ux * (0.72 * len) + nx * (0.24 * wid);
+    const c2y = ay + uy * (0.72 * len) + ny * (0.24 * wid);
+    const d1x = ax + ux * (0.72 * len) - nx * (0.24 * wid);
+    const d1y = ay + uy * (0.72 * len) - ny * (0.24 * wid);
+    const d2x = ax + ux * (0.34 * len) - nx * (0.52 * wid);
+    const d2y = ay + uy * (0.34 * len) - ny * (0.52 * wid);
+    return (
+      `<path d="M${ax.toFixed(1)} ${ay.toFixed(1)} ` +
+      `C${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)} ` +
+      `C${d1x.toFixed(1)} ${d1y.toFixed(1)} ${d2x.toFixed(1)} ${d2y.toFixed(1)} ${ax.toFixed(1)} ${ay.toFixed(1)} Z" ` +
+      'fill="#292524"/>'
+    );
+  };
   const side = sign => {
-    const gap = 11;
-    const armEnd = 88;
-    const bendR = 10;
+    const gap = 10.6;
+    const armEnd = 86;
+    const bendR = 9.6;
     const arm = [`M${(cx + sign * gap).toFixed(1)} ${y0}`, `L${(cx + sign * armEnd).toFixed(1)} ${y0}`];
     for (let i = 1; i <= 10; i++) {
       const ang = -Math.PI / 2 + (Math.PI / 2) * (i / 10);
@@ -46,19 +69,38 @@ function buildOrnamentSvg() {
     const sx = cx + sign * (armEnd + bendR);
     const sy = y0 - bendR;
     const inSp = sign === -1
-      ? spiral(sx - sign * 6.2, sy, 6.2, 1.2, Math.PI, Math.PI - 2.65 * Math.PI)
-      : spiral(sx - sign * 6.2, sy, 6.2, 1.2, 0, 2.65 * Math.PI);
+      ? spiral(sx - sign * 5.9, sy, 5.9, 1.1, Math.PI, Math.PI - 2.65 * Math.PI)
+      : spiral(sx - sign * 5.9, sy, 5.9, 1.1, 0, 2.65 * Math.PI);
     const outSp = sign === -1
-      ? spiral(sx + sign * 4.2, sy, 4.2, 0.9, 0, 2.45 * Math.PI)
-      : spiral(sx + sign * 4.2, sy, 4.2, 0.9, Math.PI, Math.PI - 2.45 * Math.PI);
+      ? spiral(sx + sign * 4.0, sy, 4.0, 0.85, 0, 2.45 * Math.PI)
+      : spiral(sx + sign * 4.0, sy, 4.0, 0.85, Math.PI, Math.PI - 2.45 * Math.PI);
+
+    const leaves = [
+      [21.6, -36, 11.8, 5.0],
+      [36.8, 76, 12.2, 5.1],
+      [52.8, -74, 11.8, 5.0],
+      [68.8, 36, 12.2, 5.1]
+    ].map(([d, ang, l, w]) => leafPath(cx + sign * d, y0, l, w, ang, sign)).join('');
+
+    const bx = cx + sign * 91.2;
+    const by = y0 - 2.2;
+    const tx = cx + sign * 113.6;
+    const ty = y0 + 9.4;
+    const endLeaf =
+      `<path d="M${bx.toFixed(1)} ${by.toFixed(1)} C${(bx + sign * 10).toFixed(1)} ${(by - 4.6).toFixed(1)} ${(tx - sign * 3.6).toFixed(1)} ${(ty - 9).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}" fill="none" stroke="#292524" stroke-width="1.6" stroke-linecap="round"/>` +
+      `<path d="M${bx.toFixed(1)} ${by.toFixed(1)} C${(bx + sign * 4.4).toFixed(1)} ${(by + 7).toFixed(1)} ${(tx - sign * 9.6).toFixed(1)} ${(ty + 3).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}" fill="none" stroke="#292524" stroke-width="1.6" stroke-linecap="round"/>` +
+      `<path d="M${bx.toFixed(1)} ${by.toFixed(1)} C${(bx + sign * 7.2).toFixed(1)} ${(by + 1).toFixed(1)} ${(tx - sign * 6.8).toFixed(1)} ${(ty - 2.6).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}" fill="none" stroke="#292524" stroke-width="1.4" stroke-linecap="round"/>`;
+
     return (
       `<path d="${arm.join(' ')}" fill="none" stroke="#292524" stroke-width="1.7" stroke-linecap="round"/>` +
       `<path d="${inSp}" fill="none" stroke="#292524" stroke-width="1.7" stroke-linecap="round"/>` +
       `<path d="${outSp}" fill="none" stroke="#292524" stroke-width="1.7" stroke-linecap="round"/>` +
-      `<circle cx="${sx.toFixed(1)}" cy="${(sy - 9.2).toFixed(1)}" r="1.8" fill="#292524"/>`
+      `<circle cx="${sx.toFixed(1)}" cy="${(sy - 9.0).toFixed(1)}" r="1.7" fill="#292524"/>` +
+      leaves +
+      endLeaf
     );
   };
-  return `<svg class="book-ornament-svg" viewBox="0 0 260 28" aria-hidden="true">${side(-1)}${side(1)}<circle cx="130" cy="21" r="6.2" fill="#1c1917"/><polygon points="130,17.2 133.8,21 130,24.8 126.2,21" fill="#faf6ed"/></svg>`;
+  return `<svg class="book-ornament-svg" viewBox="0 0 280 34" aria-hidden="true">${side(-1)}${side(1)}<circle cx="140" cy="20" r="6.4" fill="#1c1917"/><polygon points="140,16.4 143.6,20 140,23.6 136.4,20" fill="#faf6ed"/></svg>`;
 }
 
 const ORNAMENT_SVG = buildOrnamentSvg();
@@ -211,7 +253,7 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
         <div class="book-page-head"><span class="book-head-chap">Índice</span><span></span></div>
         <div class="book-page-body book-inner-toc-body">
           <h2 class="book-inner-toc-title">ÍNDICE</h2>
-          <div class="book-scene-div">${ORNAMENT_SVG}</div>
+          <div class="book-scene-div book-toc-divider">${ORNAMENT_SVG}</div>
           <div class="book-inner-toc-list">
             ${entries.map(ent => `
               <button type="button" data-bk-goto="${ent.startIdx}" class="book-inner-toc-row">
