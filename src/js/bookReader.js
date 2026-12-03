@@ -104,7 +104,7 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
       chapterStartMap = {};
       return;
     }
-    const chars = isSpreadMode ? 1050 : (window.innerWidth < 640 ? 960 : 1250);
+    const chars = isSpreadMode ? 900 : (window.innerWidth < 640 ? 850 : 1080);
     const res = paginateBook(bookState, chars);
     pagesCache = res.pages;
     chapterStartMap = res.chapterStartPage;

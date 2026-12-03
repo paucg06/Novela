@@ -1495,7 +1495,7 @@ html, body {
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 12px 0;
+  margin: 24px 0 20px;
 }
 
 .book-ornament-svg {
