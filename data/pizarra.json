@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T17:51:31.601Z",
+  "updatedAt": "2026-12-03T17:52:34.687Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -221,10 +221,12 @@
           "type": "note",
           "col": "c_4_p1b",
           "color": "orange",
-          "pov": [],
+          "pov": [
+            "E"
+          ],
           "title": "Patinaje Sobre Hielo",
           "body": "",
-          "collapsed": true,
+          "collapsed": false,
           "foldedSections": {}
         },
         {
