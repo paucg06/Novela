@@ -1,389 +1,398 @@
 {
-  "updatedAt": "2026-12-03T17:54:04.794Z",
+  "updatedAt": "2026-12-03T17:58:11.754Z",
   "meta": {
     "title": "Libro I",
-    "subtitle": "Capítulos 1 al 3",
+    "subtitle": "Capítulos 1 al 3 (Primera Persona)",
     "author": "Pau"
   },
   "chapters": [
     {
-      "id": "ch_q662r7j",
+      "id": "ch_z36r142",
       "num": "CAPÍTULO 1",
       "title": "Comienzo y rutina",
       "blocks": [
         {
-          "id": "b_gq8i3im",
+          "id": "b_uva445k",
           "type": "pov",
           "name": "Williams"
         },
         {
-          "id": "b_mb6kwdl",
+          "id": "b_fxkn9us",
           "type": "para",
-          "text": "Williams llevaba años sin comprender por qué tenía que acabarse el verano ni mucho menos por qué tenías que madrugar todas las mañanas para plantarte en un aula a ver a los mismos profesores a las mismas horas de siempre. Por si no fuera suficientemente absurdo, al instituto le daba por barajar al alumnado cada septiembre como si fuese un sorteo al azar, obligando a todo el mundo a empezar de cero según lo que te tocara en la lotería de clase. Los compañeros cambiaban cada curso; los profesores, en cambio, seguían siendo los mismos. Él mismo llevaba tres años seguidos repitiendo con dos de ellos con los que había pasado seguramente más minutos castigado en el pasillo que sentado dentro."
+          "text": "Llevo años sin comprender por qué tiene que acabarse el verano ni mucho menos por qué hay que madrugar todas las mañanas para plantarte en un aula a ver a los mismos profesores a las mismas horas de siempre. Por si no fuera suficientemente absurdo, al instituto le da por barajar al alumnado cada septiembre como si fuese un sorteo al azar, obligándonos a empezar de cero según lo que toque en la lotería de clase. Los compañeros cambian cada curso; los profesores, en cambio, siguen siendo exactamente los mismos. Yo mismo llevo tres años seguidos repitiendo con dos de ellos con los que he pasado seguramente más minutos castigado en el pasillo que sentado dentro."
         },
         {
-          "id": "b_km8jn8f",
+          "id": "b_xf23771",
           "type": "para",
-          "text": "Por suerte, este año volvía a estar con su mejor amigo Luke. Desde el curso anterior se llevaban tan bien que con él las mañanas pesaban la mitad y las horas muertas pasaban bastante más rápido. Algunas personas por los pasillos los confundían incluso con primos o hermanos por el pelo rubio y rizado de los dos. A Williams no le molestaba ni lo más mínimo; de hecho, Luke se había convertido en lo más parecido a tener un hermano de su misma edad, algo que siempre le había dado curiosidad saber cómo sería."
+          "text": "Por suerte, este año vuelvo a estar con mi mejor amigo Luke. Desde el curso anterior nos llevamos tan bien que con él las mañanas pesan la mitad y las horas muertas pasan bastante más rápido. Algunas personas por los pasillos nos confunden incluso con primos o hermanos por el pelo rubio y rizado de los dos. A mí no me molesta ni lo más mínimo; de hecho, Luke se ha convertido en lo más parecido a tener un hermano de mi misma edad, algo que siempre me ha dado curiosidad saber cómo sería."
         },
         {
-          "id": "b_ir80p6o",
+          "id": "b_80rqmta",
           "type": "para",
-          "text": "Nada más cruzar la puerta del aula, vio a Luke sentado ya con esa sonrisa suya entre burlona y sobrada, mirándolo de arriba abajo como quien confirma sin decir palabra que Williams venía con los ojos hinchados y el pelo hecho un desastre."
+          "text": "Nada más cruzar la puerta del aula, veo a Luke sentado ya con esa sonrisa suya entre burlona y sobrada, mirándome de arriba abajo como quien confirma sin decir palabra que vengo con los ojos hinchados y el pelo hecho un desastre."
         },
         {
-          "id": "b_x9jsw0m",
+          "id": "b_f5lcghw",
           "type": "para",
-          "text": "—Tío, no des por culo, que odio levantarme —soltó Williams dejándose caer en la silla de al lado, todavía con cara de no haber terminado de despertarse."
+          "text": "—Tío, no des por culo, que odio levantarme —suelto dejándome caer en la silla de al lado, todavía con cara de no haber terminado de despertarme."
         },
         {
-          "id": "b_e8ir6cp",
+          "id": "b_s139xm9",
           "type": "para",
-          "text": "Luke se rio por lo bajo antes de inclinarse hacia él con cara de traer una buena noticia."
+          "text": "Luke se ríe por lo bajo antes de inclinarse hacia mí con cara de traer una buena noticia."
         },
         {
-          "id": "b_xbw7eco",
+          "id": "b_rrsmwu5",
           "type": "para",
           "text": "—¿Te has enterado ya de que este año cambiamos de profesor de Matemáticas?"
         },
         {
-          "id": "b_kl9rk2y",
+          "id": "b_3gdbez2",
           "type": "para",
-          "text": "—No me jodas —se incorporó Williams casi de golpe, esperando que no fuera una broma—. ¿Por fin me puedo escapar de la maldición?"
+          "text": "—No me jodas —me incorporo casi de golpe, esperando que no sea una broma—. ¿Por fin me puedo escapar de la maldición?"
         },
         {
-          "id": "b_h9rh94m",
+          "id": "b_0k8rkax",
           "type": "para",
-          "text": "—Sí, sí, pero de la vieja no nos salvamos —remató Luke señalando el horario con la barbilla."
+          "text": "—Sí, sí, pero de la vieja no nos salvamos —remata Luke señalando el horario con la barbilla."
         },
         {
-          "id": "b_p6zpg3p",
+          "id": "b_rjaxl3k",
           "type": "para",
-          "text": "Era demasiado bonito para ser verdad, aunque sabiendo la suerte que solía gastar él para esas cosas, tampoco podía quejarse del todo. Al menos de una se libraba. Después de digerir la noticia, giró la cabeza para echar un ojo a ver quién había caído en el aula. Había caras nuevas, y entre ellas le llamaron enseguida la atención dos chicas exactamente iguales. Eran gemelas. Lo primero que pensó fue que aquello iba a ser un problema serio: si aprenderse un nombre normal ya no era su fuerte, acertar además con cuál de las dos era cada una se le antojaba casi imposible. Volvió la vista a su mesa y siguió a lo suyo con Luke."
+          "text": "Era demasiado bonito para ser verdad, aunque sabiendo la suerte que suelo gastar para estas cosas tampoco me puedo quejar del todo. Al menos de una me libro. Después de digerir la noticia, giro la cabeza para echar un ojo a ver quién ha caído en clase. Hay caras nuevas, y entre ellas me llaman enseguida la atención dos chicas exactamente iguales. Son gemelas. Lo primero que pienso es que eso va a ser un problema serio: si aprenderme un nombre normal ya no es mi fuerte, acertar además con cuál de las dos es cada una se me antoja casi imposible. Vuelvo la vista a mi mesa y sigo a lo mío con Luke."
         },
         {
-          "id": "b_etqki75",
+          "id": "b_ubub70f",
           "type": "para",
-          "text": "—¿Qué estabas mirando? —preguntó su amigo."
+          "text": "—¿Qué estabas mirando? —me pregunta."
         },
         {
-          "id": "b_m1kvgbf",
+          "id": "b_63q30yw",
           "type": "para",
-          "text": "—¿Y a ti qué te importa, payaso? —le contestó Williams sin miramiento, sonriendo con cara de que se metiera en sus asuntos."
+          "text": "—¿Y a ti qué te importa, payaso? —le contesto sin miramiento, sonriendo con cara de que se meta en sus asuntos."
         },
         {
-          "id": "b_x4vrhri",
+          "id": "b_zby41qb",
           "type": "scene"
         },
         {
-          "id": "b_u5yzx7z",
+          "id": "b_vydvlaa",
           "type": "pov",
           "name": "Evelyn"
         },
         {
-          "id": "b_cxnu5gx",
+          "id": "b_e05xg54",
           "type": "para",
-          "text": "A Evelyn la vuelta a clase no le desagradaba del todo. Por supuesto habría preferido seguir en Urbanova con sus amigos, sin deberes ni entregas rondando por la cabeza, pero el curso tenía algo que agradecía en silencio: la estabilidad. Volver a tener un horario fijo, saber qué tocaba cada día y estrenar su archivador limpio y organizado desde la primera semana le daba una tranquilidad real."
+          "text": "A mí la vuelta a clase no me desagrada del todo. Por supuesto habría preferido seguir en Urbanova con mis amigos, sin deberes ni entregas rondando por la cabeza, pero el curso tiene algo que agradezco en silencio: la estabilidad. Volver a tener un horario fijo, saber qué toca cada día y estrenar mi archivador limpio y organizado desde la primera semana me da una tranquilidad real."
         },
         {
-          "id": "b_uxt8jyn",
+          "id": "b_ylb2e55",
           "type": "para",
-          "text": "Lo que ya no la convencía tanto era tener que compartir aula otra vez con su hermana Kaitlyn. No era por ella, evidentemente, sino por los profesores, que año tras año demostraban ser incapaces de aprenderse sus nombres con un mínimo de propiedad. Ya había perdido la cuenta de cuántas veces las habían confundido desde que empezó a estudiar. Compartían altura y color de pelo, pero a Evelyn le parecía absurdo que cualquier adulto con dos dedos de frente no supiera distinguirlas después de meses viéndolas."
+          "text": "Lo que ya no me convence tanto es tener que compartir aula otra vez con mi hermana Kaitlyn. No es por ella, evidentemente, sino por los profesores, que año tras año demuestran ser incapaces de aprenderse nuestros nombres con un mínimo de propiedad. Ya he perdido la cuenta de cuántas veces nos han confundido desde que empecé a estudiar. Compartimos altura y color de pelo, pero me parece absurdo que cualquier adulto con dos dedos de frente no sepa distinguirnos después de meses viéndonos."
         },
         {
-          "id": "b_thsbwtd",
+          "id": "b_mm1bxz0",
           "type": "para",
-          "text": "Sumida en sus pensamientos sobre el curso, un ruido seco la sacó de golpe del silencio de su mesa: una voz demasiado alta para las ocho de la mañana."
+          "text": "Sumida en mis pensamientos sobre el curso, un ruido seco me saca de golpe del silencio de mi mesa: una voz demasiado alta para las ocho de la mañana."
         },
         {
-          "id": "b_wk6j6zb",
+          "id": "b_d1rg9tw",
           "type": "para",
-          "text": "¿Quién tenía tanta energía a esas horas?"
+          "text": "¿Quién tiene tanta energía a estas horas?"
         },
         {
-          "id": "b_bkcnvd8",
+          "id": "b_qhjx33r",
           "type": "para",
-          "text": "Miró hacia el otro lado y percibió a un chico alto al que no conocía absolutamente de nada, haciendo bulla con total descaro junto a su compañero de mesa sin disimular lo más mínimo. Justo entonces se abrió la puerta y entró la profesora."
+          "text": "Miro hacia el otro lado y percibo a un chico alto al que no conozco absolutamente de nada, haciendo bulla con total descaro junto a su compañero de mesa sin disimular lo más mínimo. Justo entonces se abre la puerta y entra la profesora."
         },
         {
-          "id": "b_c418jhx",
+          "id": "b_e4m9d5x",
           "type": "para",
           "text": "—Hola, soy vuestra tutora y a partir de ahora..."
         },
         {
-          "id": "b_2ltgjyp",
+          "id": "b_e4zdji6",
           "type": "para",
-          "text": "Evelyn devolvió su atención al frente y abrió el archivador. Aunque nunca le había gustado cabrear a los profesores —aunque por dentro a más de uno lo habría enviado a la mierda sin pestañear—, tenía muy claro cómo funcionaba un instituto: enfrentarse a ellos solo servía para perder notas que luego contarían para su futuro."
+          "text": "Devuelvo la atención al frente y abro el archivador."
         },
         {
-          "id": "b_fczmcpc",
-          "type": "para",
-          "text": "Por eso, conforme fueron pasando las primeras semanas y los primeros meses de rutina diaria, le resultaba cada vez más curioso observar a aquel chico —Williams— moverse por clase con cero contención, soltando la primera tontería que se le pasaba por la cabeza sin pararse a pensar en la bronca que vendría después. Al principio pensó que simplemente pasaba de todo y no daba golpe, pero al entregarse los primeros exámenes se llevó una pequeña sorpresa: de tonto no tenía un pelo. Sacaba notas bastante decentes. Observándolo desde su mesa, Evelyn dedujo que quizá solo era alguien a quien le gustaba animar las clases y llamar la atención para no aburrirse. Eso sí, discreto ni arreglado iba un rato: mientras el amigo rubio de al lado iba mucho más cuidado, a Williams llegó a verlo aparecer por clase hasta siete días seguidos con exactamente la misma sudadera, quedarse medio dormido en medio de una explicación o cambiarse directamente de sitio para charlar con sus amigos."
-        },
-        {
-          "id": "b_3zqj6ki",
-          "type": "para",
-          "text": "A veces era Ethan quien lo asaltaba entre horas para hablar de sus entrenamientos de baloncesto. Evelyn lo sabía de sobra porque hacía ya unos meses que Ethan estaba saliendo con su hermana Kaitlyn. Según lo que le contaba su hermana, esos dos tenían un pique rarísimo por ver quién defendía mejor en el equipo, hasta el punto de pellizcarse los culos mutuamente cuando les tocaba marcarse en pista. «Estos tíos de verdad que son muy raros», pensaba cada vez que escuchaba otra anécdota nueva."
-        },
-        {
-          "id": "b_0kpcjzu",
-          "type": "para",
-          "text": "Últimamente oía demasiadas historias de los dos, y no precisamente por curiosidad. El novio de su hermana se había convertido en una especie de lapa permanente. Siempre estaba pegado a ella tanto en clase como fuera. Había tardes en las que Evelyn se preguntaba seriamente si aquel chico tendría casa propia, porque vivía apenas a dos calles pero se pasaba media semana metido en la suya sin captar ni una sola indirecta cuando ella intentaba quedarse tranquila en su espacio. El único sitio donde podía cobrarse el peaje de tener un inquilino extra en casa eran las clases de Muay Thai con Kaitlyn. Allí, encima del tatami, aprovechaban para darse buenas palizas entre golpes y patadas, dejando claro que nadie se metía con ellas sin salir mal parado."
-        },
-        {
-          "id": "b_0rzyjt0",
+          "id": "b_laovt99",
           "type": "scene"
         },
         {
-          "id": "b_w05ci68",
+          "id": "b_fjlgat3",
+          "type": "para",
+          "text": "Aunque nunca me ha gustado cabrear a los profesores —por dentro a más de uno lo habría enviado a la mierda sin pestañear—, tengo muy claro cómo funciona un instituto: enfrentarte a ellos solo sirve para perder notas que luego cuentan para tu futuro."
+        },
+        {
+          "id": "b_hv8fc79",
+          "type": "para",
+          "text": "Por eso, conforme pasan las primeras semanas y los primeros meses de rutina diaria, me resulta cada vez más curioso observar a ese chico —Williams— moverse por clase con cero contención, soltando la primera tontería que se le pasa por la cabeza sin pararse a pensar en la bronca que vendrá después. Al principio pensé que simplemente pasaba de todo y no daba golpe, pero al entregarse los primeros exámenes me llevé una pequeña sorpresa: de tonto no tiene un pelo. Saca notas bastante decentes. Observándolo desde mi mesa, deduzco que quizá solo es alguien a quien le gusta animar las clases y llamar la atención para no aburrirse. Eso sí, discreto ni arreglado va un rato: mientras el amigo rubio de al lado va mucho más cuidado, a Williams he llegado a verlo aparecer por clase hasta siete días seguidos con exactamente la misma sudadera, quedarse medio dormido en medio de una explicación o cambiarse directamente de sitio para charlar con sus amigos."
+        },
+        {
+          "id": "b_d8odmuq",
+          "type": "para",
+          "text": "A veces es Ethan quien lo asalta entre horas para hablar de sus entrenamientos de baloncesto. Lo sé de sobra porque hace ya unos meses que Ethan empezó a salir con mi hermana Kaitlyn. Según lo que me cuenta ella, esos dos tienen un pique rarísimo por ver quién defiende mejor en el equipo, hasta el punto de pellizcarse los culos mutuamente cuando les toca marcarse en pista. «Estos tíos de verdad que son muy raros», pienso cada vez que escucho otra anécdota nueva."
+        },
+        {
+          "id": "b_nh2kdci",
+          "type": "para",
+          "text": "Últimamente oigo demasiadas historias de los dos, y no precisamente por curiosidad. El novio de mi hermana se ha convertido en una especie de lapa permanente. Siempre está pegado a ella tanto en clase como fuera. Hay tardes en las que me pregunto seriamente si ese chico tendrá casa propia, porque vive apenas a dos calles pero se pasa media semana metido en la mía sin captar ni una sola indirecta cuando intento quedarme tranquila en mi espacio. El único sitio donde puedo devolverle a mi hermana el peaje de meter un inquilino extra en casa son las clases de Muay Thai. Allí, encima del tatami, aprovechamos para darnos buenas palizas entre golpes y patadas, dejando claro que nadie se mete con nosotras sin salir mal parado."
+        },
+        {
+          "id": "b_w2l9iqk",
+          "type": "scene"
+        },
+        {
+          "id": "b_0qpxppg",
           "type": "pov",
           "name": "Williams"
         },
         {
-          "id": "b_0s3vnw7",
+          "id": "b_vfnkf5f",
           "type": "para",
-          "text": "Para Williams, en cambio, la rutina de cuarto era bastante más simple y bastante más pesada. Debería ser ilegal tener que plantarse diez minutos en la parada del autobús a primera hora con un frío en el que hasta los pingüinos llevarían bufanda. Lo único que le daba algo de ganas de entrar en aquel edificio eran las clases de Educación Física y cualquier rato suelto para hablar tonterías con Luke."
+          "text": "Para mí, en cambio, la rutina de cuarto es bastante más simple y bastante más pesada. Debería ser ilegal tener que plantarte diez minutos en la parada del autobús a primera hora con un frío en el que hasta los pingüinos llevarían bufanda. Lo único que me da algo de ganas de entrar en esta prisión son las clases de Educación Física y cualquier rato suelto para soltar tonterías con Luke."
         },
         {
-          "id": "b_bu9y1ey",
+          "id": "b_e9lywpf",
           "type": "para",
-          "text": "En el resto de asignaturas la historia se repetía igual casi cada día: aunque media clase estuviera hablando al mismo tiempo, la bronca caía siempre sobre él porque tenía una voz bastante más potente y reconocible que el resto. Y de todo el claustro, la que se llevaba la palma —él estaba convencido de que directamente lo odiaba— era la profesora de Lengua y Cultura. Hacía ya una semana que aquella mujer, una momia arrugada y amargada a ojos de Williams, lo había separado de Luke porque según ella no hacían otra cosa que hablar. Tampoco era culpa suya que sus explicaciones fueran tan somníferas que el cerebro buscara cualquier distracción solo para que el reloj avanzara más rápido."
+          "text": "En el resto de asignaturas la historia se repite igual casi cada día: aunque media clase esté hablando al mismo tiempo, la bronca me cae siempre a mí porque tengo una voz bastante más potente y reconocible que el resto. Y de todo el claustro, la que se lleva la palma —estoy convencido de que directamente me odia— es la profesora de Lengua y Cultura. Hace ya una semana que esa mujer, una momia arrugada y amargada a mis ojos, nos separó a Luke y a mí porque según ella no hacíamos otra cosa que hablar. Tampoco es culpa mía que sus explicaciones sean tan somníferas que mi cerebro busque cualquier distracción solo para que el reloj avance más rápido."
         },
         {
-          "id": "b_nhkrzvz",
+          "id": "b_e1qi0nx",
           "type": "para",
-          "text": "Le daba bastante rabia ver cómo había gente capaz de aguantar ese infierno sin despeinarse, como las gemelas del primer día, que contestaban a las preguntas como si nada. Por el contrario, él mantenía un récord personal difícil de superar en faltas de ortografía: había llegado a perder hasta tres puntos y medio en un examen por culpa de las tildes y las erratas. Y lo que más rabia le daba era que, pese a la dislexia y a los descuentos, seguía sacando seises; sin ese lastre estaba convencido de que habría competido de tú a tú contra ellas."
+          "text": "Me da bastante rabia ver cómo hay gente capaz de aguantar ese infierno sin despeinarse, como las gemelas del primer día, que contestan a las preguntas como si nada. Por el contrario, yo mantengo un récord personal difícil de superar en faltas de ortografía: he llegado a perder hasta tres puntos y medio en un examen por culpa de las tildes y las erratas. Y lo que más rabia me da es que, pese a la dislexia y a los descuentos, sigo sacando seises; sin ese lastre estoy convencido de que competiría de tú a tú contra esas dos."
         },
         {
-          "id": "b_71f1z9g",
+          "id": "b_vvt5rj2",
           "type": "para",
-          "text": "Una de aquellas mañanas eternas, mientras garabateaba cualquier cosa en su libreta para no dormirse, Luke dobló un papel dos filas más atrás y se lo lanzó. Calculó tan mal la puntería que el proyectil acabó dándole de lleno en la cara a la profesora. A Williams se le escapó una risa contenida, pensando por dentro que era lo mínimo que se merecía por haberlo separado de su amigo."
+          "text": "Una de estas mañanas eternas, mientras garabateo cualquier cosa en mi libreta para no dormirme, Luke dobla un papel dos filas más atrás y me lo lanza. Calcula tan mal la puntería que el proyectil acaba dándole de lleno en la cara a la profesora. Se me escapa una risa contenida, pensando que es lo mínimo que se merece por haberme separado de mi amigo."
         },
         {
-          "id": "b_nsapx6n",
+          "id": "b_tjiy1uw",
           "type": "para",
-          "text": "La profesora se giró fulminándolo al instante."
+          "text": "La profesora se gira fulminándome al instante."
         },
         {
-          "id": "b_z5q1tiu",
+          "id": "b_qentine",
           "type": "para",
-          "text": "—Williams, fora de classe! —gritó sin dudar un segundo."
+          "text": "—Williams, fora de classe! —grita sin dudar un segundo."
         },
         {
-          "id": "b_l461b95",
+          "id": "b_kzxwz99",
           "type": "para",
-          "text": "—¿Yo? Pero si yo no he sido —protestó Williams alzando la voz desde su sitio—. Ha sido Luke."
+          "text": "—¿Yo? Pero si yo no he sido —protesto alzando la voz desde mi sitio—. Ha sido Luke."
         },
         {
-          "id": "b_xtlj4bn",
+          "id": "b_4ycjph9",
           "type": "para",
-          "text": "—¿Pero qué dices? Yo no he sido —saltó Luke al segundo con toda la cara dura del mundo."
+          "text": "—¿Pero qué dices? Yo no he sido —salta Luke al segundo con toda la cara dura del mundo."
         },
         {
-          "id": "b_oqga5n0",
+          "id": "b_wqb6uea",
           "type": "para",
-          "text": "«Será cabrón», pensó Williams apretando los dientes. «Además de mala puntería, traidor. En el cambio de clase le parto las piernas, va a tener que subir las escaleras con los codos.»"
+          "text": "«Será cabrón», pienso apretando los dientes. «Además de mala puntería, traidor. En el cambio de clase le parto las piernas, va a tener que subir las escaleras con los codos.»"
         },
         {
-          "id": "b_fgtokd6",
+          "id": "b_xdirbsp",
           "type": "para",
-          "text": "—Fora de classe he dit —repitió la profesora señalándole la puerta."
+          "text": "—Fora de classe he dit —repite la profesora señalándome la puerta."
         },
         {
-          "id": "b_2ukb36h",
+          "id": "b_r02l9cd",
           "type": "para",
-          "text": "Sin más remedio, Williams recogió sus cosas y salió al pasillo refunfuñando por lo bajo. Antes de cerrar, echó un último vistazo adentro: Luke estaba rojo de aguantarse y se reía como un poseso junto con media clase ante la escena surrealista. Por lo menos, pensó mientras se quedaba solo otra vez en el pasillo, había servido para darle algo de vida a aquella hora muerta."
+          "text": "Sin más remedio, recojo mis cosas y salgo al pasillo refunfuñando por lo bajo. Antes de cerrar, echo un último vistazo adentro: Luke está rojo de aguantarse y se ríe como un poseso junto con media clase ante la escena surrealista. Por lo menos, pienso mientras me quedo otra vez en el solitario pasillo, he servido para darle algo de vida a esta hora muerta."
         }
       ]
     },
     {
-      "id": "ch_ndscftk",
+      "id": "ch_hczp19k",
       "num": "CAPÍTULO 2",
       "title": "Educación Física y Lengua",
       "blocks": [
         {
-          "id": "b_f2mtcp9",
+          "id": "b_o7q6uhr",
           "type": "pov",
           "name": "Williams"
         },
         {
-          "id": "b_gc15acr",
+          "id": "b_hqpccdx",
           "type": "para",
-          "text": "Posiblemente Educación Física fuera la mejor asignatura del curso, y eso ya era mucho decir teniendo en cuenta que al profesor se le había ocurrido meter en la evaluación una rutina de «Saltar a la Comba». Williams no recordaba haber visto jamás semejante prueba en unos Juegos Olímpicos. Entre aquello y el examen de elasticidad —donde había sacado un espléndido, redondo y reluciente cero—, parecía que para llegar al diez tocaba dominar saltos normales, cruzados, dobles y hacia atrás en un vídeo sin un solo fallo. Estuvo a punto de preguntarle al profesor si no quería también un masaje en los pies, pero prefirió callarse por miedo a que le respondiera que sí; de aquel hombre se podía esperar cualquier cosa."
+          "text": "Posiblemente Educación Física sea la mejor asignatura del año, y eso ya es mucho decir teniendo en cuenta que al profesor se le ha ocurrido meter en la evaluación una rutina de «Saltar a la Comba». Yo por lo menos no he visto jamás semejante deporte en unos Juegos Olímpicos. Entre esto y el examen de elasticidad —donde saqué un espléndido, redondo y reluciente cero—, parece que para llegar al diez me va a tocar aprender saltos normales, cruzados, dobles y hacia atrás en un vídeo sin un solo fallo. Estuve a punto de preguntarle al profesor si no quería también un masaje en los pies, pero preferí callarme por miedo a que me respondiera que sí; de este hombre se puede esperar cualquier cosa."
         },
         {
-          "id": "b_pet4xqc",
+          "id": "b_veopyti",
           "type": "para",
-          "text": "Lo peor no era la cuerda, sino tener al idiota de Luke descojonándose a su lado mientras lo grababa con el móvil. Luke ya había entregado su rutina hacía rato porque había practicado boxeo y llevaba los saltos cruzados bien entrenados; justo el movimiento en el que Williams tropezaba una y otra vez al final de la serie. Si fuera otro compañero quien fallase, seguramente sería Williams quien estuviera riéndose, pero aquel día le tocaba aguantar el chaparrón."
+          "text": "Lo peor no es la cuerda, sino tener al idiota de Luke descojonándose a mi lado mientras me graba con su móvil. Luke ya ha entregado su rutina hace rato porque hizo boxeo y lleva los saltos cruzados bien entrenados; justo el movimiento en el que tropiezo una y otra vez al final de la serie. Si fuera otro compañero quien fallase, seguramente sería yo quien estaría riéndose, pero hoy me toca aguantar el chaparrón."
         },
         {
-          "id": "b_iekijrn",
+          "id": "b_yvydxo1",
           "type": "para",
-          "text": "Después de casi treinta intentos fallidos, el profesor avisó de que la clase estaba a punto de terminar. Williams respiró hondo para concentrarse en la última oportunidad. Casi nadie del grupo se estaba tomando demasiado en serio aquello de la comba, pero en una pausa para coger aire se fijó de reojo en Evelyn: ella sí quería el diez, llevaba toda la hora concentrada y de hecho ya había completado la rutina entera sin errores."
+          "text": "Después de casi treinta intentos fallidos, el profesor avisa de que la clase está a punto de terminar. Respiro hondo para concentrarme en la última oportunidad. Casi nadie del grupo se está tomando demasiado en serio esto de la comba, pero en una pausa para coger aire me fijo en Evelyn: ella sí quiere el diez, lleva toda la hora concentrada y de hecho ya ha completado la rutina entera sin errores."
         },
         {
-          "id": "b_4rsqxw1",
+          "id": "b_anlseta",
           "type": "para",
-          "text": "Se colocó para el último intento. Todo empezó como la seda: los normales, los dobles, hacia atrás... Ya solo quedaba el último salto cruzado que siempre se interponía entre él y la nota máxima. La cuerda chocó contra sus zapatillas. Luke estalló a reír detrás del móvil. Williams sabía que en el fondo quería muchísimo a ese capullo, pero el enfado acumulado pudo más: soltó un grito seco de frustración y reventó la cuerda contra el suelo."
+          "text": "Me coloco para el último intento. Todo empieza como la seda: los normales, los dobles, hacia atrás... Ya solo queda el último salto cruzado que siempre se interpone entre mí y la nota máxima. La cuerda choca contra mis zapatillas. Luke estalla a reír detrás del móvil. Sé que en el fondo quiero muchísimo a este capullo, pero el enfado acumulado puede más: suelto un grito seco y reviento la cuerda contra el suelo."
         },
         {
-          "id": "b_ae6hj77",
+          "id": "b_se2sp1b",
           "type": "para",
           "text": "—¡Joder!"
         },
         {
-          "id": "b_yvh335v",
+          "id": "b_o7ku8wv",
           "type": "para",
-          "text": "Mientras caminaba hacia el vestuario todavía resoplando y con la camiseta empapada de sudor tras el fiasco, vio cómo Kaitlyn llamaba a Ethan desde el otro lado de la pista. Su compañero de baloncesto echó a correr hacia ella tan contento, como un perro fiel hacia su amo, con toda la inocencia del mundo. Evelyn estaba cerca, y ambos miraron expectantes lo que en sus cabezas iba a ser otra escenita romántica de las suyas."
+          "text": "Mientras camino hacia el vestuario todavía resoplando y con la camiseta empapada de sudor tras mi increíble fiasco, veo cómo Kaitlyn llama a Ethan desde el otro lado de la pista. Mi compañero de baloncesto corre hacia ella tan contento, como un perro fiel hacia su amo, con toda la inocencia del mundo. Evelyn está cerca, y miramos expectantes lo que en nuestras cabezas iba a ser otra escenita romántica de las suyas."
         },
         {
-          "id": "b_qzvzmzq",
+          "id": "b_dfdx0xe",
           "type": "para",
-          "text": "La realidad superó cualquier previsión. En cuanto Ethan llegó a su altura, Kaitlyn lo agarró del brazo y le ejecutó un derribo limpio en movimiento. Fue casi hermoso ver volar y caer de plomo contra el suelo a un chico que pesaba prácticamente el doble que ella; el único detalle es que aquellas llaves suelen hacerse sobre un tatami blando y no sobre el pavimento duro de la pista. Sonó fatal. Durante dos segundos nadie se movió, hasta que comprobaron que Ethan seguía vivo y quejándose desde el suelo. La escena le arregló el mal humor del tirón a Williams, sobre todo al ver de reojo la sonrisa satisfecha con la que Kaitlyn también había disfrutado del golpe."
+          "text": "La realidad supera cualquier previsión. En cuanto Ethan llega a su altura, Kaitlyn lo agarra del brazo y le ejecuta un derribo limpio en movimiento. Es casi hermoso ver volar y caer de plomo contra el suelo a un chico que pesa prácticamente el doble que ella; el único detalle es que estas llaves suelen hacerse sobre un tatami blando y no sobre el pavimento duro de la pista. Suena fatal. Durante dos segundos nadie se mueve, hasta que comprobamos que nuestro amigo sigue vivo y quejándose desde el suelo. La escena me arregla el mal humor del tirón, sobre todo al ver de reojo la sonrisa satisfecha con la que Kaitlyn también ha disfrutado del golpe."
         },
         {
-          "id": "b_kpngiew",
+          "id": "b_xk7wpnb",
           "type": "scene"
         },
         {
-          "id": "b_uncpslh",
+          "id": "b_jznc6ho",
           "type": "pov",
           "name": "Evelyn"
         },
         {
-          "id": "b_a0u8nsp",
+          "id": "b_dw3771v",
           "type": "para",
-          "text": "Las clases de Lengua y Cultura se habían convertido para Evelyn en el momento perfecto para ir adelantando tareas del resto de asignaturas. Además, tenían un componente «diferente» gracias a Williams, porque no alcanzaba a comprender cómo se las arreglaba para liarla en todas y cada una de ellas. La profesora tampoco ayudaba demasiado enterándose de la mitad de lo que ocurría; más de una vez Evelyn había oído a Williams presumir ante sus amigos de cambiar con típex los números de los ejercicios de Inglés para colarlos como deberes de Lengua delante de sus narices sin que la mujer sospechara nada."
+          "text": "Las clases de Lengua y Cultura se han convertido para mí en el momento perfecto para ir adelantando tareas del resto de asignaturas. Además, tienen un componente «diferente» gracias a Williams, porque no alcanzo a comprender cómo se las arregla para liarla en todas y cada una de ellas. La profesora tampoco ayuda demasiado enterándose de la mitad de lo que ocurre; más de una vez he oído a Williams presumir ante sus amigos de cambiar con típex los números de los ejercicios de Inglés para colarlos como deberes de Lengua delante de sus narices sin que la mujer sospeche nada."
         },
         {
-          "id": "b_v8abg9z",
+          "id": "b_6h9g49s",
           "type": "para",
-          "text": "Aquella mañana la explicación empezó igual de espesa que de costumbre y, a los pocos minutos, toda la clase estaba murmurando por lo bajo. Incluso Evelyn acababa hablando en aquella hora gracias a su nuevo grupo de amigas. Con quien mejor se llevaba era con Alice, una chica de pelo rizado y castaño oscuro que tenía un don especial para imitar a la perfección la voz y los aspavientos de la profesora."
+          "text": "Hoy la explicación ha empezado igual de espesa que de costumbre y, a los pocos minutos, toda la clase está murmurando por lo bajo. Incluso yo acabo hablando en esta hora gracias a mi nuevo grupo de amigas. Con quien mejor me llevo es con Alice, que tiene el pelo rizado y de color castaño oscuro y un don especial para imitar a la perfección la voz y los aspavientos de la profesora."
         },
         {
-          "id": "b_lf8jc8o",
+          "id": "b_zz07oq5",
           "type": "para",
-          "text": "—«Ooooberta» —soltó Alice poniendo las manos igual que ella mientras contenía la risa."
+          "text": "—«Ooooberta» —suelta Alice poniendo las manos igual que ella mientras contiene la risa."
         },
         {
-          "id": "b_iinmtpo",
+          "id": "b_l7vi17d",
           "type": "para",
-          "text": "—«Ooberta» —repitió Evelyn en voz casi inaudible, tapándose la boca para no reírse en alto."
+          "text": "—«Ooberta» —repito en voz casi inaudible, tapándome la boca para no reírme en alto."
         },
         {
-          "id": "b_4q7e8mp",
+          "id": "b_fod6ye9",
           "type": "para",
-          "text": "El murmullo acabó colmando la paciencia de la profesora, que cortó la explicación en seco y miró al fondo del aula."
+          "text": "El murmullo acaba colmando la paciencia de la profesora, que corta la explicación en seco y mira hacia el fondo del aula."
         },
         {
-          "id": "b_u7hupqm",
+          "id": "b_u35gpi4",
           "type": "para",
           "text": "—Williams, fora de classe."
         },
         {
-          "id": "b_pk40szu",
+          "id": "b_4zyirqp",
           "type": "para",
-          "text": "—Otra vez, ¿yo? —saltó él levantando las manos—. Lo tuyo ya es manía, si estaban hablando todos."
+          "text": "—Otra vez, ¿yo? —salta él levantando las manos—. Lo tuyo ya es manía, si estaban hablando todos."
         },
         {
-          "id": "b_lhkeca0",
+          "id": "b_b83qu2o",
           "type": "para",
-          "text": "En parte llevaba toda la razón: había hablado media clase, pero su voz grave destacaba por encima de cualquier otra en cuanto bajaba el silencio. «Pobrecito», pensó Evelyn sintiendo un punto de lástima aunque supiera que ya no había marcha atrás."
+          "text": "En parte lleva toda la razón: estábamos hablando todos, pero su voz grave se distingue por encima de cualquier otra en cuanto baja el ruido. «Pobrecito», pienso sintiendo un punto de lástima aunque sepa que ya no hay marcha atrás."
         },
         {
-          "id": "b_esiwgkj",
+          "id": "b_el2hx1w",
           "type": "para",
-          "text": "Williams salió resoplando al pasillo y la profesora reanudó la lección en un ambiente algo más callado. Pasaron unos minutos hasta que se detuvo para lanzar una pregunta al grupo y eligió precisamente a Evelyn. Mientras empezaba a responder en voz alta, notó de reojo un movimiento extraño junto a la puerta: Williams había vuelto a entrar en clase arrastrándose pegado al suelo como un gusano en mitad de una misión secreta."
+          "text": "Williams sale resoplando al pasillo y la profesora reanuda la lección en un ambiente algo más callado. Pasan unos minutos hasta que se detiene para lanzar una pregunta al grupo y elige precisamente hacerme la pregunta a mí. Mientras empiezo a responder en voz alta, noto de reojo un movimiento extraño junto a la puerta: Williams ha vuelto a entrar en clase arrastrándose pegado al suelo como un gusano en mitad de una misión secreta."
         },
         {
-          "id": "b_4ipksw2",
+          "id": "b_bd2znur",
           "type": "para",
-          "text": "Evelyn tuvo que tirar de toda su concentración para mantener la mayor cara de póker de su vida mientras seguía respondiendo a la pregunta sin delatarlo. A medida que avanzaba casi cinco metros reptando hacia su pupitre, un murmullo nervioso de risas contenidas empezó a extenderse por las filas traseras. Resultaba incomprensible cómo la profesora seguía sin darse cuenta de nada."
+          "text": "Tengo que tirar de toda mi concentración para mantener la mayor cara de póker de mi vida mientras sigo contestando sin delatarlo ni fastidiarle su plan de reinserción. A medida que avanza casi cinco metros reptando hacia su pupitre, un murmullo nervioso de risas contenidas empieza a extenderse por las filas del fondo. Me resulta incomprensible cómo la profesora sigue sin darse cuenta de nada."
         },
         {
-          "id": "b_q06bmg5",
+          "id": "b_8wky7kb",
           "type": "para",
-          "text": "Al final, la mujer empezó a sospechar que algo no encajaba en aquellas caras. Giró la cabeza hacia el pasillo lateral y se encontró de frente con Williams estirado por completo en las baldosas, totalmente inmóvil como si quedarse quieto a dos metros de su silla pudiera volverlo invisible. La operación encubierta había fracasado a escasos pasos de la meta."
+          "text": "Al final, la mujer empieza a sospechar que algo no encaja en nuestras caras. Gira la cabeza hacia el pasillo lateral y se encuentra de frente con Williams estirado por completo en las baldosas, totalmente inmóvil como si quedarse quieto a pocos metros de su silla pudiera volverlo invisible. La misión encubierta acaba de fracasar a escasos pasos de la meta."
         },
         {
-          "id": "b_etdz22b",
+          "id": "b_0cjyu58",
           "type": "para",
           "text": "—¡Williammm! ¡Fora de classe!"
         },
         {
-          "id": "b_6696o77",
+          "id": "b_g9brg7g",
           "type": "para",
-          "text": "Toda la clase rompió a reír al instante y Evelyn tampoco pudo contener una carcajada silenciosa mirando sus apuntes. No tenía ni idea de cómo aquel chico era capaz de montar escenas tan surrealistas dentro de un aula corriente de instituto."
+          "text": "Toda la clase rompe a reír al instante y yo tampoco puedo contener una risa silenciosa mirando mis apuntes. No tengo ni idea de cómo este chico es capaz de crear situaciones tan surrealistas dentro de un aula corriente de instituto."
         }
       ]
     },
     {
-      "id": "ch_304wc15",
+      "id": "ch_y31l8ak",
       "num": "CAPÍTULO 3",
       "title": "Cazador de gatitas y rumbo al viaje",
       "blocks": [
         {
-          "id": "b_bnyxrmk",
+          "id": "b_n7wnh6c",
           "type": "pov",
           "name": "Williams"
         },
         {
-          "id": "b_4etnc00",
+          "id": "b_xyd038c",
           "type": "para",
-          "text": "Conforme avanzaban las semanas, el único tema de conversación que monopolizaba los recreos era el viaje de fin de curso. A estas alturas de cuarto, Williams ya ubicaba prácticamente a toda la clase, y en las últimas semanas había acabado formando un grupo bastante peculiar para bajar al patio. En él se juntaban dos chicas que estaban bastante locas —aunque tampoco es que Luke y él estuvieran mucho más cuerdos— llamadas Natalie y Samantha. En el grupo hablaban de todo, desde tonterías de romance hasta críticas constantes a Ethan, que también se acoplaba allí junto con su novia."
+          "text": "Conforme avanzan las semanas, el único tema que monopoliza los recreos es el viaje de fin de curso. A estas alturas de cuarto ya ubico prácticamente a todos y cada uno de mis compañeros de clase, y en las últimas semanas hemos formado un grupo bastante extraño para bajar al patio. En él se juntan dos chicas que están bastante locas —aunque tampoco es que Luke y yo estemos mucho más cuerdos— llamadas Natalie y Samantha. Hablamos de todo a la hora del patio: a veces de romance, otras aprovechamos para criticar a Ethan, que también forma parte del grupo junto con su novia."
         },
         {
-          "id": "b_y5e2gqe",
+          "id": "b_9odnuko",
           "type": "para",
-          "text": "Por suerte, diferenciar a las gemelas ya se le hacía bastante más fácil de lo que había temido al principio, por mucho que ellas insistieran en que en realidad eran mellizas y no idénticas. El truco era infalible: la que llevaba a Ethan pegado al lado casi todo el tiempo era Kaitlyn. A Evelyn, en cambio, apenas la veía en los descansos porque seguía con su propio grupo de amigas aparte y prácticamente no habían vuelto a cruzar palabra desde el arranque de curso."
+          "text": "Por suerte, diferenciar a las gemelas ya se me hace bastante más fácil de lo que temía al principio, por mucho que ellas insistan en que son mellizas y no idénticas. El truco es infalible: quien lleva a Ethan pegado al lado es Kaitlyn. A Evelyn, por el contrario, me cuesta mucho más verla porque en los descansos suele ir con su propio grupo aparte y casi no hemos hablado desde el arranque de curso."
         },
         {
-          "id": "b_p24sqy8",
+          "id": "b_hsdmthg",
           "type": "para",
-          "text": "Como novedad rara de la temporada, a Luke le había dado por autoproclamarse su «maestro» de seducción, empeñado en enseñarle todos los secretos para convertirse en un buen cazador. Y eso que Luke no había tenido pareja en la vida ni había ligado nunca más allá de tirar un poco de cara bonita con alguna chica despistada; de hecho, Williams sospechaba que la propia Samantha había caído ya un poco víctima de aquel encanto suyo. Pero le seguía el rollo porque se partían de risa. Incluso habían empezado a fantasear con escribir juntos un libro titulado *El Cazador de Gatitas* con la esperanza optimista de hacerse ricos y ahorrarse tener que ir vendiendo papeletas del viaje puerta por puerta a sus inocentes familias."
+          "text": "Como actualización extraña de la temporada, a Luke le ha dado últimamente por autoproclamarse mi «maestro» de seducción, empeñado en enseñarme cómo seducir mujeres para convertirme en un buen cazador. Y eso que Luke no tiene pareja ni lo he visto ligar nunca más allá de usar su bonita carita para atraer a alguna chica despistada; de hecho, creo que la propia Samantha ha caído ya un poco víctima de sus encantos. Pero le sigo el rollo porque es divertido. Además, hasta estamos hablando de escribir juntos un libro titulado *El Cazador de Gatitas*, con la esperanza optimista de hacernos ricos y ahorrarnos tener que ir vendiendo papeletas del viaje puerta por puerta a nuestras inocentes familias."
         },
         {
-          "id": "b_ut47y77",
+          "id": "b_l7fg9e1",
           "type": "para",
-          "text": "Al final, todo aquel grupo decidió apuntarse unido al viaje de fin de curso. A Williams la idea le parecía un planazo; sin saber muy bien por qué, cuando había presencia femenina en las charlas todo se volvía el doble de entretenido. Ya habían dejado cerrados los compañeros de habitación y el asiento del autobús para las ocho horas de carretera: él iría con Luke, claro. Solo faltaba tachar unas semanas del calendario antes de subir las maletas."
+          "text": "Al final hemos decidido ir todos juntos en el viaje de fin de curso. La verdad es que va a ser muy divertido; no sé muy bien la razón, pero cuando hay un toque femenino en las conversaciones todo se vuelve el doble de interesante. Ya hemos cerrado los compañeros de habitación y el asiento para las ocho horas de autobús: yo voy con Luke, claro. Ahora solo falta tachar unas semanas del calendario antes de salir de viaje."
         },
         {
-          "id": "b_uhsu0xj",
+          "id": "b_6g6h4z3",
           "type": "scene"
         },
         {
-          "id": "b_gqtc8r2",
+          "id": "b_xxktvh0",
           "type": "pov",
           "name": "Evelyn"
         },
         {
-          "id": "b_89i46o8",
+          "id": "b_z3cu42n",
           "type": "para",
-          "text": "Para Evelyn, los días previos al viaje consistieron sobre todo en organizarlo todo con antelación para no dejarse nada atrás. Mientras Kaitlyn pasaba media tarde cuadrando planes pensando en Ethan, Evelyn revisaba su lista con calma buscando simplemente desconectar por fin unos días del instituto junto a sus amigas y disfrutar de la excursión sin sobresaltos."
+          "text": "Para mí, los días previos al viaje han consistido sobre todo en organizarlo todo con antelación para no dejarme nada atrás. Mientras Kaitlyn pasa media tarde cuadrando planes pendiente de Ethan, yo reviso mi lista con calma buscando simplemente desconectar por fin unos días del instituto junto a mis amigas y disfrutar de la excursión sin sobresaltos."
         },
         {
-          "id": "b_rufp75c",
+          "id": "b_m247wdl",
           "type": "para",
-          "text": "Sin embargo, en cuanto subió al autobús el día de la salida y recorrió el pasillo hacia su asiento, comprendió que la paz absoluta no entraba en el itinerario. Varias filas cerca ya estaban instalados Williams y Luke junto a Natalie y Samantha, armando tanto jaleo como si llevaran tres días fuera de casa. Con Kaitlyn y Ethan haciendo puente entre ambos círculos, estaba claro que aquellas ocho horas de carretera iban a dar para bastante más ruido del que había calculado."
+          "text": "Sin embargo, en cuanto subo al autobús el día de la salida y recorro el pasillo hacia mi asiento, comprendo que la paz absoluta no entra en el itinerario. Varias filas cerca ya están instalados Williams y Luke junto a Natalie y Samantha, armando tanto jaleo como si llevaran tres días fuera de casa. Con Kaitlyn y Ethan haciendo puente entre ambos círculos, está claro que estas ocho horas de carretera van a dar para bastante más ruido del que había calculado."
         },
         {
-          "id": "b_zxa68b2",
+          "id": "b_3jniw3v",
           "type": "scene"
         },
         {
-          "id": "b_0knqg2b",
+          "id": "b_jebdyhw",
           "type": "pov",
           "name": "Williams"
         },
         {
-          "id": "b_a9h6m63",
+          "id": "b_pmsqwsj",
           "type": "para",
-          "text": "En el autobús no hubo ni diez minutos seguidos de silencio. Entre canciones cantadas a grito limpio, bromas sin filtro y tonterías para matar el trayecto de ocho horas rumbo al viaje, aquel grupo improvisado terminó de cuajar del todo. Tanto que, entre risas y ocurrencias absurdas del camino, Williams, Luke, Natalie y Samantha fundaron oficialmente su nuevo grupo de WhatsApp con el nombre más serio y maduro que encontraron para la ocasión: «¡Viva los culos!», donde no tardaron en acabar metidos también Kaitlyn, Ethan y Evelyn."
+          "text": "En el autobús no hay ni diez minutos seguidos de silencio. Entre canciones cantadas a grito limpio, bromas sin filtro y tonterías para matar el trayecto de ocho horas rumbo al viaje, nuestro grupo improvisado termina de cuajar del todo. Tanto que, entre risas y ocurrencias absurdas del camino, Luke, Natalie, Samantha y yo fundamos oficialmente nuestro nuevo grupo de WhatsApp con el nombre más serio y maduro que encontramos para la ocasión: «¡Viva los culos!», donde no tardan en acabar metidos también Kaitlyn, Ethan y Evelyn."
         },
         {
-          "id": "b_b88magt",
+          "id": "b_ogmk5g1",
           "type": "para",
-          "text": "A mitad de viaje, entre charlas interminables sobre relaciones y prototipos ideales que iban lanzándose por encima de los asientos para pasar el rato, Williams acabó soltando sin pensarlo demasiado qué buscaba en una chica, describiendo casi punto por punto rasgos que encajaban sospechosamente bien con alguien sentado en aquel mismo autobús. Cuando por fin bajaron en el destino y empezaron a repartir las llaves de las habitaciones, Williams cargó su mochila con una certeza bastante clara: aquel viaje iba a dar mucho más juego que un simple descanso de clase."
+          "text": "A mitad de viaje, entre charlas interminables sobre relaciones y prototipos ideales que vamos lanzándonos por encima de los asientos para pasar el rato, acabo soltando sin pensarlo demasiado qué busco en una chica, describiendo casi punto por punto rasgos que encajan sospechosamente bien con alguien sentado en este mismo autobús. Cuando por fin bajamos en el destino y empiezan a repartir las llaves de las habitaciones, cargo mi mochila con una certeza bastante clara: este viaje va a dar mucho más juego que un simple descanso de clase."
         }
       ]
     }

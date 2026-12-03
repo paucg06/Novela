@@ -1492,11 +1492,17 @@ html, body {
 }
 
 .book-scene-div {
-  text-align: center;
-  font-size: 14px;
-  letter-spacing: 0.3em;
-  color: #78716c;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   margin: 12px 0;
+}
+
+.book-ornament-svg {
+  width: 175px;
+  max-width: 78%;
+  height: 20px;
+  display: block;
 }
 
 .book-hl {

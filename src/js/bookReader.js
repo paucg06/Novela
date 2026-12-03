@@ -21,6 +21,8 @@ import {
 } from './storage.js';
 import { fetchRepoBook, pushRepoBook } from './githubSync.js';
 
+const ORNAMENT_SVG = '<svg class="book-ornament-svg" viewBox="0 0 280 28" aria-hidden="true"><line x1="12" y1="14" x2="94" y2="14" stroke="#292524" stroke-width="1.8" stroke-linecap="round"/><path d="M98 14 C107 6, 121 7, 127 14 C121 21, 107 22, 98 14 Z" fill="none" stroke="#1c1917" stroke-width="2"/><circle cx="140" cy="14" r="10.5" fill="#1c1917"/><polygon points="140,7 147,14 140,21 133,14" fill="#faf6ed"/><path d="M182 14 C173 6, 159 7, 153 14 C159 21, 173 22, 182 14 Z" fill="none" stroke="#1c1917" stroke-width="2"/><line x1="186" y1="14" x2="268" y2="14" stroke="#292524" stroke-width="1.8" stroke-linecap="round"/></svg>';
+
 const CHECK_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
 
 function uidAnn() {
@@ -62,7 +64,7 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
       chapterStartMap = {};
       return;
     }
-    const chars = isSpreadMode ? 1250 : (window.innerWidth < 640 ? 1100 : 1400);
+    const chars = isSpreadMode ? 1050 : (window.innerWidth < 640 ? 960 : 1250);
     const res = paginateBook(bookState, chars);
     pagesCache = res.pages;
     chapterStartMap = res.chapterStartPage;
@@ -164,7 +166,7 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
         return `<div class="book-pov-div">— ${escHtml(b.name || '')} —</div>`;
       }
       if (b.type === 'scene') {
-        return `<div class="book-scene-div">* * *</div>`;
+        return `<div class="book-scene-div">${ORNAMENT_SVG}</div>`;
       }
 
       if (!forStaticSnapshot && editingInline && editingInline.pageIdx === pageIdx && editingInline.blockId === b.id) {

@@ -255,10 +255,13 @@ export function paginateBook(book, charsPerPage = 1400) {
     let pageStartPov = '';
 
     blocks.forEach((blk, idx) => {
-      const weight = blk.type === 'para' ? (blk.text || '').length + 60 : 80;
-      const wouldOverflow = curBlocks.length > 0 && curChars + weight > charsPerPage && blk.type !== 'pov';
-      // Avoid trailing POV or scene header alone at bottom of page
-      const lastWasHeader = curBlocks.length > 0 && curBlocks[curBlocks.length - 1].type === 'pov';
+      const prevBlk = idx > 0 ? blocks[idx - 1] : null;
+      const isTrailingPovAfterScene = blk.type === 'pov' && prevBlk && prevBlk.type === 'scene';
+      const weight = blk.type === 'para' ? (blk.text || '').length + 60 : 90;
+      const lastBlk = curBlocks.length > 0 ? curBlocks[curBlocks.length - 1] : null;
+      const lastWasHeader = lastBlk && (lastBlk.type === 'pov' || lastBlk.type === 'scene');
+      const dividerNearEnd = (blk.type === 'scene' || (blk.type === 'pov' && !isTrailingPovAfterScene)) && curChars > charsPerPage * 0.72;
+      const wouldOverflow = curBlocks.length > 0 && !isTrailingPovAfterScene && (curChars + weight > charsPerPage || dividerNearEnd);
 
       if (wouldOverflow && !lastWasHeader) {
         pages.push({
