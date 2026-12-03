@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T19:22:43.712Z",
+  "updatedAt": "2026-12-03T19:22:52.038Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -295,7 +295,10 @@
           "type": "note",
           "col": "c_4_p2",
           "color": "blue",
-          "pov": [],
+          "pov": [
+            "W",
+            "E"
+          ],
           "title": "Baile Educación Física",
           "body": "",
           "collapsed": false,
