@@ -312,6 +312,22 @@ function togglePovValue(list, key) {
   return normalizePov(next);
 }
 
+function renderPovPickerButtons(activePov, dataAttr, swapAttr) {
+  const list = Array.isArray(activePov) ? activePov : [];
+  const order = list.length === 2 ? list : ['W', 'E'];
+  const btns = order.map(k => {
+    const isW = k === 'W';
+    const label = isW ? 'Williams' : 'Evelyn';
+    const icon = isW ? SVG.povW : SVG.povE;
+    const isSel = list.includes(k);
+    return `<button type="button" ${dataAttr}="${k}" class="pov-opt ${isSel ? 'selected' : ''}" title="POV ${label}">${icon}<span>${label}</span></button>`;
+  }).join('');
+  const swapBtn = list.length === 2
+    ? `<button type="button" ${swapAttr}="1" class="pov-swap-btn" title="Invertir orden (${list.join(' -> ')})">Invertir orden</button>`
+    : '';
+  return btns + swapBtn;
+}
+
 function renderActiveBoard() {
   const boardObj = getActiveBoard();
   const boardEl = document.getElementById('board');
@@ -576,12 +592,7 @@ function renderFullEditor() {
       <div class="full-title-stack">
         <div class="pov-picker">
           <button type="button" id="full-back" class="full-btn dark">Volver</button>
-          <button type="button" data-full-pov="W" class="pov-opt ${cardPov.includes('W') ? 'selected' : ''}" title="POV Williams">
-            ${SVG.povW}<span>Williams</span>
-          </button>
-          <button type="button" data-full-pov="E" class="pov-opt ${cardPov.includes('E') ? 'selected' : ''}" title="POV Evelyn">
-            ${SVG.povE}<span>Evelyn</span>
-          </button>
+          ${renderPovPickerButtons(cardPov, 'data-full-pov', 'data-full-swap-pov')}
         </div>
         <div class="full-title-row">
           <input type="text" id="full-title-inp" value="${esc(card.title)}" placeholder="Titulo..." class="full-title-inp chalk-font" />
@@ -631,6 +642,16 @@ function renderFullEditor() {
       card.pov = togglePovValue(card.pov, btn.getAttribute('data-full-pov'));
       saveLocal();
       renderFullEditor();
+    });
+  });
+
+  wrap.querySelectorAll('[data-full-swap-pov]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (Array.isArray(card.pov) && card.pov.length === 2) {
+        card.pov = [card.pov[1], card.pov[0]];
+        saveLocal();
+        renderFullEditor();
+      }
     });
   });
 
@@ -966,9 +987,10 @@ function setModalColor(c) {
 }
 
 function renderModalPov() {
-  document.querySelectorAll('#new-pov-picker [data-pov]').forEach(b => {
-    b.classList.toggle('selected', modalPov.includes(b.getAttribute('data-pov')));
-  });
+  const picker = document.getElementById('new-pov-picker');
+  if (picker) {
+    picker.innerHTML = renderPovPickerButtons(modalPov, 'data-pov', 'data-new-swap-pov');
+  }
 }
 
 function openNewModal(colId) {
@@ -989,6 +1011,12 @@ function closeNewModal() {
 }
 
 document.getElementById('new-pov-picker').addEventListener('click', e => {
+  const swap = e.target.closest('[data-new-swap-pov]');
+  if (swap && modalPov.length === 2) {
+    modalPov = [modalPov[1], modalPov[0]];
+    renderModalPov();
+    return;
+  }
   const btn = e.target.closest('[data-pov]');
   if (!btn) return;
   modalPov = togglePovValue(modalPov, btn.getAttribute('data-pov'));

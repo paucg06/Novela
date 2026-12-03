@@ -1002,6 +1002,23 @@ html, body {
   border-color: #0f172a;
 }
 
+.pov-swap-btn {
+  background-color: #1e293b;
+  color: #e2e8f0;
+  border: 1px solid #475569;
+  border-radius: 7px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.full-topbar .pov-swap-btn {
+  background-color: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
 .full-title-stack {
   display: flex;
   flex-direction: column;

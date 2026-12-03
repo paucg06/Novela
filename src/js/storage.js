@@ -19,19 +19,25 @@ export function uid(p = 'x') {
 
 export function inferPovFromBody(body) {
   const txt = String(body || '');
-  const hasW = /\/\*\s*williams\b/i.test(txt);
-  const hasE = /\/\*\s*evelyn\b/i.test(txt);
   const res = [];
-  if (hasW) res.push('W');
-  if (hasE) res.push('E');
+  const re = /\/\*\s*([^*\n]+?)\s*\*\//g;
+  let m;
+  while ((m = re.exec(txt)) !== null) {
+    const head = m[1].trim();
+    if (/^williams\b/i.test(head) && !res.includes('W')) res.push('W');
+    else if (/^evelyn\b/i.test(head) && !res.includes('E')) res.push('E');
+  }
   return res;
 }
 
 export function normalizePov(rawPov, fallbackBody = '') {
   if (Array.isArray(rawPov)) {
     const clean = [];
-    if (rawPov.includes('W')) clean.push('W');
-    if (rawPov.includes('E')) clean.push('E');
+    for (const item of rawPov) {
+      if ((item === 'W' || item === 'E') && !clean.includes(item)) {
+        clean.push(item);
+      }
+    }
     return clean;
   }
   return inferPovFromBody(fallbackBody);
