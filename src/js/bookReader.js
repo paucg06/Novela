@@ -9,7 +9,9 @@ import {
   isChapterLocked,
   setPageRangeLocked,
   getVerificationSummary,
-  buildAiRevisionPackage
+  buildAiRevisionPackage,
+  findSpellingIssues,
+  applySpellingIssueFix
 } from './bookModel.js';
 import {
   normalizeBookState,
@@ -31,12 +33,15 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
   let pagesCache = [];
   let chapterStartMap = {};
   let currentPageIdx = 0;
-  let flipDir = ''; // 'next' | 'prev' | ''
-  let showToc = window.innerWidth >= 1040;
-  let showNotes = window.innerWidth >= 920;
+  let isSpreadMode = window.innerWidth >= 860;
+  let flipAnim = null; // { dir: 'next'|'prev', frontHtml: '', backHtml: '' }
+  let showToc = false;
+  let showNotes = false;
+  let showSpell = false;
   let showRangeBar = false;
-  let notesFilter = 'page'; // 'page' | 'chapter' | 'all'
-  let isEditingPage = false;
+  let notesFilter = 'spread'; // 'spread' | 'chapter' | 'all'
+  let editingPageIdx = null;
+  let editingInline = null; // { pageIdx, blockId, chapterId }
   let activeAnnId = null;
   let pendingSelection = null; // { chapterId, chapterTitle, blockId, quote }
   let exportMode = null; // null | 'ai' | 'notes' | 'txt'
@@ -57,12 +62,21 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
       chapterStartMap = {};
       return;
     }
-    const res = paginateBook(bookState, window.innerWidth < 640 ? 1150 : 1450);
+    const chars = isSpreadMode ? 1250 : (window.innerWidth < 640 ? 1100 : 1400);
+    const res = paginateBook(bookState, chars);
     pagesCache = res.pages;
     chapterStartMap = res.chapterStartPage;
     if (currentPageIdx >= pagesCache.length) {
       currentPageIdx = Math.max(0, pagesCache.length - 1);
     }
+  }
+
+  function getVisiblePageIndices() {
+    if (!pagesCache.length) return [];
+    if (currentPageIdx === 0 || !isSpreadMode) return [currentPageIdx];
+    const leftIdx = (currentPageIdx % 2 === 1) ? currentPageIdx : currentPageIdx - 1;
+    const rightIdx = leftIdx + 1;
+    return rightIdx < pagesCache.length ? [leftIdx, rightIdx] : [leftIdx];
   }
 
   async function ensureBookLoaded() {
@@ -113,15 +127,141 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
     return chapterStartMap[ann.chapterId] ?? 0;
   }
 
-  function goToPage(idx, dir = '') {
+  function buildPageInnerHtml(pageIdx, totalPages, allAnns, forStaticSnapshot = false) {
+    if (pageIdx === null || pageIdx === undefined || pageIdx >= pagesCache.length) {
+      return `
+        <div class="book-page-head"><span>Fin del manuscrito</span><span></span></div>
+        <div class="book-page-body"><div class="book-endpaper">Fin de las páginas disponibles.</div></div>
+        <div class="book-page-foot"></div>
+      `;
+    }
+
+    const page = pagesCache[pageIdx];
+    const pageVerified = isPageLocked(page);
+    const isPageEdit = !forStaticSnapshot && editingPageIdx === pageIdx;
+
+    if (isPageEdit) {
+      return `
+        <div class="book-page-head">
+          <span>${escHtml(page.chapterLabel)} (Editando)</span>
+          <button type="button" data-bk-edit-cancel class="book-mini-btn">Cerrar</button>
+        </div>
+        <div class="book-edit-wrap">
+          <p class="book-edit-hint">Edita manualmente el texto. El navegador subrayará las faltas ortográficas en español.</p>
+          <textarea id="bk-page-editor-ta" spellcheck="true" lang="es" class="book-edit-ta">${escHtml(getPageTextForEdit(page))}</textarea>
+          <div class="book-edit-actions">
+            <button type="button" data-bk-edit-cancel class="book-btn">Cancelar</button>
+            <button type="button" id="bk-edit-apply" class="book-btn primary">Aplicar cambios</button>
+          </div>
+        </div>
+        <div class="book-page-foot">Página ${page.pageNum} de ${totalPages}</div>
+      `;
+    }
+
+    const pageAnns = allAnns.filter(a => a.chapterId === page.chapterId && a.blockId && a.quote);
+    const blocksHtml = (page.blocks || []).map(b => {
+      if (b.type === 'pov') {
+        return `<div class="book-pov-div">— ${escHtml(b.name || '')} —</div>`;
+      }
+      if (b.type === 'scene') {
+        return `<div class="book-scene-div">* * *</div>`;
+      }
+
+      if (!forStaticSnapshot && editingInline && editingInline.pageIdx === pageIdx && editingInline.blockId === b.id) {
+        return `
+          <div class="book-inline-box">
+            <textarea id="bk-inline-ta" spellcheck="true" lang="es" rows="4" class="book-inline-ta">${escHtml(b.text || '')}</textarea>
+            <div class="book-inline-actions">
+              <button type="button" id="bk-inline-cancel" class="book-mini-btn">Cancelar</button>
+              <button type="button" id="bk-inline-save" class="book-mini-btn accent">Guardar párrafo</button>
+            </div>
+          </div>
+        `;
+      }
+
+      const bAnns = pageAnns.filter(a => a.blockId === b.id);
+      const editableAttr = pageVerified ? '' : `data-editable-para="${escHtml(b.id)}" data-para-page="${pageIdx}" title="Doble clic para editar este parrafo manualmente"`;
+      return `<p class="book-para ${pageVerified ? '' : 'can-inline'}" data-block-id="${escHtml(b.id)}" ${editableAttr}>${renderParagraphWithHighlights(b.text || '', bAnns)}</p>`;
+    }).join('');
+
+    const headControls = forStaticSnapshot ? '' : `
+      <div class="book-page-head-acts">
+        <button type="button" data-bk-verify-idx="${pageIdx}" class="book-head-pill ${pageVerified ? 'verified' : ''}" title="${pageVerified ? 'Pagina bloqueada (no tocar con IA). Pulsa para desbloquear' : 'Verificar pagina como final'}">
+          ${CHECK_SVG}<span>${pageVerified ? 'Verificada' : 'Verificar'}</span>
+        </button>
+        <button type="button" data-bk-edit-idx="${pageIdx}" class="book-head-pill" ${pageVerified ? 'disabled title="Quita el check para editar"' : 'title="Editar pagina manualmente"'}>Editar</button>
+      </div>
+    `;
+
+    return `
+      <div class="book-page-head">
+        <span class="book-head-chap">${escHtml(page.chapterLabel)}${page.activePov ? ' · ' + escHtml(page.activePov) : ''}</span>
+        ${headControls}
+      </div>
+      ${page.startBlockIdx === 0 ? `
+        <div class="book-chap-banner">
+          <div class="book-chap-num">${escHtml(page.chapterNum)}</div>
+          ${page.chapterTitle ? `<h2 class="book-chap-title">${escHtml(page.chapterTitle)}</h2>` : ''}
+        </div>
+      ` : ''}
+      <div class="book-page-body" data-body-page="${pageIdx}">${blocksHtml || '<p class="book-para" style="color:#78716c;">Página vacía.</p>'}</div>
+      <div class="book-page-foot">Página ${page.pageNum} de ${totalPages}</div>
+    `;
+  }
+
+  function goToPage(targetIdx, dir = '') {
     if (!pagesCache.length) return;
-    const clamped = Math.max(0, Math.min(pagesCache.length - 1, idx));
+    let clamped = Math.max(0, Math.min(pagesCache.length - 1, targetIdx));
+    if (isSpreadMode && clamped > 0 && clamped % 2 === 0) {
+      clamped = clamped - 1;
+    }
     if (clamped === currentPageIdx && !dir) return;
-    flipDir = dir || (clamped > currentPageIdx ? 'next' : 'prev');
+
+    const totalPages = pagesCache.length;
+    const allAnns = (bookState && bookState.annotations) || [];
+    const oldIndices = getVisiblePageIndices();
+    const resolvedDir = dir || (clamped > currentPageIdx ? 'next' : 'prev');
+
+    let frontHtml = '';
+    let backHtml = '';
+    if (isSpreadMode && currentPageIdx > 0 && clamped > 0) {
+      const oldRightIdx = oldIndices[1] ?? oldIndices[0];
+      const oldLeftIdx = oldIndices[0];
+      const newLeftIdx = clamped;
+      const newRightIdx = clamped + 1;
+      if (resolvedDir === 'next') {
+        frontHtml = buildPageInnerHtml(oldRightIdx, totalPages, allAnns, true);
+        backHtml = buildPageInnerHtml(newLeftIdx, totalPages, allAnns, true);
+      } else {
+        frontHtml = buildPageInnerHtml(oldLeftIdx, totalPages, allAnns, true);
+        backHtml = buildPageInnerHtml(newRightIdx < totalPages ? newRightIdx : null, totalPages, allAnns, true);
+      }
+    }
+
+    flipAnim = { dir: resolvedDir, frontHtml, backHtml };
     currentPageIdx = clamped;
-    isEditingPage = false;
+    editingPageIdx = null;
+    editingInline = null;
     pendingSelection = null;
     render();
+  }
+
+  function stepPage(deltaSign) {
+    if (currentPageIdx === 0 && deltaSign > 0) {
+      goToPage(1, 'next');
+      return;
+    }
+    if (!isSpreadMode) {
+      goToPage(currentPageIdx + deltaSign, deltaSign > 0 ? 'next' : 'prev');
+      return;
+    }
+    if (deltaSign < 0) {
+      if (currentPageIdx <= 1) goToPage(0, 'prev');
+      else goToPage(currentPageIdx - 2, 'prev');
+    } else {
+      const nextIdx = currentPageIdx + 2;
+      if (nextIdx < pagesCache.length) goToPage(nextIdx, 'next');
+    }
   }
 
   function getPageTextForEdit(page) {
@@ -133,7 +273,8 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
   }
 
   function applyEditedPage(rawText) {
-    const page = pagesCache[currentPageIdx];
+    if (editingPageIdx === null) return;
+    const page = pagesCache[editingPageIdx];
     if (!page || page.kind !== 'chapter' || !bookState) return;
     const ch = bookState.chapters.find(c => c.id === page.chapterId);
     if (!ch) return;
@@ -149,13 +290,29 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
       const prev = existingBlocks[i];
       const keepId = prev ? prev.id : ('b_' + Math.random().toString(36).slice(2, 9));
       const mPov = /^\[?\s*POV\s*:\s*([^\]\n]+?)\s*\]?$/i.exec(chunk);
-      if (mPov) return { id: keepId, type: 'pov', name: mPov[1].trim() };
-      if (/^(?:\*\s*\*\s*\*|---|===+|—\s*—\s*—)$/.test(chunk)) return { id: keepId, type: 'scene' };
-      return { id: keepId, type: 'para', text: chunk.replace(/\n+/g, ' ') };
+      if (mPov) return { id: keepId, type: 'pov', name: mPov[1].trim(), locked: Boolean(prev && prev.locked) };
+      if (/^(?:\*\s*\*\s*\*|---|===+|—\s*—\s*—)$/.test(chunk)) return { id: keepId, type: 'scene', locked: Boolean(prev && prev.locked) };
+      return { id: keepId, type: 'para', text: chunk.replace(/\n+/g, ' '), locked: Boolean(prev && prev.locked) };
     });
 
     ch.blocks.splice(page.startBlockIdx, page.endBlockIdx - page.startBlockIdx, ...newSlice);
-    isEditingPage = false;
+    editingPageIdx = null;
+    saveBookLocal();
+    repaginate();
+    render();
+  }
+
+  function applyInlineParagraphEdit(newText) {
+    if (!editingInline || !bookState) return;
+    const ch = bookState.chapters.find(c => c.id === editingInline.chapterId);
+    if (ch) {
+      const blk = (ch.blocks || []).find(b => b.id === editingInline.blockId);
+      if (blk && !blk.locked) {
+        const clean = String(newText || '').replace(/\s*\n+\s*/g, ' ').trim();
+        if (clean) blk.text = clean;
+      }
+    }
+    editingInline = null;
     saveBookLocal();
     repaginate();
     render();
@@ -167,21 +324,18 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
     const quote = sel.toString().replace(/\s+/g, ' ').trim();
     if (!quote || quote.length < 2) return null;
 
-    const bodyEl = container.querySelector('.book-page-body');
-    if (!bodyEl) return null;
     const range = sel.getRangeAt(0);
-    if (!bodyEl.contains(range.commonAncestorContainer)) {
-      const anchorIn = bodyEl.contains(sel.anchorNode);
-      if (!anchorIn) return null;
-    }
-
     let node = range.startContainer;
     while (node && node.nodeType !== 1) node = node.parentNode;
     const paraEl = node ? node.closest('[data-block-id]') : null;
-    const blockId = paraEl ? paraEl.getAttribute('data-block-id') : '';
+    const bodyEl = node ? node.closest('.book-page-body') : null;
+    if (!paraEl || !bodyEl) return null;
 
-    const page = pagesCache[currentPageIdx];
+    const blockId = paraEl.getAttribute('data-block-id') || '';
+    const pgIdx = Number(paraEl.getAttribute('data-para-page') ?? currentPageIdx);
+    const page = pagesCache[pgIdx] || pagesCache[currentPageIdx];
     if (!page || page.kind !== 'chapter') return null;
+
     return {
       chapterId: page.chapterId,
       chapterTitle: page.chapterLabel,
@@ -191,7 +345,7 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
   }
 
   function updateSelectionBar() {
-    if (isEditingPage || !isOpen) return;
+    if (editingPageIdx !== null || editingInline || !isOpen) return;
     pendingSelection = readSelectionInBook();
     const bar = document.getElementById('bk-sel-bar');
     if (!bar) return;
@@ -199,7 +353,7 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
       const preview = document.getElementById('bk-sel-quote');
       if (preview) {
         const q = pendingSelection.quote;
-        preview.textContent = q.length > 52 ? `"${q.slice(0, 52)}..."` : `"${q}"`;
+        preview.textContent = q.length > 56 ? `"${q.slice(0, 56)}..."` : `"${q}"`;
       }
       bar.classList.remove('hidden');
     } else {
@@ -222,6 +376,7 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
     bookState.annotations.push(ann);
     activeAnnId = ann.id;
     showNotes = true;
+    showSpell = false;
     pendingSelection = null;
     try { window.getSelection()?.removeAllRanges(); } catch (e) {}
     saveBookLocal();
@@ -237,7 +392,8 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
 
   function addChapterNote() {
     if (!bookState) return;
-    const page = pagesCache[currentPageIdx];
+    const visible = getVisiblePageIndices();
+    const page = pagesCache[visible[0] ?? currentPageIdx];
     const chId = (page && page.chapterId) || (bookState.chapters[0] && bookState.chapters[0].id) || '';
     const chLabel = (page && page.chapterLabel) || 'General';
     const ann = {
@@ -252,6 +408,7 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
     bookState.annotations.push(ann);
     activeAnnId = ann.id;
     showNotes = true;
+    showSpell = false;
     saveBookLocal();
     render();
     requestAnimationFrame(() => {
@@ -289,13 +446,21 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
     }
   }
 
-  function getFilteredAnnotations(page) {
+  function getFilteredAnnotations(visibleIndices) {
     const all = (bookState && bookState.annotations) || [];
-    if (notesFilter === 'all' || !page || page.kind === 'cover') return all;
-    if (notesFilter === 'chapter') return all.filter(a => a.chapterId === page.chapterId);
-    // 'page'
-    const blockIds = new Set((page.blocks || []).map(b => b.id));
-    return all.filter(a => a.chapterId === page.chapterId && (!a.blockId || blockIds.has(a.blockId)));
+    if (notesFilter === 'all' || !visibleIndices.length || visibleIndices[0] === 0) return all;
+
+    const chIds = new Set();
+    const blockIds = new Set();
+    visibleIndices.forEach(idx => {
+      const pg = pagesCache[idx];
+      if (!pg || pg.kind !== 'chapter') return;
+      if (pg.chapterId) chIds.add(pg.chapterId);
+      (pg.blocks || []).forEach(b => { if (b.id) blockIds.add(b.id); });
+    });
+
+    if (notesFilter === 'chapter') return all.filter(a => chIds.has(a.chapterId));
+    return all.filter(a => chIds.has(a.chapterId) && (!a.blockId || blockIds.has(a.blockId)));
   }
 
   function render() {
@@ -310,13 +475,12 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
       return;
     }
 
-    const page = pagesCache[currentPageIdx];
     const totalPages = pagesCache.length;
-    const pageVerified = isPageLocked(page);
-    if (pageVerified && isEditingPage) isEditingPage = false;
+    const visibleIndices = getVisiblePageIndices();
+    const primaryPage = pagesCache[visibleIndices[0] ?? 0];
     const verSummary = getVerificationSummary(pagesCache);
     const allAnns = bookState.annotations || [];
-    const visibleAnns = getFilteredAnnotations(page);
+    const spellIssues = findSpellingIssues(bookState, pagesCache);
     const chapterAnnsCount = new Map();
     allAnns.forEach(a => {
       if (a.chapterId) chapterAnnsCount.set(a.chapterId, (chapterAnnsCount.get(a.chapterId) || 0) + 1);
@@ -335,7 +499,7 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
         ${(bookState.chapters || []).map(ch => {
           const startIdx = chapterStartMap[ch.id] ?? 0;
           const cnt = chapterAnnsCount.get(ch.id) || 0;
-          const isCur = page.chapterId === ch.id;
+          const isCur = visibleIndices.some(vi => pagesCache[vi] && pagesCache[vi].chapterId === ch.id);
           const chDone = isChapterLocked(ch);
           return `
             <button type="button" data-bk-goto="${startIdx}" class="book-toc-item ${isCur ? 'active' : ''}">
@@ -351,77 +515,75 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
       </aside>
     ` : '';
 
-    let sheetBodyHtml = '';
-    if (page.kind === 'cover') {
-      const m = page.meta || bookState.meta || {};
-      sheetBodyHtml = `
-        <div class="book-cover">
-          <div class="book-cover-kicker">EDICIÓN DIGITAL DE LECTURA Y ANOTACIONES</div>
-          <h1 class="book-cover-title">${escHtml(m.title || 'Mi Novela')}</h1>
-          ${m.subtitle ? `<p class="book-cover-sub">${escHtml(m.subtitle)}</p>` : ''}
-          ${m.author ? `<p class="book-cover-author">${escHtml(m.author)}</p>` : ''}
-          <div class="book-cover-stats">
-            <span>${(bookState.chapters || []).length} capítulos</span>
-            <span>·</span>
-            <span>${totalPages} páginas</span>
-            <span>·</span>
-            <span>${allAnns.length} anotaciones</span>
-          </div>
-          ${totalPages > 1 ? `<button type="button" id="bk-start-read" class="book-cover-btn">Abrir libro</button>` : '<p style="font-size:13px;color:#57534e;">Sube un archivo .txt arriba para empezar.</p>'}
+    // Book Center Rendering (Cover vs 1-Page Focus vs Realistic 2-Page Spread)
+    let bookStageHtml = '';
+    const anim = flipAnim;
+    flipAnim = null;
+
+    if (currentPageIdx === 0) {
+      const m = bookState.meta || {};
+      const animClass = anim ? (anim.dir === 'prev' ? 'cover-close' : '') : '';
+      bookStageHtml = `
+        <div class="book-cover-wrap">
+          <article class="book-hardcover ${animClass}">
+            <div class="book-hardcover-frame">
+              <div class="book-cover-kicker">EDICIÓN DIGITAL · FLIPBOOK</div>
+              <h1 class="book-hardcover-title">${escHtml(m.title || 'Mi Novela')}</h1>
+              ${m.subtitle ? `<p class="book-hardcover-sub">${escHtml(m.subtitle)}</p>` : ''}
+              ${m.author ? `<p class="book-hardcover-author">${escHtml(m.author)}</p>` : ''}
+              <div class="book-hardcover-stats">
+                <span>${(bookState.chapters || []).length} capítulos</span>
+                <span>·</span>
+                <span>${totalPages} páginas</span>
+                <span>·</span>
+                <span>${allAnns.length} anotaciones</span>
+              </div>
+              ${totalPages > 1 ? `<button type="button" id="bk-start-read" class="book-hardcover-btn">Abrir libro</button>` : '<p style="font-size:13px;color:#cbd5e1;">Sube un archivo .txt arriba para empezar.</p>'}
+            </div>
+          </article>
         </div>
       `;
-    } else if (isEditingPage) {
-      sheetBodyHtml = `
-        <div class="book-page-head">
-          <span>${escHtml(page.chapterLabel)} (Editando)</span>
-          <span>${page.activePov ? 'POV: ' + escHtml(page.activePov) : ''}</span>
+    } else if (isSpreadMode) {
+      const leftIdx = visibleIndices[0];
+      const rightIdx = leftIdx + 1 < totalPages ? leftIdx + 1 : null;
+      const leftVerified = isPageLocked(pagesCache[leftIdx]);
+      const rightVerified = rightIdx !== null && isPageLocked(pagesCache[rightIdx]);
+
+      const leafHtml = (anim && anim.frontHtml) ? `
+        <div class="book-flip-leaf ${anim.dir === 'next' ? 'flip-next' : 'flip-prev'}">
+          <div class="book-flip-face book-flip-front">${anim.frontHtml}</div>
+          <div class="book-flip-face book-flip-back">${anim.backHtml}</div>
         </div>
-        <div class="book-edit-wrap">
-          <p class="book-edit-hint">Edita los párrafos de esta página. Separa párrafos con una línea en blanco; usa <code>POV: Nombre</code> o <code>***</code> si aplica.</p>
-          <textarea id="bk-page-editor-ta" class="book-edit-ta">${escHtml(getPageTextForEdit(page))}</textarea>
-          <div class="book-edit-actions">
-            <button type="button" id="bk-edit-cancel" class="book-btn">Cancelar</button>
-            <button type="button" id="bk-edit-apply" class="book-btn primary">Aplicar cambios</button>
+      ` : '';
+
+      bookStageHtml = `
+        <div class="book-binding ${anim && anim.dir === 'next' && !anim.frontHtml ? 'cover-open' : ''}">
+          <div class="book-spread">
+            <article class="book-leaf book-leaf-left ${leftVerified ? 'verified' : ''}">
+              ${buildPageInnerHtml(leftIdx, totalPages, allAnns, false)}
+            </article>
+            <div class="book-spine" aria-hidden="true"></div>
+            <article class="book-leaf book-leaf-right ${rightVerified ? 'verified' : ''}">
+              ${buildPageInnerHtml(rightIdx, totalPages, allAnns, false)}
+            </article>
+            ${leafHtml}
           </div>
         </div>
-        <div class="book-page-foot">Página ${page.pageNum} de ${totalPages}</div>
       `;
     } else {
-      const pageAnns = allAnns.filter(a => a.chapterId === page.chapterId && a.blockId && a.quote);
-      const blocksHtml = (page.blocks || []).map(b => {
-        if (b.type === 'pov') {
-          return `<div class="book-pov-div">— ${escHtml(b.name || '')} —</div>`;
-        }
-        if (b.type === 'scene') {
-          return `<div class="book-scene-div">* * *</div>`;
-        }
-        const bAnns = pageAnns.filter(a => a.blockId === b.id);
-        return `<p class="book-para" data-block-id="${escHtml(b.id)}">${renderParagraphWithHighlights(b.text || '', bAnns)}</p>`;
-      }).join('');
-
-      sheetBodyHtml = `
-        <div class="book-page-head">
-          <span>${escHtml(page.chapterLabel)}</span>
-          <div style="display:flex;align-items:center;gap:8px;">
-            ${pageVerified ? `<span class="book-verified-pill">${CHECK_SVG}<span>Verificada · No reescribir</span></span>` : ''}
-            <span>${page.activePov ? 'POV: ' + escHtml(page.activePov) : ''}</span>
-          </div>
+      const pgIdx = visibleIndices[0];
+      const pgVerified = isPageLocked(pagesCache[pgIdx]);
+      const singleAnimClass = anim ? (anim.dir === 'next' ? 'turn-next' : 'turn-prev') : '';
+      bookStageHtml = `
+        <div class="book-sheet-wrap">
+          <article class="book-sheet ${pgVerified ? 'verified' : ''} ${singleAnimClass}">
+            ${buildPageInnerHtml(pgIdx, totalPages, allAnns, false)}
+          </article>
         </div>
-        ${page.startBlockIdx === 0 ? `
-          <div class="book-chap-banner">
-            <div class="book-chap-num">${escHtml(page.chapterNum)}</div>
-            ${page.chapterTitle ? `<h2 class="book-chap-title">${escHtml(page.chapterTitle)}</h2>` : ''}
-          </div>
-        ` : ''}
-        <div class="book-page-body">${blocksHtml || '<p class="book-para" style="color:#78716c;">Página vacía.</p>'}</div>
-        <div id="bk-sel-bar" class="book-sel-bar hidden">
-          <span id="bk-sel-quote" class="book-sel-quote"></span>
-          <button type="button" id="bk-add-sel-ann" class="book-btn primary">+ Anotar frase</button>
-        </div>
-        <div class="book-page-foot">Página ${page.pageNum} de ${totalPages}</div>
       `;
     }
 
+    const visibleAnns = getFilteredAnnotations(visibleIndices);
     const notesHtml = showNotes ? `
       <aside class="book-notes-pane">
         <div class="book-notes-head">
@@ -432,7 +594,7 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
           </div>
         </div>
         <div class="book-notes-filters">
-          <button type="button" data-bk-filter="page" class="book-filter-btn ${notesFilter === 'page' ? 'active' : ''}">Página</button>
+          <button type="button" data-bk-filter="spread" class="book-filter-btn ${notesFilter === 'spread' ? 'active' : ''}">Vista</button>
           <button type="button" data-bk-filter="chapter" class="book-filter-btn ${notesFilter === 'chapter' ? 'active' : ''}">Capítulo</button>
           <button type="button" data-bk-filter="all" class="book-filter-btn ${notesFilter === 'all' ? 'active' : ''}">Todo (${allAnns.length})</button>
         </div>
@@ -446,10 +608,42 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
                   <button type="button" data-bk-del-ann="${escHtml(a.id)}" class="book-del-btn" title="Borrar">Borrar</button>
                 </div>
                 ${a.quote ? `<div class="book-note-quote" data-bk-jump-ann="${escHtml(a.id)}">"${escHtml(a.quote)}"</div>` : ''}
-                <textarea data-ann-note="${escHtml(a.id)}" rows="3" placeholder="Escribe aqui la observacion o cambio para este punto..." class="book-note-ta">${escHtml(a.note || '')}</textarea>
+                <textarea data-ann-note="${escHtml(a.id)}" spellcheck="true" lang="es" rows="3" placeholder="Escribe aqui la observacion o cambio para este punto..." class="book-note-ta">${escHtml(a.note || '')}</textarea>
               </div>
             `;
-          }).join('') : '<div class="book-notes-empty">Selecciona cualquier frase del libro y pulsa "+ Anotar frase" para añadir una observación aquí al lado.</div>'}
+          }).join('') : '<div class="book-notes-empty">Selecciona cualquier frase del libro y pulsa "+ Anotar frase", o haz doble clic sobre un párrafo editable para cambiar palabras directamente.</div>'}
+        </div>
+      </aside>
+    ` : '';
+
+    const spellHtml = showSpell ? `
+      <aside class="book-notes-pane">
+        <div class="book-notes-head">
+          <strong>Ortografía (${spellIssues.length})</strong>
+          <div style="display:flex;gap:6px;">
+            ${spellIssues.length ? '<button type="button" id="bk-spell-fix-all" class="book-mini-btn accent">Corregir todo</button>' : ''}
+            <button type="button" id="bk-spell-close" class="book-mini-btn">Ocultar</button>
+          </div>
+        </div>
+        <p style="margin:0;font-size:11px;color:#94a3b8;line-height:1.4;">Revisa tildes, palabras repetidas y espacios dobles en páginas editables. También tienes corrector en rojo al editar manualmente.</p>
+        <div class="book-notes-list">
+          ${spellIssues.length ? spellIssues.map((iss, idx) => `
+            <div class="book-note-card">
+              <div class="book-note-meta">
+                <button type="button" data-bk-jump-page="${iss.pageNum - 1}" class="book-jump-btn">${escHtml(iss.chapterLabel)} · p.${iss.pageNum}</button>
+                <span style="font-size:10px;color:#94a3b8;text-transform:uppercase;">${escHtml(iss.kind)}</span>
+              </div>
+              <div style="font-size:12px;color:#e2e8f0;">
+                <span style="color:#fca5a5;text-decoration:line-through;">${escHtml(iss.found)}</span>
+                <span> -> </span>
+                <strong style="color:#86efac;">${escHtml(iss.suggestion)}</strong>
+              </div>
+              <div style="font-size:11px;color:#94a3b8;font-style:italic;">"...${escHtml(iss.context)}..."</div>
+              <div style="display:flex;justify-content:flex-end;gap:6px;">
+                <button type="button" data-bk-fix-issue="${idx}" class="book-mini-btn accent">Corregir</button>
+              </div>
+            </div>
+          `).join('') : '<div class="book-notes-empty">No se detectaron erratas evidentes en las páginas editables.</div>'}
         </div>
       </aside>
     ` : '';
@@ -479,19 +673,27 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
       </div>
     ` : '';
 
+    const lastVisiblePageNum = visibleIndices.length ? pagesCache[visibleIndices[visibleIndices.length - 1]].pageNum : 1;
     const rangeBarHtml = showRangeBar ? `
       <div id="bk-range-bar" class="book-range-bar">
         <span style="font-size:12px;font-weight:700;">Verificación por rango de páginas:</span>
         <label class="book-range-lbl">Desde <input id="bk-range-from" type="number" min="0" max="${totalPages}" value="1" class="book-range-inp" /></label>
-        <label class="book-range-lbl">Hasta <input id="bk-range-to" type="number" min="1" max="${totalPages}" value="${Math.max(2, page.pageNum)}" class="book-range-inp" /></label>
+        <label class="book-range-lbl">Hasta <input id="bk-range-to" type="number" min="1" max="${totalPages}" value="${Math.max(2, lastVisiblePageNum)}" class="book-range-inp" /></label>
         <button type="button" id="bk-range-lock" class="book-btn verified">${CHECK_SVG}<span>Bloquear rango</span></button>
         <button type="button" id="bk-range-unlock" class="book-btn">Hacer editables</button>
         <button type="button" id="bk-range-close" class="book-mini-btn">Cerrar</button>
       </div>
     ` : '';
 
-    const flipClass = flipDir === 'next' ? 'turn-next' : (flipDir === 'prev' ? 'turn-prev' : '');
-    flipDir = '';
+    const pagerLabel = currentPageIdx === 0
+      ? `Portada (1 / ${totalPages})`
+      : (visibleIndices.length === 2
+        ? `Páginas ${visibleIndices[0] + 1}-${visibleIndices[1] + 1} / ${totalPages}`
+        : `Página ${visibleIndices[0] + 1} / ${totalPages}`);
+
+    const atLastSpread = currentPageIdx === 0
+      ? totalPages <= 1
+      : (isSpreadMode ? (visibleIndices[visibleIndices.length - 1] >= totalPages - 1) : (currentPageIdx >= totalPages - 1));
 
     container.innerHTML = `
       <header class="book-topbar">
@@ -505,13 +707,9 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
             Subir TXT
             <input id="bk-upload-txt" type="file" accept=".txt" class="hidden" />
           </label>
-          ${page.kind === 'chapter' ? `
-            <button type="button" id="bk-verify-page" class="book-btn ${pageVerified ? 'verified' : ''}" title="${pageVerified ? 'Pagina bloqueada (no tocar con IA). Pulsa para desbloquear' : 'Marcar pagina como verificada y no modificable'}">
-              ${CHECK_SVG}<span>${pageVerified ? 'Verificada' : 'Verificar'}</span>
-            </button>
-          ` : ''}
+          <button type="button" id="bk-spread-toggle" class="book-btn ${isSpreadMode ? 'active' : ''}" title="Alternar entre 2 paginas abiertas y 1 pagina">${isSpreadMode ? '2 págs.' : '1 pág.'}</button>
           <button type="button" id="bk-verify-range-btn" class="book-btn ${showRangeBar ? 'active' : ''}">Rango check</button>
-          ${page.kind === 'chapter' ? `<button type="button" id="bk-edit-page" class="book-btn ${isEditingPage ? 'active' : ''}" ${pageVerified ? 'disabled title="Quita el check para editar esta pagina"' : ''}>${isEditingPage ? 'Leyendo' : 'Editar página'}</button>` : ''}
+          <button type="button" id="bk-spell-btn" class="book-btn ${showSpell ? 'active' : ''}">Ortografía (${spellIssues.length})</button>
           <button type="button" id="bk-notes-btn" class="book-btn ${showNotes ? 'active' : ''}">Notas (${allAnns.length})</button>
           <button type="button" id="bk-export-btn" class="book-btn">Exportar</button>
           <button type="button" id="bk-cloud-save" class="book-btn accent">Guardar</button>
@@ -522,27 +720,28 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
       <div class="book-body">
         ${tocHtml}
         <main class="book-desk">
-          <div class="book-sheet-wrap">
-            <article class="book-sheet ${pageVerified ? 'verified' : ''} ${flipClass}">
-              ${sheetBodyHtml}
-            </article>
+          ${bookStageHtml}
+          <div id="bk-sel-bar" class="book-sel-bar hidden">
+            <span id="bk-sel-quote" class="book-sel-quote"></span>
+            <button type="button" id="bk-add-sel-ann" class="book-btn primary">+ Anotar frase</button>
           </div>
           <div class="book-pager">
             <button type="button" id="bk-prev" class="book-btn" ${currentPageIdx <= 0 ? 'disabled' : ''}>Anterior</button>
-            <span class="book-page-counter">Página ${currentPageIdx + 1} / ${totalPages}</span>
-            <button type="button" id="bk-next" class="book-btn" ${currentPageIdx >= totalPages - 1 ? 'disabled' : ''}>Siguiente</button>
+            <span class="book-page-counter">${pagerLabel}</span>
+            <button type="button" id="bk-next" class="book-btn" ${atLastSpread ? 'disabled' : ''}>Siguiente</button>
           </div>
         </main>
         ${notesHtml}
+        ${spellHtml}
       </div>
       ${exportModalHtml}
     `;
 
-    bindEvents();
+    bindEvents(spellIssues);
     if (pendingSelection) updateSelectionBar();
   }
 
-  function bindEvents() {
+  function bindEvents(spellIssues) {
     document.getElementById('bk-back')?.addEventListener('click', close);
     document.getElementById('bk-toc-btn')?.addEventListener('click', () => {
       showToc = !showToc;
@@ -552,30 +751,135 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
       showToc = false;
       render();
     });
+    document.getElementById('bk-spread-toggle')?.addEventListener('click', () => {
+      isSpreadMode = !isSpreadMode;
+      editingPageIdx = null;
+      editingInline = null;
+      repaginate();
+      if (isSpreadMode && currentPageIdx > 0 && currentPageIdx % 2 === 0) {
+        currentPageIdx = currentPageIdx - 1;
+      }
+      render();
+    });
     document.getElementById('bk-notes-btn')?.addEventListener('click', () => {
       showNotes = !showNotes;
+      if (showNotes) showSpell = false;
       render();
     });
     document.getElementById('bk-notes-close')?.addEventListener('click', () => {
       showNotes = false;
       render();
     });
+    document.getElementById('bk-spell-btn')?.addEventListener('click', () => {
+      showSpell = !showSpell;
+      if (showSpell) showNotes = false;
+      render();
+    });
+    document.getElementById('bk-spell-close')?.addEventListener('click', () => {
+      showSpell = false;
+      render();
+    });
+    document.getElementById('bk-spell-fix-all')?.addEventListener('click', () => {
+      const allIssues = findSpellingIssues(bookState, pagesCache);
+      let changed = 0;
+      allIssues.forEach(iss => {
+        if (applySpellingIssueFix(bookState, iss)) changed++;
+      });
+      if (changed > 0) {
+        saveBookLocal();
+        repaginate();
+        render();
+      }
+    });
     document.getElementById('bk-start-read')?.addEventListener('click', () => goToPage(1, 'next'));
-    document.getElementById('bk-prev')?.addEventListener('click', () => goToPage(currentPageIdx - 1, 'prev'));
-    document.getElementById('bk-next')?.addEventListener('click', () => goToPage(currentPageIdx + 1, 'next'));
+    document.getElementById('bk-prev')?.addEventListener('click', () => stepPage(-1));
+    document.getElementById('bk-next')?.addEventListener('click', () => stepPage(1));
     document.getElementById('bk-cloud-save')?.addEventListener('click', handleCloudSaveBook);
     document.getElementById('bk-add-chap-note')?.addEventListener('click', addChapterNote);
     document.getElementById('bk-add-sel-ann')?.addEventListener('click', addAnnotationFromSelection);
 
-    document.getElementById('bk-verify-page')?.addEventListener('click', () => {
-      const pg = pagesCache[currentPageIdx];
-      if (!pg || pg.kind !== 'chapter') return;
-      const nextVal = !isPageLocked(pg);
-      setPageRangeLocked(bookState, pagesCache, pg.pageNum, pg.pageNum, nextVal);
-      if (nextVal) isEditingPage = false;
-      saveBookLocal();
+    // Per-page verify & edit buttons (works independently for Left & Right page!)
+    container.querySelectorAll('[data-bk-verify-idx]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-bk-verify-idx'));
+        const pg = pagesCache[idx];
+        if (!pg || pg.kind !== 'chapter') return;
+        const nextVal = !isPageLocked(pg);
+        setPageRangeLocked(bookState, pagesCache, pg.pageNum, pg.pageNum, nextVal);
+        if (nextVal && editingPageIdx === idx) editingPageIdx = null;
+        if (nextVal && editingInline && editingInline.pageIdx === idx) editingInline = null;
+        saveBookLocal();
+        render();
+      });
+    });
+
+    container.querySelectorAll('[data-bk-edit-idx]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-bk-edit-idx'));
+        const pg = pagesCache[idx];
+        if (!pg || isPageLocked(pg)) return;
+        editingPageIdx = editingPageIdx === idx ? null : idx;
+        editingInline = null;
+        pendingSelection = null;
+        render();
+        requestAnimationFrame(() => {
+          document.getElementById('bk-page-editor-ta')?.focus();
+        });
+      });
+    });
+
+    container.querySelectorAll('[data-bk-edit-cancel]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        editingPageIdx = null;
+        render();
+      });
+    });
+    document.getElementById('bk-edit-apply')?.addEventListener('click', () => {
+      const ta = document.getElementById('bk-page-editor-ta');
+      if (ta) applyEditedPage(ta.value);
+    });
+
+    // Double-click paragraph to edit manually inline
+    container.querySelectorAll('[data-editable-para]').forEach(pEl => {
+      pEl.addEventListener('dblclick', () => {
+        const blockId = pEl.getAttribute('data-editable-para');
+        const pageIdx = Number(pEl.getAttribute('data-para-page'));
+        const pg = pagesCache[pageIdx];
+        if (!pg || isPageLocked(pg)) return;
+        editingInline = { pageIdx, blockId, chapterId: pg.chapterId };
+        editingPageIdx = null;
+        pendingSelection = null;
+        render();
+        requestAnimationFrame(() => {
+          const ta = document.getElementById('bk-inline-ta');
+          if (ta) {
+            ta.style.height = 'auto';
+            ta.style.height = Math.max(84, ta.scrollHeight + 4) + 'px';
+            ta.focus();
+          }
+        });
+      });
+    });
+
+    document.getElementById('bk-inline-cancel')?.addEventListener('click', () => {
+      editingInline = null;
       render();
     });
+    document.getElementById('bk-inline-save')?.addEventListener('click', () => {
+      const ta = document.getElementById('bk-inline-ta');
+      if (ta) applyInlineParagraphEdit(ta.value);
+    });
+    document.getElementById('bk-inline-ta')?.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        applyInlineParagraphEdit(e.target.value);
+      } else if (e.key === 'Escape') {
+        editingInline = null;
+        render();
+      }
+    });
+
+    // Range lock controls
     document.getElementById('bk-verify-range-btn')?.addEventListener('click', () => {
       showRangeBar = !showRangeBar;
       render();
@@ -588,7 +892,8 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
       const fromVal = Number(document.getElementById('bk-range-from')?.value || 1);
       const toVal = Number(document.getElementById('bk-range-to')?.value || 1);
       setPageRangeLocked(bookState, pagesCache, fromVal, toVal, true);
-      isEditingPage = false;
+      editingPageIdx = null;
+      editingInline = null;
       showRangeBar = false;
       saveBookLocal();
       render();
@@ -602,22 +907,6 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
       render();
     });
 
-    document.getElementById('bk-edit-page')?.addEventListener('click', () => {
-      const pg = pagesCache[currentPageIdx];
-      if (isPageLocked(pg)) return;
-      isEditingPage = !isEditingPage;
-      pendingSelection = null;
-      render();
-    });
-    document.getElementById('bk-edit-cancel')?.addEventListener('click', () => {
-      isEditingPage = false;
-      render();
-    });
-    document.getElementById('bk-edit-apply')?.addEventListener('click', () => {
-      const ta = document.getElementById('bk-page-editor-ta');
-      if (ta) applyEditedPage(ta.value);
-    });
-
     document.getElementById('bk-upload-txt')?.addEventListener('change', e => {
       const f = e.target.files && e.target.files[0];
       if (!f) return;
@@ -627,7 +916,8 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
         if (!parsed.chapters.length) return;
         bookState = parsed;
         currentPageIdx = 0;
-        isEditingPage = false;
+        editingPageIdx = null;
+        editingInline = null;
         activeAnnId = null;
         pendingSelection = null;
         saveBookLocal();
@@ -646,6 +936,24 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
       });
     });
 
+    container.querySelectorAll('[data-bk-jump-page]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-bk-jump-page'));
+        goToPage(idx);
+      });
+    });
+
+    container.querySelectorAll('[data-bk-fix-issue]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const iss = spellIssues[Number(btn.getAttribute('data-bk-fix-issue'))];
+        if (iss && applySpellingIssueFix(bookState, iss)) {
+          saveBookLocal();
+          repaginate();
+          render();
+        }
+      });
+    });
+
     container.querySelectorAll('[data-bk-filter]').forEach(btn => {
       btn.addEventListener('click', () => {
         notesFilter = btn.getAttribute('data-bk-filter');
@@ -659,6 +967,7 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
         const id = mk.getAttribute('data-ann-id');
         activeAnnId = id;
         showNotes = true;
+        showSpell = false;
         render();
         requestAnimationFrame(() => {
           const cardEl = container.querySelector(`[data-note-card="${id}"]`);
@@ -674,7 +983,7 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
         if (!ann) return;
         activeAnnId = id;
         const target = getAnnotationPageIdx(ann);
-        if (target !== currentPageIdx) goToPage(target);
+        if (!getVisiblePageIndices().includes(target)) goToPage(target);
         else render();
       });
     });
@@ -745,22 +1054,22 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
       URL.revokeObjectURL(u);
     });
 
-    // Selection + swipe inside reading sheet
-    const pageBody = container.querySelector('.book-page-body');
-    if (pageBody) {
-      pageBody.addEventListener('mouseup', () => setTimeout(updateSelectionBar, 30));
-      pageBody.addEventListener('touchend', () => setTimeout(updateSelectionBar, 160));
-    }
+    // Selection listeners across all visible page bodies
+    container.querySelectorAll('.book-page-body').forEach(pb => {
+      pb.addEventListener('mouseup', () => setTimeout(updateSelectionBar, 30));
+      pb.addEventListener('touchend', () => setTimeout(updateSelectionBar, 160));
+    });
 
-    const sheet = container.querySelector('.book-sheet');
-    if (sheet && !isEditingPage) {
-      sheet.addEventListener('touchstart', e => {
+    // Swipe navigation on touch screens
+    const deskTarget = container.querySelector('.book-spread') || container.querySelector('.book-sheet');
+    if (deskTarget && editingPageIdx === null && !editingInline) {
+      deskTarget.addEventListener('touchstart', e => {
         if (e.touches.length === 1) {
           touchStartX = e.touches[0].clientX;
           touchStartY = e.touches[0].clientY;
         }
       }, { passive: true });
-      sheet.addEventListener('touchend', e => {
+      deskTarget.addEventListener('touchend', e => {
         if (touchStartX === null || e.changedTouches.length !== 1) return;
         const dx = e.changedTouches[0].clientX - touchStartX;
         const dy = e.changedTouches[0].clientY - touchStartY;
@@ -769,30 +1078,31 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
         const sel = window.getSelection();
         if (sel && !sel.isCollapsed) return;
         if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-          if (dx < 0) goToPage(currentPageIdx + 1, 'next');
-          else goToPage(currentPageIdx - 1, 'prev');
+          if (dx < 0) stepPage(1);
+          else stepPage(-1);
         }
       }, { passive: true });
     }
   }
 
   document.addEventListener('selectionchange', () => {
-    if (!isOpen || isEditingPage) return;
+    if (!isOpen || editingPageIdx !== null || editingInline) return;
     clearTimeout(selTimer);
     selTimer = setTimeout(updateSelectionBar, 120);
   });
 
   document.addEventListener('keydown', e => {
-    if (!isOpen || isEditingPage || exportMode) return;
+    if (!isOpen || editingPageIdx !== null || editingInline || exportMode) return;
     const tag = document.activeElement ? document.activeElement.tagName : '';
     if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-    if (e.key === 'ArrowRight') goToPage(currentPageIdx + 1, 'next');
-    else if (e.key === 'ArrowLeft') goToPage(currentPageIdx - 1, 'prev');
+    if (e.key === 'ArrowRight') stepPage(1);
+    else if (e.key === 'ArrowLeft') stepPage(-1);
     else if (e.key === 'Escape') close();
   });
 
   async function open() {
     isOpen = true;
+    isSpreadMode = window.innerWidth >= 860;
     container.classList.remove('hidden');
     container.innerHTML = '<div style="padding:24px;color:#fff;">Cargando libro...</div>';
     await ensureBookLoaded();
@@ -802,7 +1112,8 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
   function close() {
     isOpen = false;
     pendingSelection = null;
-    isEditingPage = false;
+    editingPageIdx = null;
+    editingInline = null;
     exportMode = null;
     container.classList.add('hidden');
   }

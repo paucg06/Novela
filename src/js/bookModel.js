@@ -211,7 +211,6 @@ export function serializeChapterCleanTxt(book) {
 
   return out.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
 }
-
 export function paginateBook(book, charsPerPage = 1400) {
   const pages = [];
   const chapterStartPage = {};
@@ -494,6 +493,7 @@ export function buildAiRevisionPackage(book, pagesCache, boardState) {
     '## INSTRUCCIONES ESTRICTAS',
     '- NO reescribir, resumir ni alterar ningun bloque marcado como `[VERIFICADO - NO TOCAR]`.',
     '- Regenerar o corregir UNICAMENTE los bloques marcados como `[EDITABLE]` aplicando las anotaciones indicadas y los post-its de la pizarra.',
+    '- Revisar y corregir faltas de ortografia, tildes, puntuacion (incluidos signos de apertura ¿ y ¡) y erratas tipograficas en todos los bloques `[EDITABLE]`.',
     '',
     '## ESTADO DE PAGINAS',
     `- Paginas verificadas (CONGELADAS, NO TOCAR): ${summary.verifiedPagesText} (${summary.verifiedCount}/${summary.totalChapterPages})`,
@@ -568,4 +568,177 @@ export function buildAiRevisionPackage(book, pagesCache, boardState) {
   }
 
   return out.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+}
+
+const UNAMBIGUOUS_ES_TYPOS = [
+  ['tambien', 'también'],
+  ['despues', 'después'],
+  ['ademas', 'además'],
+  ['asi', 'así'],
+  ['aqui', 'aquí'],
+  ['alli', 'allí'],
+  ['alla', 'allá'],
+  ['enserio', 'en serio'],
+  ['atraves', 'a través'],
+  ['porfavor', 'por favor'],
+  ['jamas', 'jamás'],
+  ['detras', 'detrás'],
+  ['facil', 'fácil'],
+  ['dificil', 'difícil'],
+  ['rapido', 'rápido'],
+  ['rapida', 'rápida'],
+  ['unico', 'único'],
+  ['unica', 'única'],
+  ['ultimo', 'último'],
+  ['ultima', 'última'],
+  ['proximo', 'próximo'],
+  ['proxima', 'próxima'],
+  ['miercoles', 'miércoles'],
+  ['sabado', 'sábado'],
+  ['musica', 'música'],
+  ['atencion', 'atención'],
+  ['habitacion', 'habitación'],
+  ['educacion', 'educación'],
+  ['corazon', 'corazón'],
+  ['razon', 'razón'],
+  ['expresion', 'expresión'],
+  ['situacion', 'situación'],
+  ['sensacion', 'sensación'],
+  ['conversacion', 'conversación'],
+  ['explicacion', 'explicación'],
+  ['decision', 'decisión'],
+  ['ocasion', 'ocasión'],
+  ['quiza', 'quizá'],
+  ['algun', 'algún'],
+  ['ningun', 'ningún'],
+  ['segun', 'según'],
+  ['comun', 'común'],
+  ['dias', 'días'],
+  ['tenia', 'tenía'],
+  ['habia', 'había'],
+  ['sabia', 'sabía'],
+  ['podia', 'podía'],
+  ['queria', 'quería'],
+  ['decia', 'decía'],
+  ['venia', 'venía'],
+  ['salia', 'salía'],
+  ['sentia', 'sentía'],
+  ['reia', 'reía'],
+  ['construyo', 'construyó'],
+  ['pense', 'pensé'],
+  ['mire', 'miré'],
+  ['senti', 'sentí'],
+  ['volvi', 'volví']
+];
+
+function preserveWordCase(orig, replacement) {
+  if (!orig) return replacement;
+  if (orig === orig.toUpperCase()) return replacement.toUpperCase();
+  if (orig[0] === orig[0].toUpperCase()) {
+    return replacement[0].toUpperCase() + replacement.slice(1);
+  }
+  return replacement;
+}
+
+export function findSpellingIssues(book, pagesCache) {
+  const issues = [];
+  if (!book || !Array.isArray(book.chapters)) return issues;
+
+  const blockPageMap = new Map();
+  (pagesCache || []).forEach(pg => {
+    if (pg.kind !== 'chapter') return;
+    (pg.blocks || []).forEach(b => {
+      if (b.id) blockPageMap.set(b.id, pg.pageNum);
+    });
+  });
+
+  const typoMap = new Map(UNAMBIGUOUS_ES_TYPOS);
+  const typoWordsPattern = UNAMBIGUOUS_ES_TYPOS.map(([w]) => w).join('|');
+  const wordRe = new RegExp(`(?<![\\p{L}\\p{N}])(${typoWordsPattern})(?![\\p{L}\\p{N}])`, 'giu');
+  const dupWordRe = /\b(el|la|los|las|de|en|que|y|a|un|una|con|por|para|se)\s+\1\b/giu;
+  const dblSpaceRe = / {2,}/g;
+
+  book.chapters.forEach(ch => {
+    const chLabel = ch.title ? `${ch.num}: ${ch.title}` : ch.num;
+    (ch.blocks || []).forEach(b => {
+      if (b.type !== 'para' || b.locked || !b.text) return;
+      const pgNum = blockPageMap.get(b.id) || 1;
+      const txt = b.text;
+
+      let m;
+      wordRe.lastIndex = 0;
+      while ((m = wordRe.exec(txt)) !== null) {
+        const found = m[0];
+        const fix = preserveWordCase(found, typoMap.get(found.toLowerCase()) || found);
+        if (fix !== found) {
+          const ctxStart = Math.max(0, m.index - 18);
+          const ctxEnd = Math.min(txt.length, m.index + found.length + 18);
+          issues.push({
+            id: 'sp_' + issues.length + '_' + b.id,
+            chapterId: ch.id,
+            chapterLabel: chLabel,
+            blockId: b.id,
+            pageNum: pgNum,
+            kind: 'tilde',
+            found,
+            suggestion: fix,
+            context: txt.slice(ctxStart, ctxEnd)
+          });
+        }
+      }
+
+      dupWordRe.lastIndex = 0;
+      while ((m = dupWordRe.exec(txt)) !== null) {
+        issues.push({
+          id: 'sp_' + issues.length + '_' + b.id,
+          chapterId: ch.id,
+          chapterLabel: chLabel,
+          blockId: b.id,
+          pageNum: pgNum,
+          kind: 'duplicada',
+          found: m[0],
+          suggestion: m[1],
+          context: txt.slice(Math.max(0, m.index - 16), Math.min(txt.length, m.index + m[0].length + 16))
+        });
+      }
+
+      if (dblSpaceRe.test(txt)) {
+        issues.push({
+          id: 'sp_' + issues.length + '_' + b.id,
+          chapterId: ch.id,
+          chapterLabel: chLabel,
+          blockId: b.id,
+          pageNum: pgNum,
+          kind: 'espacios',
+          found: '  ',
+          suggestion: ' ',
+          context: 'Espacios dobles detectados en este parrafo'
+        });
+      }
+    });
+  });
+
+  return issues;
+}
+
+export function applySpellingIssueFix(book, issue) {
+  if (!book || !issue) return false;
+  const ch = (book.chapters || []).find(c => c.id === issue.chapterId);
+  if (!ch) return false;
+  const blk = (ch.blocks || []).find(b => b.id === issue.blockId);
+  if (!blk || !blk.text || blk.locked) return false;
+
+  if (issue.kind === 'espacios') {
+    const next = blk.text.replace(/ {2,}/g, ' ');
+    if (next === blk.text) return false;
+    blk.text = next;
+    return true;
+  }
+
+  const escaped = issue.found.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const rx = new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, 'u');
+  const next = blk.text.replace(rx, issue.suggestion);
+  if (next === blk.text) return false;
+  blk.text = next;
+  return true;
 }

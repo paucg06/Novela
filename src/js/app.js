@@ -608,7 +608,7 @@ function renderFullEditor() {
     <div class="full-workspace ${mode === 'split' ? 'split' : ''}">
       ${(mode === 'edit' || mode === 'split') ? `
         <div class="full-pane full-pane-edit">
-          <textarea id="full-body-ta" placeholder="Escribe aqui... Usa /* subtitulo */, ##negrita##, __cursiva__" class="full-textarea">${esc(card.body)}</textarea>
+          <textarea id="full-body-ta" spellcheck="true" lang="es" placeholder="Escribe aqui... Usa /* subtitulo */, ##negrita##, __cursiva__" class="full-textarea">${esc(card.body)}</textarea>
         </div>
       ` : ''}
       ${(mode === 'preview' || mode === 'split') ? `
