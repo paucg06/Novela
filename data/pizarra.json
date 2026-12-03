@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T17:58:02.029Z",
+  "updatedAt": "2026-12-03T17:58:59.083Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -166,10 +166,13 @@
           "type": "note",
           "col": "c_4_p1b",
           "color": "green",
-          "pov": [],
+          "pov": [
+            "W",
+            "E"
+          ],
           "title": "Creamos ¡Viva los Culos!",
           "body": "",
-          "collapsed": true,
+          "collapsed": false,
           "foldedSections": {}
         },
         {
@@ -226,7 +229,7 @@
         {
           "id": "x_7zaraju",
           "col": "c_4_p1b",
-          "color": "pink",
+          "color": "green",
           "pov": [
             "W",
             "E"
