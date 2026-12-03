@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T17:53:45.018Z",
+  "updatedAt": "2026-12-03T17:58:02.029Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -173,17 +173,6 @@
           "foldedSections": {}
         },
         {
-          "id": "chap_pxgu6vp",
-          "type": "chapter",
-          "col": "c_4_p1b",
-          "color": "yellow",
-          "pov": [],
-          "title": "Capitulo 4",
-          "body": "",
-          "collapsed": false,
-          "foldedSections": {}
-        },
-        {
           "id": "x_hz0dk3m",
           "type": "note",
           "col": "c_4_p1b",
@@ -193,6 +182,17 @@
             "W"
           ],
           "title": "Reuniones Habitación",
+          "body": "",
+          "collapsed": false,
+          "foldedSections": {}
+        },
+        {
+          "id": "chap_pxgu6vp",
+          "type": "chapter",
+          "col": "c_4_p1b",
+          "color": "yellow",
+          "pov": [],
+          "title": "Capitulo 4",
           "body": "",
           "collapsed": false,
           "foldedSections": {}
@@ -219,6 +219,19 @@
             "W"
           ],
           "title": "Caldea",
+          "body": "",
+          "collapsed": false,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_7zaraju",
+          "col": "c_4_p1b",
+          "color": "pink",
+          "pov": [
+            "W",
+            "E"
+          ],
+          "title": "Paseo Nieve",
           "body": "",
           "collapsed": false,
           "foldedSections": {}
