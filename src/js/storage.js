@@ -130,9 +130,11 @@ export function normalizeBookState(raw) {
   return {
     updatedAt: raw.updatedAt || new Date().toISOString(),
     meta: {
-      title: (raw.meta && raw.meta.title) || 'Mi Novela',
+      title: (raw.meta && raw.meta.title) || 'Sin mirar al frente',
       subtitle: (raw.meta && raw.meta.subtitle) || '',
-      author: (raw.meta && raw.meta.author) || ''
+      author: (raw.meta && raw.meta.author) || '',
+      dedication: (raw.meta && raw.meta.dedication) || '',
+      quote: (raw.meta && raw.meta.quote) || ''
     },
     chapters: raw.chapters.map((ch, idx) => ({
       id: ch.id || `ch_${idx + 1}`,

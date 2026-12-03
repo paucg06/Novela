@@ -12,13 +12,19 @@ function uidBook(p = 'bk') {
 
 export function parseBookTxt(rawText) {
   const lines = String(rawText || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
-  const meta = { title: 'Mi Novela', subtitle: '', author: '' };
+  const meta = {
+    title: 'Sin mirar al frente',
+    subtitle: '',
+    author: '',
+    dedication: '',
+    quote: ''
+  };
   const chapters = [];
 
   const chapRe = /^(?:#{1,2}\s*)?(?:CAP[IÍ]TULO|PROLOGO|PR[ÓO]LOGO|EP[IÍ]LOGO)\b(.*)$/i;
   const povRe = /^\[?\s*POV\s*:\s*([^\]\n]+?)\s*\]?$/i;
   const sceneRe = /^(?:\*\s*\*\s*\*|---|===+|—\s*—\s*—)\s*$/;
-  const metaRe = /^(TITULO|TÍTULO|SUBTITULO|SUBTÍTULO|AUTOR)\s*:\s*(.+)$/i;
+  const metaRe = /^(TITULO|TÍTULO|SUBTITULO|SUBTÍTULO|AUTOR|DEDICATORIA|CITA|EPIGRAFE|EPÍGRAFE)\s*:\s*(.+)$/i;
 
   let currentChapter = null;
   let inHeader = true;
@@ -48,6 +54,8 @@ export function parseBookTxt(rawText) {
         if (key === 'TITULO') meta.title = val;
         else if (key === 'SUBTITULO') meta.subtitle = val;
         else if (key === 'AUTOR') meta.author = val;
+        else if (key === 'DEDICATORIA') meta.dedication = val;
+        else if (key === 'CITA' || key === 'EPIGRAFE') meta.quote = val;
         i++;
         continue;
       }
@@ -160,6 +168,8 @@ export function serializeBookToTxt(book) {
   if (meta.title) out.push(`TITULO: ${meta.title}`);
   if (meta.subtitle) out.push(`SUBTITULO: ${meta.subtitle}`);
   if (meta.author) out.push(`AUTOR: ${meta.author}`);
+  if (meta.dedication) out.push(`DEDICATORIA: ${meta.dedication}`);
+  if (meta.quote) out.push(`CITA: ${meta.quote}`);
   if (out.length) out.push('');
 
   (book && Array.isArray(book.chapters) ? book.chapters : []).forEach(ch => {
@@ -191,6 +201,8 @@ export function serializeChapterCleanTxt(book) {
   if (meta.title) out.push(`TITULO: ${meta.title}`);
   if (meta.subtitle) out.push(`SUBTITULO: ${meta.subtitle}`);
   if (meta.author) out.push(`AUTOR: ${meta.author}`);
+  if (meta.dedication) out.push(`DEDICATORIA: ${meta.dedication}`);
+  if (meta.quote) out.push(`CITA: ${meta.quote}`);
   if (out.length) out.push('');
 
   (book && Array.isArray(book.chapters) ? book.chapters : []).forEach(ch => {
@@ -223,8 +235,24 @@ export function paginateBook(book, charsPerPage = 1400) {
     kind: 'cover',
     pageNum: 1,
     chapterId: null,
-    meta: book.meta || { title: 'Mi Novela', subtitle: '', author: '' }
+    meta: book.meta || { title: 'Sin mirar al frente', subtitle: '', author: '' }
   });
+
+  if (book.chapters.length > 0) {
+    pages.push({
+      kind: 'prelim',
+      pageNum: 2,
+      chapterId: null,
+      meta: book.meta || { title: 'Sin mirar al frente', subtitle: '', author: '' }
+    });
+    pages.push({
+      kind: 'toc',
+      pageNum: 3,
+      chapterId: null,
+      meta: book.meta || { title: 'Sin mirar al frente', subtitle: '', author: '' },
+      entries: []
+    });
+  }
 
   book.chapters.forEach((ch, chIdx) => {
     const chLabel = ch.title ? `${ch.num}: ${ch.title}` : ch.num;
@@ -308,6 +336,19 @@ export function paginateBook(book, charsPerPage = 1400) {
       });
     }
   });
+
+  if (book.chapters.length > 0 && pages[2] && pages[2].kind === 'toc') {
+    pages[2].entries = book.chapters.map(ch => {
+      const startIdx = chapterStartPage[ch.id] ?? 0;
+      return {
+        id: ch.id,
+        num: ch.num,
+        title: ch.title,
+        startIdx,
+        pageNum: startIdx + 1
+      };
+    });
+  }
 
   return { pages, chapterStartPage };
 }

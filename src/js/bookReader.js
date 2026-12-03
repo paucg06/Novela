@@ -150,7 +150,7 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
     if (!bookState) {
       bookState = {
         updatedAt: new Date().toISOString(),
-        meta: { title: 'Mi Novela', subtitle: 'Sube un archivo TXT para comenzar', author: '' },
+        meta: { title: 'Sin mirar al frente', subtitle: 'Sube un archivo TXT para comenzar', author: '' },
         chapters: [],
         annotations: []
       };
@@ -179,6 +179,52 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
     }
 
     const page = pagesCache[pageIdx];
+
+    if (page.kind === 'prelim') {
+      const m = page.meta || (bookState && bookState.meta) || {};
+      const titleText = m.title || 'Sin mirar al frente';
+      const authorText = m.author || 'Pau';
+      const dedText = m.dedication || 'Para quien aprendió a sostener la mirada sin apartarla.';
+      const quoteText = m.quote || '«A veces pasamos meses mirando a todas partes para no admitir lo único que tenemos delante.»';
+      return `
+        <div class="book-page-head"><span class="book-head-chap">${escHtml(titleText)}</span><span></span></div>
+        <div class="book-page-body book-prelim-body">
+          <div class="book-prelim-top">
+            ${dedText ? `<p class="book-prelim-ded">${escHtml(dedText)}</p>` : ''}
+            ${quoteText ? `<blockquote class="book-prelim-quote">${escHtml(quoteText)}</blockquote>` : ''}
+          </div>
+          <div class="book-prelim-credits">
+            <strong>${escHtml(titleText)}</strong>
+            <div>&copy; 2026 ${escHtml(authorText)}</div>
+            <div>Primera edición editorial · Manuscrito de lectura y revisión</div>
+            <p>Esta es una obra de ficción contemporánea. Cualquier parecido con personas o episodios reales responde únicamente al pulso narrativo de la historia.</p>
+            <div>Maquetación editorial · 155 × 235 mm</div>
+          </div>
+        </div>
+        <div class="book-page-foot">Preliminares</div>
+      `;
+    }
+
+    if (page.kind === 'toc') {
+      const entries = page.entries || [];
+      return `
+        <div class="book-page-head"><span class="book-head-chap">Índice</span><span></span></div>
+        <div class="book-page-body book-inner-toc-body">
+          <h2 class="book-inner-toc-title">ÍNDICE</h2>
+          <div class="book-scene-div">${ORNAMENT_SVG}</div>
+          <div class="book-inner-toc-list">
+            ${entries.map(ent => `
+              <button type="button" data-bk-goto="${ent.startIdx}" class="book-inner-toc-row">
+                <span class="book-inner-toc-name"><strong>${escHtml(ent.num)}</strong>${ent.title ? ' · ' + escHtml(ent.title) : ''}</span>
+                <span class="book-inner-toc-pg">${ent.pageNum}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="book-page-foot">Página ${page.pageNum} de ${totalPages}</div>
+      `;
+    }
+
     const pageVerified = isPageLocked(page);
     const isPageEdit = !forStaticSnapshot && editingPageIdx === pageIdx;
 
@@ -538,6 +584,12 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
           <span>Portada</span>
           <span class="book-toc-pg">1</span>
         </button>
+        ${totalPages > 2 ? `
+          <button type="button" data-bk-goto="1" class="book-toc-item ${visibleIndices.includes(1) || visibleIndices.includes(2) ? 'active' : ''}">
+            <span>Preliminares e índice</span>
+            <span class="book-toc-pg">2-3</span>
+          </button>
+        ` : ''}
         ${(bookState.chapters || []).map(ch => {
           const startIdx = chapterStartMap[ch.id] ?? 0;
           const cnt = chapterAnnsCount.get(ch.id) || 0;
@@ -570,7 +622,7 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
           <article class="book-hardcover ${animClass}">
             <div class="book-hardcover-frame">
               <div class="book-cover-kicker">EDICIÓN DIGITAL · FLIPBOOK</div>
-              <h1 class="book-hardcover-title">${escHtml(m.title || 'Mi Novela')}</h1>
+              <h1 class="book-hardcover-title">${escHtml(m.title || 'Sin mirar al frente')}</h1>
               ${m.subtitle ? `<p class="book-hardcover-sub">${escHtml(m.subtitle)}</p>` : ''}
               ${m.author ? `<p class="book-hardcover-author">${escHtml(m.author)}</p>` : ''}
               <div class="book-hardcover-stats">

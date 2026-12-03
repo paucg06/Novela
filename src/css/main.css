@@ -2057,6 +2057,103 @@ html, body {
   border-radius: 4px;
 }
 
+/* Front Matter & Inner TOC inside Flipbook */
+.book-prelim-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 20px;
+}
+
+.book-prelim-top {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-left: 18%;
+  text-align: right;
+}
+
+.book-prelim-ded {
+  margin: 0;
+  font-size: 14px;
+  font-style: italic;
+  color: #292524;
+  line-height: 1.55;
+}
+
+.book-prelim-quote {
+  margin: 0;
+  font-size: 13.5px;
+  font-style: italic;
+  color: #57534e;
+  line-height: 1.55;
+}
+
+.book-prelim-credits {
+  border-top: 1px solid #e7e5e4;
+  padding-top: 12px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #57534e;
+}
+
+.book-prelim-credits strong {
+  display: block;
+  color: #1c1917;
+  margin-bottom: 2px;
+}
+
+.book-prelim-credits p {
+  margin: 6px 0;
+  font-style: italic;
+  color: #78716c;
+}
+
+.book-inner-toc-body {
+  padding-top: 10px;
+}
+
+.book-inner-toc-title {
+  margin: 0 0 4px;
+  text-align: center;
+  font-size: 17px;
+  letter-spacing: 0.12em;
+  color: #1c1917;
+}
+
+.book-inner-toc-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 6px;
+}
+
+.book-inner-toc-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #ece7df;
+  padding: 9px 4px;
+  text-align: left;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 13.5px;
+  color: #1c1917;
+  cursor: pointer;
+}
+
+.book-inner-toc-row:hover {
+  background-color: rgba(234, 179, 8, 0.12);
+}
+
+.book-inner-toc-pg {
+  flex-shrink: 0;
+  font-size: 13px;
+  color: #57534e;
+}
+
 .book-inline-box {
   background-color: #fffdf8;
   border: 1.5px solid #2563eb;
