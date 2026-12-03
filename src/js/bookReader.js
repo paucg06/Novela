@@ -21,92 +21,144 @@ import {
 } from './storage.js';
 import { fetchRepoBook, pushRepoBook } from './githubSync.js';
 
+function svgThornPath(baseX, y0, tipX, tipY, baseW, sign) {
+  const pInX = baseX - sign * (0.42 * baseW);
+  const pOutX = baseX + sign * (0.72 * baseW);
+  const dy = tipY - y0;
+  return (
+    `<path d="M${pInX.toFixed(1)} ${y0.toFixed(1)} ` +
+    `C${(baseX - sign * 0.05 * baseW).toFixed(1)} ${(y0 + dy * 0.25).toFixed(1)} ` +
+    `${(tipX - sign * 0.28 * baseW).toFixed(1)} ${(y0 + dy * 0.65).toFixed(1)} ` +
+    `${tipX.toFixed(1)} ${tipY.toFixed(1)} ` +
+    `C${(baseX + sign * 0.20 * baseW).toFixed(1)} ${(y0 + dy * 0.48).toFixed(1)} ` +
+    `${(baseX + sign * 0.35 * baseW).toFixed(1)} ${(y0 + dy * 0.14).toFixed(1)} ` +
+    `${pOutX.toFixed(1)} ${y0.toFixed(1)} Z" fill="#181818"/>`
+  );
+}
+
+function svgRoseLeafPath(baseX, y0, tipX, tipY, widthRatio, sign) {
+  const dx = tipX - baseX;
+  const dy = tipY - y0;
+  const L = Math.hypot(dx, dy);
+  if (L < 0.1) return '';
+  const ux = dx / L;
+  const uy = dy / L;
+  const nx = -uy;
+  const ny = ux;
+  const pet = 0.24 * L;
+  const bx = baseX + ux * pet;
+  const by = y0 + uy * pet;
+  const sw = 0.045 * L;
+  const bL = L - pet;
+  const W = widthRatio * bL;
+
+  const stem =
+    `<path d="M${(baseX - sign * 0.14 * L).toFixed(1)} ${y0.toFixed(1)} ` +
+    `L${(bx - nx * sw).toFixed(1)} ${(by - ny * sw).toFixed(1)} ` +
+    `L${(bx + nx * sw).toFixed(1)} ${(by + ny * sw).toFixed(1)} ` +
+    `L${(baseX + sign * 0.16 * L).toFixed(1)} ${y0.toFixed(1)} Z" fill="#181818"/>`;
+
+  const leaf =
+    `<path d="M${bx.toFixed(1)} ${by.toFixed(1)} ` +
+    `C${(bx + ux * 0.28 * bL + nx * 0.68 * W).toFixed(1)} ${(by + uy * 0.28 * bL + ny * 0.68 * W).toFixed(1)} ` +
+    `${(bx + ux * 0.70 * bL + nx * 0.34 * W).toFixed(1)} ${(by + uy * 0.70 * bL + ny * 0.34 * W).toFixed(1)} ` +
+    `${tipX.toFixed(1)} ${tipY.toFixed(1)} ` +
+    `C${(bx + ux * 0.70 * bL - nx * 0.34 * W).toFixed(1)} ${(by + uy * 0.70 * bL - ny * 0.34 * W).toFixed(1)} ` +
+    `${(bx + ux * 0.28 * bL - nx * 0.68 * W).toFixed(1)} ${(by + uy * 0.28 * bL - ny * 0.68 * W).toFixed(1)} ` +
+    `${bx.toFixed(1)} ${by.toFixed(1)} Z" fill="#181818"/>`;
+
+  return stem + leaf;
+}
+
 function buildOrnamentSvg() {
-  const H = 40;
-  const cx = 140;
-  const y0 = 26;
-  const sw = (0.039 * H).toFixed(2);
-  const spiral = (x0, yC, r0, r1, a0, a1, steps = 22) => {
-    const pts = [];
-    for (let i = 0; i <= steps; i++) {
-      const t = i / steps;
-      const a = a0 + (a1 - a0) * t;
-      const r = r0 + (r1 - r0) * t;
-      pts.push(`${i === 0 ? 'M' : 'L'}${(x0 + r * Math.cos(a)).toFixed(1)} ${(yC - r * Math.sin(a)).toFixed(1)}`);
-    }
-    return pts.join(' ');
-  };
-  const leafPath = (ax, ay, pet, len, wid, angleDeg, sign) => {
-    const rad = (angleDeg * Math.PI) / 180;
-    const ux = sign * Math.cos(rad);
-    const uy = -Math.sin(rad);
-    const nx = -uy;
-    const ny = ux;
-    const bx = ax + ux * pet;
-    const by = ay + uy * pet;
-    const tx = bx + ux * len;
-    const ty = by + uy * len;
-    const c1x = bx + ux * (0.28 * len) + nx * (0.64 * wid);
-    const c1y = by + uy * (0.28 * len) + ny * (0.64 * wid);
-    const c2x = bx + ux * (0.68 * len) + nx * (0.36 * wid);
-    const c2y = by + uy * (0.68 * len) + ny * (0.36 * wid);
-    const d1x = bx + ux * (0.68 * len) - nx * (0.36 * wid);
-    const d1y = by + uy * (0.68 * len) - ny * (0.36 * wid);
-    const d2x = bx + ux * (0.28 * len) - nx * (0.64 * wid);
-    const d2y = by + uy * (0.28 * len) - ny * (0.64 * wid);
-    return (
-      `<path d="M${ax.toFixed(1)} ${ay.toFixed(1)} L${bx.toFixed(1)} ${by.toFixed(1)}" fill="none" stroke="#181818" stroke-width="${sw}" stroke-linecap="round"/>` +
-      `<path d="M${bx.toFixed(1)} ${by.toFixed(1)} ` +
-      `C${c1x.toFixed(1)} ${c1y.toFixed(1)} ${c2x.toFixed(1)} ${c2y.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)} ` +
-      `C${d1x.toFixed(1)} ${d1y.toFixed(1)} ${d2x.toFixed(1)} ${d2y.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)} Z" ` +
-      'fill="#181818"/>'
-    );
-  };
+  const H = 32;
+  const cx = 190;
+  const y0 = 19;
   const side = sign => {
-    const gap = 0.215 * H;
-    const armEnd = 2.60 * H;
-    const bendR = 0.34 * H;
-    const arm = [`M${(cx + sign * gap).toFixed(1)} ${y0}`, `L${(cx + sign * armEnd).toFixed(1)} ${y0}`];
-    for (let i = 1; i <= 12; i++) {
-      const ang = -Math.PI / 2 + (Math.PI / 2) * (i / 12);
-      arm.push(`L${(cx + sign * (armEnd + bendR * Math.cos(ang))).toFixed(1)} ${(y0 - (bendR + bendR * Math.sin(ang))).toFixed(1)}`);
-    }
-    const sx = cx + sign * (armEnd + bendR);
-    arm.push(`L${sx.toFixed(1)} ${(y0 - 0.42 * H).toFixed(1)}`);
+    const xStart = cx + sign * 0.39 * H;
+    const xTaper = cx + sign * 4.92 * H;
+    const xTip = cx + sign * 5.55 * H;
+    const ht = 0.042 * H;
 
-    const inR0 = 0.23 * H;
-    const inR1 = 0.08 * H;
-    const inCy = y0 - 0.36 * H;
-    const inSp = sign === -1
-      ? spiral(sx - sign * inR0, inCy, inR0, inR1, Math.PI, Math.PI - 2.38 * Math.PI)
-      : spiral(sx - sign * inR0, inCy, inR0, inR1, 0, 2.38 * Math.PI);
-
-    const outR0 = 0.16 * H;
-    const outR1 = 0.05 * H;
-    const outCy = y0 - 0.42 * H;
-    const outSp = sign === -1
-      ? spiral(sx + sign * outR0, outCy, outR0, outR1, 0, 2.28 * Math.PI)
-      : spiral(sx + sign * outR0, outCy, outR0, outR1, Math.PI, Math.PI - 2.28 * Math.PI);
+    const stem =
+      `<path d="M${xStart.toFixed(1)} ${(y0 - ht).toFixed(1)} ` +
+      `L${xTaper.toFixed(1)} ${(y0 - ht * 0.85).toFixed(1)} ` +
+      `L${xTip.toFixed(1)} ${y0.toFixed(1)} ` +
+      `L${xTaper.toFixed(1)} ${(y0 + ht * 0.85).toFixed(1)} ` +
+      `L${xStart.toFixed(1)} ${(y0 + ht).toFixed(1)} Z" fill="#181818"/>`;
 
     const leaves = [
-      [0.67, 142, 0.055, 0.285, 0.138],
-      [1.06, -142, 0.055, 0.285, 0.138],
-      [1.32, 90, 0.045, 0.345, 0.174],
-      [1.76, -90, 0.045, 0.345, 0.174],
-      [1.97, 38, 0.055, 0.285, 0.138]
-    ].map(([d, ang, pet, l, w]) => leafPath(cx + sign * d * H, y0, pet * H, l * H, w * H, ang, sign)).join('');
+      [0.50, 0.91, -0.52, 0.36],
+      [0.92, 1.32, -0.27, 0.34],
+      [0.64, 1.07, 0.48, 0.36],
+      [1.75, 2.12, 0.28, 0.34],
+      [3.42, 3.88, 0.45, 0.36],
+      [3.78, 4.14, -0.27, 0.34]
+    ].map(([b, tx, ty, wr]) => svgRoseLeafPath(cx + sign * b * H, y0, cx + sign * tx * H, y0 + ty * H, wr, sign)).join('');
 
-    return (
-      `<path d="${arm.join(' ')}" fill="none" stroke="#181818" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>` +
-      `<path d="${inSp}" fill="none" stroke="#181818" stroke-width="${sw}" stroke-linecap="round"/>` +
-      `<path d="${outSp}" fill="none" stroke="#181818" stroke-width="${sw}" stroke-linecap="round"/>` +
-      leaves
-    );
+    const thorns = [
+      [1.56, 1.78, -0.29, 0.24],
+      [2.38, 2.57, 0.30, 0.24],
+      [2.86, 3.02, -0.34, 0.23],
+      [3.30, 3.41, 0.22, 0.16],
+      [4.45, 4.60, 0.23, 0.19],
+      [4.74, 4.88, -0.22, 0.18],
+      [5.02, 5.18, 0.24, 0.19]
+    ].map(([b, tx, ty, bw]) => svgThornPath(cx + sign * b * H, y0, cx + sign * tx * H, y0 + ty * H, bw * H, sign)).join('');
+
+    return stem + leaves + thorns;
   };
-  const rc = (0.162 * H).toFixed(1);
-  const rd = 0.096 * H;
+  const rc = (0.315 * H).toFixed(1);
+  const rd = 0.185 * H;
   const diaPts = `${cx},${(y0 - rd).toFixed(1)} ${(cx + rd).toFixed(1)},${y0} ${cx},${(y0 + rd).toFixed(1)} ${(cx - rd).toFixed(1)},${y0}`;
-  return `<svg class="book-ornament-svg" viewBox="0 0 280 44" aria-hidden="true">${side(-1)}${side(1)}<circle cx="${cx}" cy="${y0}" r="${rc}" fill="#181818"/><polygon points="${diaPts}" fill="#faf6ed"/></svg>`;
+  return `<svg class="book-ornament-svg" viewBox="0 0 380 38" aria-hidden="true">${side(-1)}${side(1)}<circle cx="${cx}" cy="${y0}" r="${rc}" fill="#181818"/><polygon points="${diaPts}" fill="#faf6ed"/></svg>`;
+}
+
+function buildPovSprigSvg(kind, sign) {
+  const y0 = 11;
+  const xIn = sign === 1 ? 2 : 52;
+  if (kind === 'williams') {
+    const L = 48;
+    const ht = 1.25;
+    const xTap = xIn + sign * L * 0.72;
+    const xTip = xIn + sign * L;
+    const stem =
+      `<path d="M${xIn} ${(y0 - ht).toFixed(1)} L${xTap.toFixed(1)} ${(y0 - ht * 0.78).toFixed(1)} ` +
+      `L${xTip.toFixed(1)} ${y0} L${xTap.toFixed(1)} ${(y0 + ht * 0.78).toFixed(1)} L${xIn} ${(y0 + ht).toFixed(1)} Z" fill="#181818"/>`;
+    const thorns = [
+      [0.20, 0.35, 6.2, 5.4],
+      [0.46, 0.64, -7.2, 6.2],
+      [0.68, 0.83, 5.8, 5.1]
+    ].map(([fb, ft, ty, bw]) => svgThornPath(xIn + sign * fb * L, y0, xIn + sign * ft * L, y0 + ty, bw, sign)).join('');
+    return `<svg class="book-pov-sprig" viewBox="0 0 54 22" aria-hidden="true">${stem}${thorns}</svg>`;
+  }
+  const L = 40;
+  const ht = 1.1;
+  const xEnd = xIn + sign * L * 0.76;
+  const stem =
+    `<path d="M${xIn} ${(y0 - ht).toFixed(1)} L${xEnd.toFixed(1)} ${(y0 - ht * 0.65).toFixed(1)} ` +
+    `L${xEnd.toFixed(1)} ${(y0 + ht * 0.65).toFixed(1)} L${xIn} ${(y0 + ht).toFixed(1)} Z" fill="#181818"/>`;
+  const l1 = svgRoseLeafPath(xIn + sign * 0.16 * L, y0, xIn + sign * 0.58 * L, y0 - 8.4, 0.39, sign);
+  const l2 = svgRoseLeafPath(xIn + sign * 0.32 * L, y0, xIn + sign * 0.76 * L, y0 + 8.0, 0.39, sign);
+  const l3 = svgRoseLeafPath(xEnd - sign * 0.06 * L, y0, xIn + sign * 1.22 * L, y0 - 0.3, 0.36, sign);
+  return `<svg class="book-pov-sprig" viewBox="0 0 54 22" aria-hidden="true">${stem}${l1}${l2}${l3}</svg>`;
+}
+
+const POV_SPRIG_W_L = buildPovSprigSvg('williams', -1);
+const POV_SPRIG_W_R = buildPovSprigSvg('williams', 1);
+const POV_SPRIG_E_L = buildPovSprigSvg('evelyn', -1);
+const POV_SPRIG_E_R = buildPovSprigSvg('evelyn', 1);
+
+function buildPovBlockHtml(rawName) {
+  const name = String(rawName || '').trim();
+  const low = name.toLowerCase();
+  if (low.includes('william')) {
+    return `<div class="book-pov-div">${POV_SPRIG_W_L}<span>${escHtml(name)}</span>${POV_SPRIG_W_R}</div>`;
+  }
+  if (low.includes('evelyn')) {
+    return `<div class="book-pov-div">${POV_SPRIG_E_L}<span>${escHtml(name)}</span>${POV_SPRIG_E_R}</div>`;
+  }
+  return `<div class="book-pov-div">— ${escHtml(name)} —</div>`;
 }
 
 const ORNAMENT_SVG = buildOrnamentSvg();
@@ -297,7 +349,7 @@ export function createBookReader({ openGhModal, updateSavePill, getBoardState })
     const pageAnns = allAnns.filter(a => a.chapterId === page.chapterId && a.blockId && a.quote);
     const blocksHtml = (page.blocks || []).map(b => {
       if (b.type === 'pov') {
-        return `<div class="book-pov-div">— ${escHtml(b.name || '')} —</div>`;
+        return buildPovBlockHtml(b.name || '');
       }
       if (b.type === 'scene') {
         return `<div class="book-scene-div">${ORNAMENT_SVG}</div>`;
