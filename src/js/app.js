@@ -341,11 +341,43 @@ function renderActiveBoard() {
       return (c.title + ' ' + c.body + ' ' + povWords).toLowerCase().includes(q);
     });
 
+    const chapterChildCounts = new Map();
+    const chapterAnyExpanded = new Map();
+    let activeChapId = null;
+    list.forEach(c => {
+      if (c.type === 'chapter') {
+        activeChapId = c.id;
+        chapterChildCounts.set(c.id, 0);
+        chapterAnyExpanded.set(c.id, false);
+      } else if (activeChapId) {
+        chapterChildCounts.set(activeChapId, (chapterChildCounts.get(activeChapId) || 0) + 1);
+        if (!c.collapsed) chapterAnyExpanded.set(activeChapId, true);
+      }
+    });
+
+    let currentChapterId = null;
     const cardsHtml = list.length ? list.map(card => {
+      if (card.type === 'chapter') {
+        currentChapterId = card.id;
+        const cnt = chapterChildCounts.get(card.id) || 0;
+        const anyOpen = chapterAnyExpanded.get(card.id);
+        return `
+          <article class="chapter-divider-card" data-card-id="${card.id}">
+            <span class="drag-handle card-grip" style="color:rgba(248,250,252,0.75);" data-drag-card="${card.id}" title="Mover separador">${SVG.grip}</span>
+            <span class="chapter-div-tag">CAP</span>
+            <textarea data-edit-field="title" data-id="${card.id}" data-min-h="18" rows="1" placeholder="Nombre del capitulo..." class="auto-field chapter-div-inp chalk-font">${esc(card.title)}</textarea>
+            <span class="chapter-count-pill" title="Posits en este capitulo">${cnt}</span>
+            ${cnt > 0 ? `<button type="button" data-action="toggle-chapter-group" data-id="${card.id}" class="card-act-btn" title="${anyOpen ? 'Plegar posits del capitulo' : 'Desplegar posits del capitulo'}">${anyOpen ? SVG.minus : SVG.expand}</button>` : ''}
+            <button type="button" data-action="del" data-id="${card.id}" class="card-act-btn danger" title="Quitar separador">${SVG.close}</button>
+          </article>
+        `;
+      }
+
       const theme = NOTE_COLORS[card.color] || NOTE_COLORS.yellow;
       const isCollapsed = Boolean(card.collapsed);
       const cardPov = Array.isArray(card.pov) ? card.pov : [];
       const povBadgesHtml = renderPovBadges(cardPov);
+      const groupCls = currentChapterId ? 'in-chapter-group' : '';
       const swatchesHtml = (openColorMenuId === card.id) ? `
         <div class="swatch-row">
           ${Object.entries(NOTE_COLORS).map(([ck, cv]) => `
@@ -357,7 +389,7 @@ function renderActiveBoard() {
       ` : '';
 
       return `
-        <article class="postit-note" style="background-color:${theme.bg};" data-card-id="${card.id}">
+        <article class="postit-note ${groupCls}" style="background-color:${theme.bg};" data-card-id="${card.id}">
           ${povBadgesHtml}
           <div class="card-head ${isCollapsed ? '' : 'expanded'}">
             <span class="drag-handle card-grip" data-drag-card="${card.id}" title="Mover">${SVG.grip}</span>
@@ -388,6 +420,7 @@ function renderActiveBoard() {
         <div class="col-dropzone" data-dropzone="${col.id}">${cardsHtml}</div>
         <div class="col-footer">
           <button type="button" data-quick-add="${col.id}" class="btn-add-card chalk-font">+ Anadir posit</button>
+          <button type="button" data-quick-add-chapter="${col.id}" class="btn-add-chapter chalk-font" title="Crear separador de capitulo arrastrable">+ Capitulo</button>
         </div>
       </section>
       <div class="col-resizer" data-resize-col="${col.id}" title="Deslizar ancho">
@@ -1093,6 +1126,35 @@ document.getElementById('board').addEventListener('click', e => {
     return;
   }
 
+  const qAddChap = e.target.closest('[data-quick-add-chapter]');
+  if (qAddChap) {
+    const colId = qAddChap.getAttribute('data-quick-add-chapter');
+    const existingChaps = boardObj.cards.filter(c => c.type === 'chapter').length;
+    const chCard = {
+      id: uid('chap'),
+      type: 'chapter',
+      col: colId,
+      color: 'yellow',
+      pov: [],
+      title: `Capitulo ${existingChaps + 1}`,
+      body: '',
+      collapsed: false,
+      foldedSections: {}
+    };
+    pushHistory(`Nuevo separador "${chCard.title}"`);
+    boardObj.cards.push(chCard);
+    saveLocal();
+    renderActiveBoard();
+    requestAnimationFrame(() => {
+      const inp = document.getElementById('board').querySelector(`textarea[data-id="${chCard.id}"][data-edit-field="title"]`);
+      if (inp) {
+        inp.focus();
+        inp.select();
+      }
+    });
+    return;
+  }
+
   const delCol = e.target.closest('[data-del-col]');
   if (delCol) {
     const cid = delCol.getAttribute('data-del-col');
@@ -1209,6 +1271,20 @@ document.getElementById('board').addEventListener('click', e => {
     }
     saveLocal();
     renderActiveBoard();
+  } else if (action === 'toggle-chapter-group') {
+    const colCards = boardObj.cards.filter(c => c.col === (boardObj.cards.find(x => x.id === id) || {}).col);
+    const startIdx = colCards.findIndex(c => c.id === id);
+    if (startIdx === -1) return;
+    const groupCards = [];
+    for (let i = startIdx + 1; i < colCards.length; i++) {
+      if (colCards[i].type === 'chapter') break;
+      groupCards.push(colCards[i]);
+    }
+    if (!groupCards.length) return;
+    const anyOpen = groupCards.some(c => !c.collapsed);
+    groupCards.forEach(c => { c.collapsed = anyOpen; });
+    saveLocal();
+    renderActiveBoard();
   } else if (action === 'toggle-collapse') {
     const card = boardObj.cards.find(x => x.id === id);
     if (card) {
@@ -1227,9 +1303,10 @@ document.getElementById('board').addEventListener('click', e => {
   } else if (action === 'del') {
     const card = boardObj.cards.find(x => x.id === id);
     if (!card) return;
+    const isChap = card.type === 'chapter';
     askConfirm({
-      title: 'Eliminar posit',
-      message: 'Confirmas eliminar este posit?',
+      title: isChap ? 'Quitar separador de capitulo' : 'Eliminar posit',
+      message: isChap ? 'Se quitara este separador (los posits debajo NO se borran).' : 'Confirmas eliminar este posit?',
       previewHtml: `<strong>${esc(card.title || '(Sin titulo)')}</strong>`,
       onConfirm: () => {
         pushHistory(`Eliminar "${card.title || 'posit'}"`);
@@ -1315,9 +1392,16 @@ function buildExportText() {
     b.columns.forEach(col => {
       const list = b.cards.filter(c => c.col === col.id);
       lines.push(`  ## ${col.title}`);
-      list.forEach((c, idx) => {
+      let noteIdx = 0;
+      list.forEach(c => {
+        if (c.type === 'chapter') {
+          lines.push(`    === CAPITULO: ${c.title || 'Sin nombre'} ===`);
+          noteIdx = 0;
+          return;
+        }
+        noteIdx++;
         const body = (c.body || '').replace(/\n+/g, ' ');
-        lines.push(`    ${idx + 1}. ${c.title}${body ? ' - ' + body : ''}`);
+        lines.push(`    ${noteIdx}. ${c.title}${body ? ' - ' + body : ''}`);
       });
     });
     lines.push('');

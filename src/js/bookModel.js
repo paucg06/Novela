@@ -551,11 +551,18 @@ export function buildAiRevisionPackage(book, pagesCache, boardState) {
         const cards = (b.cards || []).filter(c => c.col === col.id);
         if (!cards.length) return;
         out.push(`#### Columna: ${col.title}`);
-        cards.forEach((c, idx) => {
+        let noteIdx = 0;
+        cards.forEach(c => {
+          if (c.type === 'chapter') {
+            out.push(`##### [CAPITULO]: ${c.title || 'Capitulo sin nombre'}`);
+            noteIdx = 0;
+            return;
+          }
+          noteIdx++;
           const povTxt = Array.isArray(c.pov) && c.pov.length
-            ? ` [POV: ${c.pov.map(k => (k === 'W' ? 'Williams' : 'Evelyn')).join(' + ')}]`
+            ? ` [POV: ${c.pov.map(k => (k === 'W' ? 'Williams' : 'Evelyn')).join(' -> ')}]`
             : '';
-          out.push(`${idx + 1}. **${c.title || 'Sin titulo'}**${povTxt}`);
+          out.push(`${noteIdx}. **${c.title || 'Sin titulo'}**${povTxt}`);
           if (c.body && c.body.trim()) {
             c.body.split('\n').forEach(line => out.push(`   ${line}`));
           }

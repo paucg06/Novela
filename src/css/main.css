@@ -440,10 +440,12 @@ html, body {
 .col-footer {
   padding-top: 8px;
   flex-shrink: 0;
+  display: flex;
+  gap: 6px;
 }
 
 .btn-add-card {
-  width: 100%;
+  flex: 1;
   padding: 8px;
   border-radius: 8px;
   border: 2px solid #0f172a;
@@ -453,6 +455,106 @@ html, body {
   font-weight: 700;
   cursor: pointer;
   box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45);
+}
+
+.btn-add-chapter {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 2px solid #f59e0b;
+  background-color: #0f172a;
+  color: #fde047;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
+}
+
+/* Chapter Divider Card & Visual Post-it Grouping */
+.chapter-divider-card {
+  background-color: #0f172a;
+  color: #f8fafc;
+  border: 2px solid #334155;
+  border-left: 5px solid #f59e0b;
+  border-radius: 7px;
+  padding: 7px 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.45);
+  margin-top: 4px;
+}
+
+.chapter-divider-card.drag-source-dim {
+  opacity: 0.35;
+}
+
+.chapter-divider-card.drop-line-top {
+  box-shadow: 0 -4px 0 0 #fde047, 3px 4px 0 rgba(0, 0, 0, 0.45);
+}
+
+.chapter-divider-card.drop-line-bottom {
+  box-shadow: 0 4px 0 0 #4ade80, 3px 4px 0 rgba(0, 0, 0, 0.45);
+}
+
+.chapter-div-tag {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background-color: #f59e0b;
+  color: #0f172a;
+  border-radius: 4px;
+  padding: 2px 5px;
+  flex-shrink: 0;
+}
+
+.chapter-div-inp {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  color: #fef3c7;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.25;
+  outline: none;
+  resize: none;
+  overflow: hidden;
+  padding: 0;
+}
+
+.chapter-count-pill {
+  font-size: 10px;
+  font-weight: 800;
+  background-color: #1e293b;
+  color: #cbd5e1;
+  border: 1px solid #475569;
+  border-radius: 999px;
+  padding: 1px 6px;
+  flex-shrink: 0;
+}
+
+.chapter-divider-card .card-act-btn {
+  color: #cbd5e1;
+}
+
+.chapter-divider-card .card-act-btn:hover {
+  background-color: #334155;
+  color: #ffffff;
+}
+
+.postit-note.in-chapter-group {
+  margin-left: 10px;
+  box-shadow: -5px 0 0 #f59e0b, 4px 5px 0 rgba(15, 23, 42, 0.42);
+}
+
+.postit-note.in-chapter-group.drop-line-top {
+  box-shadow: 0 -4px 0 0 #fde047, -5px 0 0 #f59e0b, 4px 5px 0 rgba(15, 23, 42, 0.42);
+}
+
+.postit-note.in-chapter-group.drop-line-bottom {
+  box-shadow: 0 4px 0 0 #4ade80, -5px 0 0 #f59e0b, 4px 5px 0 rgba(15, 23, 42, 0.42);
 }
 
 .col-resizer {

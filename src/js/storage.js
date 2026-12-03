@@ -60,11 +60,14 @@ export function normalizeCard(c) {
     folded = shifted;
   }
 
+  const cardType = c.type === 'chapter' ? 'chapter' : 'note';
+
   return {
     id: c.id || uid(),
+    type: cardType,
     col: c.col,
     color: NOTE_COLORS[c.color] ? c.color : 'yellow',
-    pov: normalizePov(c.pov, body),
+    pov: cardType === 'chapter' ? [] : normalizePov(c.pov, body),
     title: c.title || '',
     body,
     collapsed: Boolean(c.collapsed),
