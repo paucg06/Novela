@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T17:52:34.687Z",
+  "updatedAt": "2026-12-03T17:52:44.244Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -210,10 +210,12 @@
           "type": "note",
           "col": "c_4_p1b",
           "color": "pink",
-          "pov": [],
+          "pov": [
+            "W"
+          ],
           "title": "Caldea",
           "body": "",
-          "collapsed": true,
+          "collapsed": false,
           "foldedSections": {}
         },
         {
