@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T14:02:33.740Z",
+  "updatedAt": "2026-12-03T14:03:02.208Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -80,7 +80,7 @@
           "foldedSections": {
             "sec_6": true,
             "sec_1": false,
-            "sec_2": true
+            "sec_2": false
           }
         },
         {
@@ -91,8 +91,8 @@
             "W"
           ],
           "title": "Clase Educación Física",
-          "body": "/* Williams */\nPosiblemente educación física sea la mejor asignatura del año, lastima que el profesor haya decidido meter en la rutina \"Saltar a la Comba\". ¿Qué es esto? Entre eso y el examen de elasticidad donde sacó un expendido cero, parece que este año para llegar al 10 va a tener que aprender a hacer saltos cruzados.\n\nAdemás el puto ##Peter## solo hace que descojonarse mientras me graba con el móvil intentando hacer la rutina al detalle y sin errores para enviársela al profesor. No se como lo hago para acabar siempre fallando en el último salto cruzado.\n\n__Al acabar la clase sudado veo como ##Katelyn## llama a ##Ethan##, y mi compañero de equipo corre como perro a su amo con toda la inocencia del mundo. \n\n__Entonces algo extraño sucede, ##Katelyn## le asenta una llave laterar cayendo de plomo contra el suelo. Suena fatal y en cierta parte me preocupo, pobre desgraciado - pienso mientras me rió de la situación.__",
-          "collapsed": true,
+          "body": "/* Williams */\nPosiblemente educación física sea la mejor asignatura del año, lastima que el profesor haya decidido meter en la rutina \"Saltar a la Comba\". ¿Qué es esto? Entre eso y el examen de elasticidad donde sacó un expendido cero, parece que este año para llegar al 10 va a tener que aprender a hacer saltos cruzados.\n\nAdemás el puto ##Luke## solo hace que descojonarse mientras me graba con el móvil intentando hacer la rutina al detalle y sin errores para enviársela al profesor. No se como lo hago para acabar siempre fallando en el último salto cruzado.\n\n__Al acabar la clase sudado veo como ##Katelyn## llama a ##Ethan##, y mi compañero de equipo corre como perro a su amo con toda la inocencia del mundo. \n\n__Entonces algo extraño sucede, ##Katelyn## le asenta una llave laterar cayendo de plomo contra el suelo. Suena fatal y en cierta parte me preocupo, pobre desgraciado - pienso mientras me rió de la situación.__",
+          "collapsed": false,
           "foldedSections": {
             "sec_1": false
           }
