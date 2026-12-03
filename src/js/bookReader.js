@@ -71,47 +71,7 @@ function svgRoseLeafPath(baseX, y0, tipX, tipY, widthRatio, sign) {
 }
 
 function buildOrnamentSvg() {
-  const H = 32;
-  const cx = 190;
-  const y0 = 19;
-  const side = sign => {
-    const xStart = cx + sign * 0.39 * H;
-    const xTaper = cx + sign * 4.92 * H;
-    const xTip = cx + sign * 5.55 * H;
-    const ht = 0.042 * H;
-
-    const stem =
-      `<path d="M${xStart.toFixed(1)} ${(y0 - ht).toFixed(1)} ` +
-      `L${xTaper.toFixed(1)} ${(y0 - ht * 0.85).toFixed(1)} ` +
-      `L${xTip.toFixed(1)} ${y0.toFixed(1)} ` +
-      `L${xTaper.toFixed(1)} ${(y0 + ht * 0.85).toFixed(1)} ` +
-      `L${xStart.toFixed(1)} ${(y0 + ht).toFixed(1)} Z" fill="#181818"/>`;
-
-    const leaves = [
-      [0.50, 0.91, -0.52, 0.36],
-      [0.92, 1.32, -0.27, 0.34],
-      [0.64, 1.07, 0.48, 0.36],
-      [1.75, 2.12, 0.28, 0.34],
-      [3.42, 3.88, 0.45, 0.36],
-      [3.78, 4.14, -0.27, 0.34]
-    ].map(([b, tx, ty, wr]) => svgRoseLeafPath(cx + sign * b * H, y0, cx + sign * tx * H, y0 + ty * H, wr, sign)).join('');
-
-    const thorns = [
-      [1.56, 1.78, -0.29, 0.24],
-      [2.38, 2.57, 0.30, 0.24],
-      [2.86, 3.02, -0.34, 0.23],
-      [3.30, 3.41, 0.22, 0.16],
-      [4.45, 4.60, 0.23, 0.19],
-      [4.74, 4.88, -0.22, 0.18],
-      [5.02, 5.18, 0.24, 0.19]
-    ].map(([b, tx, ty, bw]) => svgThornPath(cx + sign * b * H, y0, cx + sign * tx * H, y0 + ty * H, bw * H, sign)).join('');
-
-    return stem + leaves + thorns;
-  };
-  const rc = (0.315 * H).toFixed(1);
-  const rd = 0.185 * H;
-  const diaPts = `${cx},${(y0 - rd).toFixed(1)} ${(cx + rd).toFixed(1)},${y0} ${cx},${(y0 + rd).toFixed(1)} ${(cx - rd).toFixed(1)},${y0}`;
-  return `<svg class="book-ornament-svg" viewBox="0 0 380 38" aria-hidden="true">${side(-1)}${side(1)}<circle cx="${cx}" cy="${y0}" r="${rc}" fill="#181818"/><polygon points="${diaPts}" fill="#faf6ed"/></svg>`;
+  return '<img class="book-ornament-svg" src="src/assets/images/svg/separador.svg" alt="" aria-hidden="true" />';
 }
 
 function buildPovSprigSvg(kind, sign) {

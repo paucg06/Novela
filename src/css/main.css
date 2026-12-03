@@ -1505,8 +1505,8 @@ html, body {
 }
 
 .book-pov-sprig {
-  width: 44px;
-  height: 18px;
+  width: 32px;
+  height: 14px;
   display: block;
   flex-shrink: 0;
 }
@@ -1523,9 +1523,9 @@ html, body {
 }
 
 .book-ornament-svg {
-  width: 280px;
-  max-width: 94%;
-  height: 28px;
+  width: 192px;
+  max-width: 66%;
+  height: auto;
   display: block;
 }
 
