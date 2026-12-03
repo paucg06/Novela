@@ -937,3 +937,117 @@ html, body {
     border-width: 3px;
   }
 }
+
+/* POV Character Indicators (Williams & Evelyn) */
+.pov-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1;
+  flex-shrink: 0;
+  letter-spacing: 0;
+}
+
+.pov-dot.w {
+  background-color: #dc2626;
+  color: #ffffff;
+  border: 2px solid #7f1d1d;
+}
+
+.pov-dot.e {
+  background-color: #1d4ed8;
+  color: #eff6ff;
+  border: 2.5px solid #93c5fd;
+}
+
+.card-pov-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 4px;
+}
+
+.card-pov-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px 1px 2px;
+  border-radius: 999px;
+  background-color: rgba(15, 23, 42, 0.1);
+  border: 1px solid rgba(15, 23, 42, 0.22);
+  font-size: 10px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.pov-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.pov-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 5px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(148, 163, 184, 0.45);
+  background-color: rgba(15, 23, 42, 0.35);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0.65;
+}
+
+.pov-opt.selected {
+  opacity: 1;
+  border-color: #ffffff;
+  background-color: #0f172a;
+  color: #ffffff;
+}
+
+.full-topbar .pov-opt {
+  background-color: rgba(255, 255, 255, 0.45);
+  border-color: rgba(15, 23, 42, 0.3);
+  color: #0f172a;
+  opacity: 0.7;
+}
+
+.full-topbar .pov-opt.selected {
+  opacity: 1;
+  background-color: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+.full-title-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 210px;
+}
+
+.swatch-row .pov-opt {
+  background-color: rgba(255, 255, 255, 0.4);
+  border-color: rgba(15, 23, 42, 0.3);
+  color: #0f172a;
+  padding: 2px 8px 2px 3px;
+  font-size: 11px;
+  opacity: 0.65;
+}
+
+.swatch-row .pov-opt.selected {
+  opacity: 1;
+  background-color: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}

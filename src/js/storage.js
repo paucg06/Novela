@@ -16,6 +16,26 @@ export function uid(p = 'x') {
   return p + '_' + Math.random().toString(36).slice(2, 9);
 }
 
+export function inferPovFromBody(body) {
+  const txt = String(body || '');
+  const hasW = /\/\*\s*williams\b/i.test(txt);
+  const hasE = /\/\*\s*evelyn\b/i.test(txt);
+  const res = [];
+  if (hasW) res.push('W');
+  if (hasE) res.push('E');
+  return res;
+}
+
+export function normalizePov(rawPov, fallbackBody = '') {
+  if (Array.isArray(rawPov)) {
+    const clean = [];
+    if (rawPov.includes('W')) clean.push('W');
+    if (rawPov.includes('E')) clean.push('E');
+    return clean;
+  }
+  return inferPovFromBody(fallbackBody);
+}
+
 export function normalizeCard(c) {
   let body = c.body || '';
   let folded = (c.foldedSections && typeof c.foldedSections === 'object') ? { ...c.foldedSections } : {};
@@ -37,6 +57,7 @@ export function normalizeCard(c) {
     id: c.id || uid(),
     col: c.col,
     color: NOTE_COLORS[c.color] ? c.color : 'yellow',
+    pov: normalizePov(c.pov, body),
     title: c.title || '',
     body,
     collapsed: Boolean(c.collapsed),

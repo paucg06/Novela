@@ -3,6 +3,7 @@ import {
   NOTE_COLORS,
   uid,
   normalizeCard,
+  normalizePov,
   normalizeState,
   readLocalState,
   writeLocalState,
@@ -89,6 +90,7 @@ let fullEditorCardId = null;
 let fullEditorMode = window.innerWidth >= 900 ? 'split' : 'edit';
 let fullShowColors = false;
 let modalColor = 'yellow';
+let modalPov = [];
 let historyStack = loadHistory();
 let redoStack = [];
 let focusBeforeSnap = null;
@@ -290,6 +292,23 @@ function renderTabs() {
   }).join('');
 }
 
+function renderPovBadges(pov) {
+  const list = Array.isArray(pov) ? pov : [];
+  if (!list.length) return '';
+  return `<div class="card-pov-row">${list.map(k => {
+    const isW = k === 'W';
+    const label = isW ? 'Williams' : 'Evelyn';
+    const cls = isW ? 'w' : 'e';
+    return `<span class="card-pov-pill" title="POV: ${label}"><span class="pov-dot ${cls}">${k}</span><span>${label}</span></span>`;
+  }).join('')}</div>`;
+}
+
+function togglePovValue(list, key) {
+  const cur = Array.isArray(list) ? list : [];
+  const next = cur.includes(key) ? cur.filter(x => x !== key) : [...cur, key];
+  return normalizePov(next);
+}
+
 function renderActiveBoard() {
   const boardObj = getActiveBoard();
   const boardEl = document.getElementById('board');
@@ -299,33 +318,45 @@ function renderActiveBoard() {
     const list = boardObj.cards.filter(c => {
       if (c.col !== col.id) return false;
       if (!q) return true;
-      return (c.title + ' ' + c.body).toLowerCase().includes(q);
+      const povWords = (c.pov || []).map(k => (k === 'W' ? 'williams' : 'evelyn')).join(' ');
+      return (c.title + ' ' + c.body + ' ' + povWords).toLowerCase().includes(q);
     });
 
     const cardsHtml = list.length ? list.map(card => {
       const theme = NOTE_COLORS[card.color] || NOTE_COLORS.yellow;
       const isCollapsed = Boolean(card.collapsed);
-      const swatchesHtml = (!isCollapsed && openColorMenuId === card.id) ? `
+      const cardPov = Array.isArray(card.pov) ? card.pov : [];
+      const povBadgesHtml = renderPovBadges(cardPov);
+      const swatchesHtml = (openColorMenuId === card.id) ? `
         <div class="swatch-row">
           ${Object.entries(NOTE_COLORS).map(([ck, cv]) => `
             <button type="button" data-pick-color="${ck}" data-id="${card.id}"
                     class="swatch-dot ${card.color === ck ? 'selected' : ''}"
                     style="background-color:${cv.bg};" title="${cv.label}"></button>
           `).join('')}
+          <span style="width:100%;height:1px;background:rgba(15,23,42,0.14);margin:2px 0;"></span>
+          <button type="button" data-toggle-card-pov="W" data-id="${card.id}" class="pov-opt ${cardPov.includes('W') ? 'selected' : ''}">
+            <span class="pov-dot w">W</span><span>Williams</span>
+          </button>
+          <button type="button" data-toggle-card-pov="E" data-id="${card.id}" class="pov-opt ${cardPov.includes('E') ? 'selected' : ''}">
+            <span class="pov-dot e">E</span><span>Evelyn</span>
+          </button>
         </div>
       ` : '';
 
       return `
         <article class="postit-note" style="background-color:${theme.bg};" data-card-id="${card.id}">
+          ${povBadgesHtml}
           <div class="card-head ${isCollapsed ? '' : 'expanded'}">
             <span class="drag-handle card-grip" data-drag-card="${card.id}" title="Mover">${SVG.grip}</span>
-            <button type="button" data-action="toggle-color" data-id="${card.id}" class="pin-btn" style="background-color:${theme.pin};" title="Color"></button>
+            <button type="button" data-action="toggle-color" data-id="${card.id}" class="pin-btn" style="background-color:${theme.pin};" title="Color y POV"></button>
             <textarea data-edit-field="title" data-id="${card.id}" data-min-h="20" rows="1" placeholder="Titulo..." class="auto-field card-title-inp chalk-font">${esc(card.title)}</textarea>
             <button type="button" data-action="open-full" data-id="${card.id}" class="card-act-btn" title="Abrir hoja completa">${SVG.pencil}</button>
             <button type="button" data-action="toggle-collapse" data-id="${card.id}" class="card-act-btn" title="${isCollapsed ? 'Desplegar' : 'Plegar'}">${isCollapsed ? SVG.expand : SVG.minus}</button>
             <button type="button" data-action="del" data-id="${card.id}" class="card-act-btn danger" title="Eliminar">${SVG.close}</button>
           </div>
-          ${isCollapsed ? '' : `${swatchesHtml}${renderFormattedBody(card)}`}
+          ${swatchesHtml}
+          ${isCollapsed ? '' : renderFormattedBody(card)}
           <span class="fold-corner" style="background-color:${theme.fold};"></span>
         </article>
       `;
@@ -543,13 +574,24 @@ function renderFullEditor() {
 
   const isWide = window.innerWidth >= 900;
   const mode = (!isWide && fullEditorMode === 'split') ? 'edit' : fullEditorMode;
+  const cardPov = Array.isArray(card.pov) ? card.pov : [];
 
   wrap.innerHTML = `
     <div class="full-topbar">
-      <div class="full-title-row">
-        <button type="button" id="full-back" class="full-btn dark">Volver</button>
-        <button type="button" id="full-pin" class="pin-btn" style="background-color:${theme.pin};width:20px;height:20px;" title="Color"></button>
-        <input type="text" id="full-title-inp" value="${esc(card.title)}" placeholder="Titulo..." class="full-title-inp chalk-font" />
+      <div class="full-title-stack">
+        <div class="pov-picker">
+          <button type="button" id="full-back" class="full-btn dark">Volver</button>
+          <button type="button" data-full-pov="W" class="pov-opt ${cardPov.includes('W') ? 'selected' : ''}" title="POV Williams">
+            <span class="pov-dot w">W</span><span>Williams</span>
+          </button>
+          <button type="button" data-full-pov="E" class="pov-opt ${cardPov.includes('E') ? 'selected' : ''}" title="POV Evelyn">
+            <span class="pov-dot e">E</span><span>Evelyn</span>
+          </button>
+        </div>
+        <div class="full-title-row">
+          <button type="button" id="full-pin" class="pin-btn" style="background-color:${theme.pin};width:20px;height:20px;" title="Color"></button>
+          <input type="text" id="full-title-inp" value="${esc(card.title)}" placeholder="Titulo..." class="full-title-inp chalk-font" />
+        </div>
       </div>
       <div class="full-controls">
         <button type="button" id="full-cloud-save" class="full-btn dark">Guardar</button>
@@ -587,6 +629,14 @@ function renderFullEditor() {
   document.getElementById('full-pin').addEventListener('click', () => {
     fullShowColors = !fullShowColors;
     renderFullEditor();
+  });
+
+  wrap.querySelectorAll('[data-full-pov]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      card.pov = togglePovValue(card.pov, btn.getAttribute('data-full-pov'));
+      saveLocal();
+      renderFullEditor();
+    });
   });
 
   wrap.querySelectorAll('[data-full-color]').forEach(btn => {
@@ -920,6 +970,12 @@ function setModalColor(c) {
   });
 }
 
+function renderModalPov() {
+  document.querySelectorAll('#new-pov-picker [data-pov]').forEach(b => {
+    b.classList.toggle('selected', modalPov.includes(b.getAttribute('data-pov')));
+  });
+}
+
 function openNewModal(colId) {
   refreshNewColSelect();
   if (colId) document.getElementById('new-col').value = colId;
@@ -927,6 +983,8 @@ function openNewModal(colId) {
   document.getElementById('new-subtitle').value = '';
   document.getElementById('new-body').value = '';
   setModalColor('yellow');
+  modalPov = [];
+  renderModalPov();
   document.getElementById('new-modal').classList.remove('hidden');
   document.getElementById('new-title').focus();
 }
@@ -934,6 +992,13 @@ function openNewModal(colId) {
 function closeNewModal() {
   document.getElementById('new-modal').classList.add('hidden');
 }
+
+document.getElementById('new-pov-picker').addEventListener('click', e => {
+  const btn = e.target.closest('[data-pov]');
+  if (!btn) return;
+  modalPov = togglePovValue(modalPov, btn.getAttribute('data-pov'));
+  renderModalPov();
+});
 
 document.getElementById('new-color-picker').addEventListener('click', e => {
   const btn = e.target.closest('[data-c]');
@@ -951,6 +1016,7 @@ document.getElementById('new-save').addEventListener('click', () => {
     id: uid(),
     col: document.getElementById('new-col').value,
     color: modalColor,
+    pov: [...modalPov],
     title,
     body,
     collapsed: false,
@@ -1032,6 +1098,18 @@ document.getElementById('board').addEventListener('click', e => {
       openColorMenuId = null;
       saveLocal();
       render();
+    }
+    return;
+  }
+
+  const toggleCardPov = e.target.closest('[data-toggle-card-pov]');
+  if (toggleCardPov) {
+    const card = boardObj.cards.find(x => x.id === toggleCardPov.getAttribute('data-id'));
+    if (card) {
+      pushHistory('Cambiar POV');
+      card.pov = togglePovValue(card.pov, toggleCardPov.getAttribute('data-toggle-card-pov'));
+      saveLocal();
+      renderActiveBoard();
     }
     return;
   }
