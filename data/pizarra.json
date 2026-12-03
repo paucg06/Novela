@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T13:54:21.204Z",
+  "updatedAt": "2026-12-03T14:01:03.857Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -12,7 +12,7 @@
           "id": "c_4_p1a",
           "title": "1.ª PARTE · CLASES",
           "subtitle": "Transcurso Primera Parte del Curso",
-          "width": 402
+          "width": 481
         },
         {
           "id": "c_4_p1b",
@@ -43,7 +43,7 @@
             "E"
           ],
           "title": "Comienzo Curso",
-          "body": "/* Williams */\nDesde años que no entiendo porque al acabar verano hay que volver a clase y mucho menos porque hay que madrugar, para ir a dar clase con los profesores de siempre y a las horas de siempre. Además me parece absurdo que todos los años barajen los cursos y los compañeros cambien cada año.\n\nPor suerte mi mejor amigo ##Peter##, sigue en clase conmigo y desde el año pasado que nos llevamos increíble. Con él, el tiempo pasa más rápido y las clases son más fluidas.\n\n\n__Williams percibe a dos gemelas en la clase, le parece curioso ya que es la primera vez que comparte clase con estas chicas casi idénticas en el instituto.__\n\nDa las gracias a __DIOS__ por no tener clase con el profesor de matemáticas ##Fidel##, aunque por desgracia no se ha podido librar de la profesora de clases de lenguas.\n\n/* Evelyn */\nLa vuelta a clase no le desagrada, pero preferiría estar en Urbanova con sus amigos, aún así la parte de tener un horario fijo y el archivador limpio y organizado para comenzar el curso le transmite tranquilidad.\n\nNo lo convence del todo la idea de tener que compartir clase con su hermana ##Katelyn## ya que los profesores son incapaces de diferenciar ni aprender sus nombre con propiedad.\n\n__Evelyn percibe a un chico alto que no conoce que esta haciendo bulla en clase desde el primer día con su compañero de mesa__\n\n",
+          "body": "/* Williams */\nDesde años que no entiendo porque al acabar verano hay que volver a clase y mucho menos porque hay que madrugar, para ir a dar clase con los profesores de siempre y a las horas de siempre. Además me parece absurdo que todos los años barajen los cursos y los compañeros cambien cada año.\n\nPor suerte mi mejor amigo ##Peter##, sigue en clase conmigo y desde el año pasado que nos llevamos increíble. Con él, el tiempo pasa más rápido y las clases son más fluidas.\n\n\n__Williams percibe a dos gemelas en la clase, le parece curioso ya que es la primera vez que comparte clase con estas chicas casi idénticas en el instituto.__\n\nDa las gracias a __DIOS__ por no tener clase con el profesor de matemáticas ##Fidel##, aunque por desgracia no se ha podido librar de la profesora de clases de lenguas.\n/* Evelyn */\nLa vuelta a clase no le desagrada, pero preferiría estar en Urbanova con sus amigos, aún así la parte de tener un horario fijo y el archivador limpio y organizado para comenzar el curso le transmite tranquilidad.\n\nNo lo convence del todo la idea de tener que compartir clase con su hermana ##Katelyn## ya que los profesores son incapaces de diferenciar ni aprender sus nombre con propiedad.\n\n__Evelyn percibe a un chico alto que no conoce que esta haciendo bulla en clase desde el primer día con su compañero de mesa__",
           "collapsed": false,
           "foldedSections": {
             "sec_1": false,
