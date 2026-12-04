@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T04:05:19.698Z",
+  "updatedAt": "2026-12-04T04:06:40.901Z",
   "activeBoardId": "board_1bach",
   "boards": [
     {
@@ -464,7 +464,20 @@
           "pov": [
             "W"
           ],
-          "title": "Nueva Etapa / Mensaje Debate",
+          "title": "Mensaje Debate / Nueva Etapa",
+          "body": "",
+          "collapsed": true,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_8bax6kz",
+          "col": "c_1_pre",
+          "color": "orange",
+          "pov": [
+            "W",
+            "E"
+          ],
+          "title": "Cumpleaños Williams",
           "body": "",
           "collapsed": false,
           "foldedSections": {}
