@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T04:01:13.855Z",
+  "updatedAt": "2026-12-04T04:01:32.744Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -347,6 +347,17 @@
           "foldedSections": {}
         },
         {
+          "id": "chap_k53qtch",
+          "type": "chapter",
+          "col": "c_4_ver",
+          "color": "yellow",
+          "pov": [],
+          "title": "Capitulo 7",
+          "body": "",
+          "collapsed": false,
+          "foldedSections": {}
+        },
+        {
           "id": "x_ndqke3v",
           "type": "note",
           "col": "c_4_ver",
@@ -383,17 +394,6 @@
             "W"
           ],
           "title": "Bolos",
-          "body": "",
-          "collapsed": false,
-          "foldedSections": {}
-        },
-        {
-          "id": "chap_k53qtch",
-          "type": "chapter",
-          "col": "c_4_ver",
-          "color": "yellow",
-          "pov": [],
-          "title": "Capitulo 7",
           "body": "",
           "collapsed": false,
           "foldedSections": {}
