@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T03:55:07.918Z",
+  "updatedAt": "2026-12-04T03:55:18.154Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -223,9 +223,9 @@
           "pov": [
             "W"
           ],
-          "title": "Caldea",
+          "title": "Spa",
           "body": "",
-          "collapsed": true,
+          "collapsed": false,
           "foldedSections": {}
         },
         {
