@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-04T04:06:40.901Z",
-  "activeBoardId": "board_1bach",
+  "updatedAt": "2026-12-04T04:08:35.144Z",
+  "activeBoardId": "board_4eso",
   "boards": [
     {
       "id": "board_4eso",
@@ -174,7 +174,7 @@
           ],
           "title": "Creamos ¡Viva los Culos! / Viaje Bus",
           "body": "",
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         },
         {
@@ -368,7 +368,7 @@
           ],
           "title": "Cine",
           "body": "",
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         },
         {
@@ -382,7 +382,7 @@
           ],
           "title": "Playa",
           "body": "",
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         },
         {
@@ -395,7 +395,7 @@
           ],
           "title": "Bolos",
           "body": "",
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         }
       ]
@@ -414,8 +414,8 @@
         },
         {
           "id": "c_1_pre",
-          "title": "ENE - 13 FEB 2023",
-          "subtitle": "9 ene - 13 feb",
+          "title": "2.ª PARTE · CLASES",
+          "subtitle": "Transcurso Segunda Parte del Curso",
           "width": 566
         }
       ],
