@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-04T04:02:06.335Z",
-  "activeBoardId": "board_4eso",
+  "updatedAt": "2026-12-04T04:04:08.554Z",
+  "activeBoardId": "board_1bach",
   "boards": [
     {
       "id": "board_4eso",
@@ -408,8 +408,8 @@
       "columns": [
         {
           "id": "c_1_p1a",
-          "title": "1.ª PARTE · SEP - DIC",
-          "subtitle": "12 sep - 22 dic 2022",
+          "title": "1.ª PARTE · CLASES",
+          "subtitle": "Transcurso Primera Parte del Curso",
           "width": 453
         },
         {
@@ -425,7 +425,45 @@
           "width": 566
         }
       ],
-      "cards": []
+      "cards": [
+        {
+          "id": "x_rnlzdms",
+          "col": "c_1_p1a",
+          "color": "blue",
+          "pov": [
+            "W"
+          ],
+          "title": "Madición de Fidel",
+          "body": "",
+          "collapsed": true,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_rcvpd7v",
+          "col": "c_1_p1a",
+          "color": "yellow",
+          "pov": [
+            "W",
+            "E"
+          ],
+          "title": "Barrio / Gofre Pene",
+          "body": "",
+          "collapsed": true,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_4uc68ip",
+          "col": "c_1_p1a",
+          "color": "pink",
+          "pov": [
+            "E"
+          ],
+          "title": "Mensaje Debate",
+          "body": "",
+          "collapsed": false,
+          "foldedSections": {}
+        }
+      ]
     },
     {
       "id": "board_novios",
