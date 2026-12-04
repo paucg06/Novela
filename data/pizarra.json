@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T04:04:08.554Z",
+  "updatedAt": "2026-12-04T04:05:19.698Z",
   "activeBoardId": "board_1bach",
   "boards": [
     {
@@ -413,12 +413,6 @@
           "width": 453
         },
         {
-          "id": "c_1_nav",
-          "title": "NAVIDAD 2022",
-          "subtitle": "23 dic - 6 ene 2023",
-          "width": 528
-        },
-        {
           "id": "c_1_pre",
           "title": "ENE - 13 FEB 2023",
           "subtitle": "9 ene - 13 feb",
@@ -459,6 +453,18 @@
             "E"
           ],
           "title": "Mensaje Debate",
+          "body": "",
+          "collapsed": true,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_cuzcec7",
+          "col": "c_1_pre",
+          "color": "green",
+          "pov": [
+            "W"
+          ],
+          "title": "Nueva Etapa / Mensaje Debate",
           "body": "",
           "collapsed": false,
           "foldedSections": {}
