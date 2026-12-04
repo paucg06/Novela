@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T03:51:31.170Z",
+  "updatedAt": "2026-12-04T03:51:42.964Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -340,7 +340,7 @@
           ],
           "title": "Vela",
           "body": "",
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         },
         {
@@ -348,10 +348,12 @@
           "type": "note",
           "col": "c_4_ver",
           "color": "yellow",
-          "pov": [],
+          "pov": [
+            "E"
+          ],
           "title": "Cine",
           "body": "",
-          "collapsed": true,
+          "collapsed": false,
           "foldedSections": {}
         },
         {
