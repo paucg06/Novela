@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T19:23:05.796Z",
+  "updatedAt": "2026-12-04T03:51:31.170Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -18,7 +18,7 @@
           "id": "c_4_p1b",
           "title": "VIAJE FIN DE CURSO",
           "subtitle": "Formación Oficial del Grupo de Culos",
-          "width": 457
+          "width": 517
         },
         {
           "id": "c_4_p2",
@@ -287,7 +287,7 @@
           ],
           "title": "Historia y Arte",
           "body": "Dibujo Will Smith",
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         },
         {
@@ -301,7 +301,7 @@
           ],
           "title": "Baile Educación Física",
           "body": "",
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         },
         {
@@ -314,7 +314,7 @@
           ],
           "title": "Raquetazo a Vic",
           "body": "",
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         },
         {
@@ -327,7 +327,7 @@
           ],
           "title": "Llamada Accidental",
           "body": "",
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         },
         {
@@ -335,10 +335,12 @@
           "type": "note",
           "col": "c_4_p2",
           "color": "green",
-          "pov": [],
+          "pov": [
+            "E"
+          ],
           "title": "Vela",
           "body": "",
-          "collapsed": true,
+          "collapsed": false,
           "foldedSections": {}
         },
         {
