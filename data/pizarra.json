@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T03:54:46.655Z",
+  "updatedAt": "2026-12-04T03:55:07.918Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -158,8 +158,10 @@
           ],
           "title": "Mi Nuevo Grupo / Ethan y ¿Williams?",
           "body": "/* Evelyn */\n¿?",
-          "collapsed": false,
-          "foldedSections": {}
+          "collapsed": true,
+          "foldedSections": {
+            "sec_1": false
+          }
         },
         {
           "id": "x_hne5zwp",
@@ -170,9 +172,9 @@
             "W",
             "E"
           ],
-          "title": "Creamos ¡Viva los Culos!",
+          "title": "Creamos ¡Viva los Culos! / Viaje Bus",
           "body": "",
-          "collapsed": true,
+          "collapsed": false,
           "foldedSections": {}
         },
         {
