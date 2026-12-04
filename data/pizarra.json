@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T03:58:46.982Z",
+  "updatedAt": "2026-12-04T04:01:13.855Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -192,17 +192,6 @@
           "foldedSections": {}
         },
         {
-          "id": "chap_pxgu6vp",
-          "type": "chapter",
-          "col": "c_4_p1b",
-          "color": "yellow",
-          "pov": [],
-          "title": "Capitulo 4",
-          "body": "",
-          "collapsed": false,
-          "foldedSections": {}
-        },
-        {
           "id": "x_2ebj5re",
           "type": "note",
           "col": "c_4_p1b",
@@ -216,16 +205,14 @@
           "foldedSections": {}
         },
         {
-          "id": "x_jyywbin",
-          "type": "note",
+          "id": "chap_pxgu6vp",
+          "type": "chapter",
           "col": "c_4_p1b",
-          "color": "pink",
-          "pov": [
-            "W"
-          ],
-          "title": "Spa",
+          "color": "yellow",
+          "pov": [],
+          "title": "Capitulo 4",
           "body": "",
-          "collapsed": true,
+          "collapsed": false,
           "foldedSections": {}
         },
         {
@@ -237,7 +224,20 @@
             "W",
             "E"
           ],
-          "title": "Paseo Nieve",
+          "title": "Paseo Nieve ",
+          "body": "",
+          "collapsed": true,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_jyywbin",
+          "type": "note",
+          "col": "c_4_p1b",
+          "color": "pink",
+          "pov": [
+            "W"
+          ],
+          "title": "Spa",
           "body": "",
           "collapsed": true,
           "foldedSections": {}
