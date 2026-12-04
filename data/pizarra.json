@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T03:52:21.156Z",
+  "updatedAt": "2026-12-04T03:54:46.655Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -156,9 +156,9 @@
           "pov": [
             "E"
           ],
-          "title": "Mi Nuevo Grupo",
+          "title": "Mi Nuevo Grupo / Ethan y ¿Williams?",
           "body": "/* Evelyn */\n¿?",
-          "collapsed": true,
+          "collapsed": false,
           "foldedSections": {}
         },
         {
@@ -310,11 +310,12 @@
           "col": "c_4_p2",
           "color": "pink",
           "pov": [
-            "E"
+            "E",
+            "W"
           ],
           "title": "Raquetazo a Vic",
           "body": "",
-          "collapsed": true,
+          "collapsed": false,
           "foldedSections": {}
         },
         {
@@ -391,17 +392,6 @@
           "color": "yellow",
           "pov": [],
           "title": "Capitulo 7",
-          "body": "",
-          "collapsed": false,
-          "foldedSections": {}
-        },
-        {
-          "id": "chap_116gwbr",
-          "type": "chapter",
-          "col": "c_4_p2",
-          "color": "yellow",
-          "pov": [],
-          "title": "Capitulo 6",
           "body": "",
           "collapsed": false,
           "foldedSections": {}
