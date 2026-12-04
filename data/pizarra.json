@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T04:01:32.744Z",
+  "updatedAt": "2026-12-04T04:02:06.335Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -12,7 +12,7 @@
           "id": "c_4_p1a",
           "title": "1.ª PARTE · CLASES",
           "subtitle": "Transcurso Primera Parte del Curso",
-          "width": 760
+          "width": 425
         },
         {
           "id": "c_4_p1b",
@@ -391,7 +391,7 @@
           "col": "c_4_ver",
           "color": "pink",
           "pov": [
-            "W"
+            "E"
           ],
           "title": "Bolos",
           "body": "",
