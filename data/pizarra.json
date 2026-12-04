@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T03:55:18.154Z",
+  "updatedAt": "2026-12-04T03:56:00.887Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -225,7 +225,7 @@
           ],
           "title": "Spa",
           "body": "",
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         },
         {
@@ -287,9 +287,9 @@
           "pov": [
             "W"
           ],
-          "title": "Historia y Arte",
+          "title": "Historia / Dibujo Will Smith",
           "body": "Dibujo Will Smith",
-          "collapsed": true,
+          "collapsed": false,
           "foldedSections": {}
         },
         {
