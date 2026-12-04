@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-04T04:08:35.144Z",
-  "activeBoardId": "board_4eso",
+  "updatedAt": "2026-12-04T04:08:51.784Z",
+  "activeBoardId": "board_1bach",
   "boards": [
     {
       "id": "board_4eso",
@@ -479,7 +479,7 @@
           ],
           "title": "Cumpleaños Williams",
           "body": "",
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         }
       ]
