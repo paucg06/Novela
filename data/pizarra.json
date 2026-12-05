@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T18:43:05.902Z",
+  "updatedAt": "2026-12-05T19:40:41.245Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -12,13 +12,13 @@
           "id": "c_4_p1a",
           "title": "1.ª PARTE · CLASES",
           "subtitle": "Transcurso Primera Parte del Curso",
-          "width": 410
+          "width": 760
         },
         {
           "id": "c_4_p1b",
           "title": "VIAJE FIN DE CURSO",
           "subtitle": "Formación Oficial del Grupo de Culos",
-          "width": 517
+          "width": 457
         },
         {
           "id": "c_4_p2",
@@ -73,10 +73,10 @@
           ],
           "title": "Rutina Diaria",
           "body": "/* Evelyn */\nAunque no me gusta cabrear a los profesores sin duda alguna a más de uno alguna vez lo habría enviado a la mierda, por desgracia tengo claro que si luchas contra ellos tiene más que perder que de ganar. Sobretodo si lo que apuestas son las notas que van a marcar tu futuro.\n\nAún no se como hay personas como ##Williams## esa capacidad con cero contención de decir las tonterías que se le pasan por la cabeza en el momento sin pensar en lo que va a pasar después. Después de varios meses he llegado a la conclusión de que no es __tonto__ porque no saca malas notas, tal vez solo es un chico que le gusta llamar la atención o a lo mejor solo le encanta pasar de todo. Desde el principio de curso lo he visto venir a clase hasta 7 días seguidos con la misma sudadera, además hay días que se queda dormido en clase o que decide migrar de asiento en mitad de clases para ir a hablar con otros de sus amigos. ##Ethan## por ejemplo a veces lo asalta para hablar sobre sus entrenamientos de baloncesto. ¿Cómo lo sé? \n\nPues desde hace unos meses, ese tal ##Ethan##, ha comenzado a salir mi hermana, ##Katelyn##. Por lo que me ha contado mi hermana, estos dos tiene un pique muy raro\nsobre quien es el mejor jugando de baloncesto del equipo y según lo que he escuchado se molestan mutuamente pellizcándose los culos cuando les toca defenderse uno al otro -estos tíos de verdad que son muy raros-. \n\nÚltimamente oigo bastante información de estos dos, os diría que es por curiosidad pero no es así, solo que el nuevo novio de mi hermana es una especie de lapa o una criatura similar. Siempre está a su lado tanto en clase, como fuera de ella. Hay veces que me pregunto si de verdad tiene casa o algo donde meterse para dejar de ver su cara, supuestamente vive a dos calles de mi casa, pero aún así últimamente solo hace que estar en la mía. Lo extraño es que por mucho que lo intente echar, para poder hacer mi vida tranquila y sin preocupaciones de tener un tío metido en mi espacio privado, parece que no capta las indirectas. ¿Tal vez es simplemente tonto? \n\nEl lugar perfecto para devolverle a mi hermana la tarifa de meter un nuevo ocupante en la vivienda son las clases de Muay-Thay. Aprovechamos para darnos unas buenas palizas, ya sean golpes, patadas o lo que haga falta para demostrar que con nosotras nadie se puede meter sin salir arrastras o por lo menos con varios huesos rotos.\n/* Williams */\nDesde el primer día odio madrugar e ir a clase, debería ser ilegal tener que espera el bus en la maldita parada durante 10 minutos a una temperatura donde hasta los pingüinos llevarían bufanda, lo único que me anima para entrar en esa prisión son las clases de Educación Física y hablar con ##Luke## sobre cualquier tontería que se nos pueda ocurrir en el momento.\n\nEn las clases lo más frecuente es que me tiren la bronca por hablar incluso cuando todos están haciendo lo mismo, la profesora que más me \"odia\" es la profesora de Lengua y Cultura. \n\nLlevamos ya varios meses de curso y la verdad que cada vez me doy más cuenta de porque adoro tanto las vacaciones. Desde hace ya una semana que en Lengua y Cultura que me han separado de ##Luke##, porque según esta profesora o mejor dicho esa momia arrugada y amargada, solo hacemos que hablar en clase. No es mi culpa que sus clases sean tan aburridas y que aunque mi mente se intente concentrar en la materia sus explicaciones somníferas hagan que decida hacer cualquier cosa en tal de sus clases pasen más rápido, sigo sin entender como hay personas que son capaces de aguantar este infierno. Parece que las gemelas del primer día son bastante empollonas, o eso creo ya que saben responder a las preguntas de la momia, por el contrario creo que tengo el récord personal de la clase en faltas de ortografía he llegado a perder hasta 3,5 puntos por faltas y lo mejor es que en mis exámenes siempre consigo sacar sobre un 6 si la dislexia no me diera tantos estragos, sin duda podría competir cara a cara contra esas dos.\n\nMientras estoy pensado y garabateando en mi libreta ##Luke## me lanza un papel desde 2 filas más atrás y con su mala puntería le da a la profesora en la cara. Se me escapa una risa contenida, pensando que es lo mínimo que se merece por separarme de mi fiel amigo. Entonces la profesora grita...\n\n- __Williams, fora de clase!__\n\n- ¿Yo? Pero si yo no he sido - le contesto alzando la voz. - Ha sido ##Luke##.\n\nEntonces Luke contesta rápidamente a mí acusación.\n\n- ¿Pero que dices? Yo no he sido.\n\nSerá cabrón además de mala puntería, traidor. Cuando lo pille en el cambio de clases le parto las piernas, va a tener que subir las escaleras con los codos. \n\nEntonces la profesora repite:\n\n- __Fora de clase he dit.__\n\nSin más remedio que hacerle caso salgo fuera de clase mientras me quejo de la situación, ##Luke## parece que estaba pasando el mejor momento de su vida esta rojísimo y desde el principio se esta riendo como un maldito poseso, bueno el y el reto de clase. Estaban riéndose de la situación surrealista que estaban viviendo, por lo menos además de visitar el solitario pasillo otra vez, he conseguido arreglar el ambiente de esta clase somnífera.",
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {
-            "sec_1": true,
-            "sec_2": true
+            "sec_1": false,
+            "sec_2": false
           }
         },
         {
@@ -100,7 +100,7 @@
           ],
           "title": "Clase Educación Física",
           "body": "/* Williams */\nPosiblemente educación física sea la mejor asignatura del año y eso ya es mucho decir ya que en nuestro profesor ha decidido meter en la rutina \"Saltar a la Comba\". ¿Qué deporte es ese? Yo por lo menos no lo he visto aún en los Juegos Olímpicos. Entre eso y el examen de elasticidad donde saque un expendido, redondo y reluciente cero, parece que este año para llegar al 10 va a tener que aprender a hacer saltos cruzados. El profesor ha solicitado específicamente un vídeo de nosotros haciendo una rutina completa que tiene saltos normales, curzados, dobles y hacia atrás, estuve a punto de decirle que si también quería un masaje de pies. Pero si soy sincero me daba miedo que me contestara que sí, de este profesor no se puede esperar nada.\n\nAdemás el puto ##Luke## solo hace que descojonarse mientras me graba con su móvil intentando hacer la rutina sin errores para enviársela al profesor. No se como lo hago para acabar siempre fallando en el último salto cruzado. Lo peor es que no soy tan malo saltando a la comba y si fuera otro compañero seguramente me estaría riendo yo, pero el puto ##Luke## ya la ha acabado, estuvo un tiempo haciendo boxeo y se ve que ahí practico los saltos cruzados justo donde me equivoco. \n\nDespués de casi 30 intentos, el profesor avisa que esta a punto de acabar la clase y me concentro en hacer por lo menos esta última rutina de forma correcta, no hay mucha gente que se lo este tomando muy enserio esto de saltar a la comba. Aunque parece que ##Evelyn## sí que quiere también el 10, porque en mis descansos de intentos fallidos la veía con cara de concentración y esforzándose por llegar a la nota máxima, el problema es que incluso ella ha conseguido la rutina al completo. Me dispongo a hacer el último intento, y todo comienza a ir como la seda estoy casi ya, solo queda el último salto cruzado que siempre se interpone entre mí y el 10. Entonces, me equivo. ##Luke## se ríe de mí, pienso que es un grandísimo capullo pero en el fondo lo quiero, la cuestión es que me enfado mucho cojo la cuerda y la reviento contra en suelo.\n\n-JODER!! -grito indignado de la situación\n\nMientras estoy yendo al vestuario para cambiarme la ropa sudada después de mi increible fiasco, veo como ##Katelyn## llama a ##Ethan##, y mi compañero de equipo corre como perro a su amo con toda la inocencia del mundo. Cerca mía se encuentra ##Evelyn## y miramos expectantes lo que iba a ser en nuestra mente otra de sus escenitas románticas. Entonces la realidad supera con creces lo esperado, ##Katelyn## agarra a su novio del brazo y le hace un derribo perfecto en movimiento. Es hermoso ver como cae contra el suelo un chaval que perfectamente pesa el doble que la persona que ha ejecutado la técnica, el único problema es que normalmente estas cosas se suelen hacer sobre un tatami y esta vez estaba cayendo de plomo contra el suelo. Suena fatal, pero al cabo de unos segundo podemos observar a nuestro amigo vivo -en cuestión de segundos esa situación mejora mi día de reojo veo a ##Katelyn## también estaba disfrutando de la situación.",
-          "collapsed": true,
+          "collapsed": false,
           "foldedSections": {
             "sec_1": false
           }
@@ -114,24 +114,13 @@
             "E"
           ],
           "title": "Clase de Lengua y Cultura",
-          "body": "/* Evelyn */\nLas clases de Lengua y Cultura son perfectas para adelantar el resto de asignaturas, además son \"DIFERENTES\" no se como lo hace ##Williams## para liarla en toda y cada una de las clases. La profesora no es que se entere de mucho de lo que pasa en clase la verdad, a veces veo como ##Williams## presume con sus amigos de cambiar los números de los ejercicios con tipex para después enseña a la profesora que ha hecho los deberes cuando en realidad son los de Ingles y la profesora no se entera de nada.\n\nHoy cuando la profesora de cultura a empezado a dar clase, ha sido igual de aburrido que siempre, al cabo de unos minutos ya toda la clase había comenzado a hablar, incluso yo acabo hablando y últimamente es más entretenido gracias a mi nuevo grupo de amigas. Me llevo especialmente bien con ##Alice## , tiene el pelo rizado y de color castaño oscuro y a veces la veo imitando la pronunciación y gestos de la profesora y no puedo evitar reírme.\n\n- __\"Ooooberta\"__ -repite Alice poniendo sus manos como lo suele hacer la profesora.\n-__\"Ooberta\"__ -repito yo en voz baja mientras nos reímos \n\nMientras nos estamos riendo, la profesora se enfada y grita:\n- ##Williams## fora de clase.\n\n- Otra vez, ¿Yo? Lo tuyo ya es manía, si estaban hablando todos.\n\n__En cierta parte es verdad, todos hablábamos pero parece que su voz es muy distinguible en entre todas las demás. Pienso pobrecito, pero bueno el resultado ya esta decidido.__\n\n##Williams## sale solo fuera resoplando y la profesora, continua la clase ahora con un ambiente más callado. Al cabo de unos minutos, la profesora pausa la clase para preguntar sobre el contenido y decide hacerme una pregunta. Entonces de reojo lo veo, a ##Williams## arrastrándose como un gusano por la puerta de clase, comienzo a intentar disimular mi sorpresa y las ganas de reírme mientras hago la cara de poker de mi vida para que la profesora no se entere y fatidiar su plan de reinserción a la clase. Mientras contesto veo como cada vez se acerca más a su sitio, no comprendo como la profesora no se entera si ahora se percibe un murmullo general y se escuchan ya varias risas desde el fondo de la clase y ha avanzado casi cinco metros hacía su sitio como si de una misión secreta se tratara.\n\nEntonces veo a la profesora, comienza a sospechar que algo raro pasaba en clase, gira la cabeza y ve a ##Williams## tirado en el suelo, sin moverse como si pensara que si no se movía sería invisible o algo, había detenido su avance ya a muy pocos metros de su objetivo pero parece que la misión al final había sido un fracaso. \n\n- __Williammm!!! Fora de clase.__\n\nToda la clase se comienza a reír obviamente, yo no esta exenta no sé como este chico es capaz de crear situaciones tan surrealistas en un aula de instituto, pienso mientras me río en voz baja.",
-          "collapsed": true,
+          "body": "/* Evelyn */\nLas clases de Lengua y Cultura son perfectas para adelantar el resto de asignaturas, además también son bastante divertidas no se como lo hace ##Williams## para liarla en todas las clases. La profesora no es que se entere de mucho de lo que pasa en clase la verdad a veces le veo enseña siempre los mismos deberes y la profesora no se entera de nada, #### y se lo pasan entre compañeros. __Posit con faltas de ortografía__\n\n__La profesora de lenguas empieza a dar clase, pero toda la clase sigue hablando, incluso yo las clases son muy aburridas y últimamente pasarlas es más entretenido gracias a mi nuevo grupo de amigas. Me llevo especialmente bien con ##Alice## a veces la veo imitando la pronunciación y gestos de la profesora y no puedo evitar reírme.__\n\nMientras se escucha un barullo generar en toda la clase la profesora suelta:\n- ##Williams## fora de clase.\n- Otra vez, ¿Yo? Lo tuyo es manía, si estaban hablando todos.\n\n__En cierta parte es verdad, todos hablábamos pero parece que su voz llamativa no solo consigue llamar mi atención sino también la de los profesores. En cierta parte pienso pobrecito, pero bueno el resultado ya esta decidido.__\n\n##Williams## sale solo fuera resoplando y la profesora, continua la clase ahora con un ambiente más callado. Al cabo de unos minutos, la profesora se pone a hacerme una pregunta. Entonces lo veo a ##Williams## arrastrándose como un gusano por la puerta de clase, comienzo a intentar disimular mi sorpresa y las ganas de reírme mientras hago la cara de poker de mi vida para que la profesora no se entere. Mientras contesto veo como cada vez se acerca más a su sitio, no comprendo como la profesora no se entera si ahora se percibe un murmullo y risa general y ha avanzado casi 5 metros hacía su sitio como si de una misión secreta se tratara.\n\nEntonces veo a la profesora girarse y verlo tirado en el suelo, sin moverse como si pensara que si no se movía sería invisible o algo.\n\n- ##Williammm!!! Fuera de clase.##\n\nToda la clase se comienza a reír obviamente, yo no esta exenta no sé como este chico es capaz de crear situaciones tan surrealistas en un aula de instituto pienso mientras me río en mi mente.",
+          "collapsed": false,
           "foldedSections": {
             "sec_1": false,
             "sec_2": true,
             "sec_3": true
           }
-        },
-        {
-          "id": "chap_z6cuqrh",
-          "type": "chapter",
-          "col": "c_4_p1b",
-          "color": "yellow",
-          "pov": [],
-          "title": "Capitulo 3",
-          "body": "",
-          "collapsed": false,
-          "foldedSections": {}
         },
         {
           "id": "x_74n006h",
@@ -142,7 +131,7 @@
             "W"
           ],
           "title": "Cazador de Gatitas",
-          "body": "/* Williams */\nDesde hace tiempo el tema más candente en el curso en el viaje de fin de curso, a lo largo del curso ya he conocido a todos y cada uno de mis compañeros de clase. Es muy curioso ver como cada uno de ellos tiene una forma diferente de afrontar las clases.\n\nY estas últimas semanas hemos creado un grupo bastante extraño, en este se encuentran dos chicas que se podría decir que están bastante locas, aunque no deberían ser palabras que salgan de mi boca, ya que sin duda ##Luke## y yo no estamos ni cerca mejores que ellas. Se llaman ##Natalie## y ##Samantha##, hablamos de todo a la hora del patio, a veces de romance, otras aprovechamos para criticar a ##Ethan## que también forma parte de este grupo, al igual que su novia.\n\nPor ahora se me está haciendo más fácil de lo que creía diferenciar a las gemelas (por mucho que ellas me digan que son mellizas, no les creo se parecen demasiado), el truco es el siguiente quien tiene a ##Ethan## pegada es ##Katelyn##, a ##Evelyn## por el contrario me cuesta más verla, a la hora del patio suele estar con sus amigas en un grupo diferente y a decir verdad no hemos hablado casi desde el inicio de curso.\n\nComo actualización extraña podría decir que últimamente a ##Luke##, la ha dado por denominarse mi maestro, solo hace que hablar de como seducir mujeres y que me va a enseñar a ser un buen \"cazador\". Por si había alguna duda ##Luke## no tiene pareja y tampoco lo he visto ligar más allá de usar su bonita carita para atraer a alguna chica desprevenida (creo que ##Samantha## ha sido otra victima de sus encantos), pero bueno no me importa es divertido. Además últimamente estamos incluso hablando de escribir un libro \"El Cazador de Gatitas\", quien sabe tal vez así no tenga que vender las papeletas para el viaje de fin de curso a mi inocente familia. \n\nHemos decidido ir todos juntos en el viaje de fin de curso, la verdad sería muy divertido no sé muy bien la razón pero cuando hay un toque femenino en las conversaciones se me hacen muy interesantes. Ya hemos decidido los compañeros de habitación y obviamente el compañero del largo viaje de bus de unas 8 horas. Yo voy con ##Luke##, ahora solo falta esperar unas semanas y salir de viaje.",
+          "body": "/* Williams */\nDesde hace tiempo que espero este viaje de fin de curso, a lo largo del curso posiblemente ya he conocido a todos y cada uno de mis compañeros de clase. Entre estos nuevos conocidos se encuentran dos chicas que se podría decir que están bastante locas, aunque no deberían ser palabras que salgan de mi boca, ya que sin duda ##Peter## y yo no estamos ni cerca mejor que ellas. Se llaman ##Noah## y ##Samara##, desde hace tiempo hablamos de todo a la hora del patio, a veces de romance, otras aprovechamos para criticar a ##Ethan## que también forma parte de este grupo y otras para hablar de gustos amorosos.\n\nAdemás últimamente a ##Peter##, la ha dado por denominarse mi maestro, solo hace que hablar de como seducir mujeres y que me va a enseñar a ser un buen \"cazador\". No, por si había alguna duda ##Peter## no tiene pareja y tampoco lo he visto ligar más allá de usar su preciosa carita para atraer a alguna chica desprevenida (creo que ##Samara## hga sido otra victima ), pero bueno no me importa es divertido. Además últimamente estamos incluso hablando de escribir un libro \"El Cazador de Gatitas\", quien sabe tal vez así no tenga que vender las papeletas para el viaje de fin de curso a mi inocente familia.",
           "collapsed": true,
           "foldedSections": {
             "sec_1": false
@@ -156,23 +145,18 @@
           "pov": [
             "E"
           ],
-          "title": "Mi Nuevo Grupo / Ethan y ¿Williams?",
+          "title": "Preparación Viaje de Fin / Llegada",
           "body": "/* Evelyn */\n¿?",
           "collapsed": true,
-          "foldedSections": {
-            "sec_1": false
-          }
+          "foldedSections": {}
         },
         {
           "id": "x_hne5zwp",
           "type": "note",
           "col": "c_4_p1b",
           "color": "green",
-          "pov": [
-            "W",
-            "E"
-          ],
-          "title": "Creamos ¡Viva los Culos! / Viaje Bus",
+          "pov": [],
+          "title": "Creamos ¡Viva los Culos!",
           "body": "",
           "collapsed": true,
           "foldedSections": {}
@@ -182,10 +166,7 @@
           "type": "note",
           "col": "c_4_p1b",
           "color": "coral",
-          "pov": [
-            "E",
-            "W"
-          ],
+          "pov": [],
           "title": "Reuniones Habitación",
           "body": "",
           "collapsed": true,
@@ -196,35 +177,8 @@
           "type": "note",
           "col": "c_4_p1b",
           "color": "blue",
-          "pov": [
-            "W"
-          ],
-          "title": "Escape Habitación Chicas",
-          "body": "",
-          "collapsed": true,
-          "foldedSections": {}
-        },
-        {
-          "id": "chap_pxgu6vp",
-          "type": "chapter",
-          "col": "c_4_p1b",
-          "color": "yellow",
           "pov": [],
-          "title": "Capitulo 4",
-          "body": "",
-          "collapsed": false,
-          "foldedSections": {}
-        },
-        {
-          "id": "x_7zaraju",
-          "type": "note",
-          "col": "c_4_p1b",
-          "color": "green",
-          "pov": [
-            "W",
-            "E"
-          ],
-          "title": "Paseo Nieve ",
+          "title": "Escape Habitación Chicas",
           "body": "",
           "collapsed": true,
           "foldedSections": {}
@@ -234,10 +188,8 @@
           "type": "note",
           "col": "c_4_p1b",
           "color": "pink",
-          "pov": [
-            "W"
-          ],
-          "title": "Spa",
+          "pov": [],
+          "title": "Caldea",
           "body": "",
           "collapsed": true,
           "foldedSections": {}
@@ -247,9 +199,7 @@
           "type": "note",
           "col": "c_4_p1b",
           "color": "orange",
-          "pov": [
-            "E"
-          ],
+          "pov": [],
           "title": "Patinaje Sobre Hielo",
           "body": "",
           "collapsed": true,
@@ -260,23 +210,10 @@
           "type": "note",
           "col": "c_4_p1b",
           "color": "yellow",
-          "pov": [
-            "E"
-          ],
+          "pov": [],
           "title": "Vuelta Bus",
           "body": "",
           "collapsed": true,
-          "foldedSections": {}
-        },
-        {
-          "id": "chap_qtutr0v",
-          "type": "chapter",
-          "col": "c_4_p2",
-          "color": "yellow",
-          "pov": [],
-          "title": "Capitulo 5",
-          "body": "",
-          "collapsed": false,
           "foldedSections": {}
         },
         {
@@ -284,12 +221,21 @@
           "type": "note",
           "col": "c_4_p2",
           "color": "green",
-          "pov": [
-            "W"
-          ],
-          "title": "Historia / Dibujo Will Smith",
-          "body": "Dibujo Will Smith",
-          "collapsed": false,
+          "pov": [],
+          "title": "Presentación Historia",
+          "body": "",
+          "collapsed": true,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_q8jxuel",
+          "type": "note",
+          "col": "c_4_p2",
+          "color": "orange",
+          "pov": [],
+          "title": "Dibujo Will Smith",
+          "body": "",
+          "collapsed": true,
           "foldedSections": {}
         },
         {
@@ -297,10 +243,7 @@
           "type": "note",
           "col": "c_4_p2",
           "color": "blue",
-          "pov": [
-            "W",
-            "E"
-          ],
+          "pov": [],
           "title": "Baile Educación Física",
           "body": "",
           "collapsed": true,
@@ -311,13 +254,10 @@
           "type": "note",
           "col": "c_4_p2",
           "color": "pink",
-          "pov": [
-            "E",
-            "W"
-          ],
-          "title": "Raquetazo",
+          "pov": [],
+          "title": "Raquetazo a Vic",
           "body": "",
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         },
         {
@@ -325,9 +265,7 @@
           "type": "note",
           "col": "c_4_p2",
           "color": "yellow",
-          "pov": [
-            "W"
-          ],
+          "pov": [],
           "title": "Llamada Accidental",
           "body": "",
           "collapsed": true,
@@ -338,23 +276,10 @@
           "type": "note",
           "col": "c_4_p2",
           "color": "green",
-          "pov": [
-            "E"
-          ],
+          "pov": [],
           "title": "Vela",
           "body": "",
           "collapsed": true,
-          "foldedSections": {}
-        },
-        {
-          "id": "chap_k53qtch",
-          "type": "chapter",
-          "col": "c_4_ver",
-          "color": "yellow",
-          "pov": [],
-          "title": "Capitulo 7",
-          "body": "",
-          "collapsed": false,
           "foldedSections": {}
         },
         {
@@ -362,10 +287,7 @@
           "type": "note",
           "col": "c_4_ver",
           "color": "yellow",
-          "pov": [
-            "E",
-            "W"
-          ],
+          "pov": [],
           "title": "Cine",
           "body": "",
           "collapsed": true,
@@ -376,10 +298,7 @@
           "type": "note",
           "col": "c_4_ver",
           "color": "blue",
-          "pov": [
-            "W",
-            "E"
-          ],
+          "pov": [],
           "title": "Playa",
           "body": "",
           "collapsed": true,
@@ -390,9 +309,7 @@
           "type": "note",
           "col": "c_4_ver",
           "color": "pink",
-          "pov": [
-            "E"
-          ],
+          "pov": [],
           "title": "Bolos",
           "body": "",
           "collapsed": true,
@@ -408,86 +325,24 @@
       "columns": [
         {
           "id": "c_1_p1a",
-          "title": "1.ª PARTE · CLASES",
-          "subtitle": "Transcurso Primera Parte del Curso",
+          "title": "1.ª PARTE · SEP - DIC",
+          "subtitle": "12 sep - 22 dic 2022",
           "width": 453
         },
         {
+          "id": "c_1_nav",
+          "title": "NAVIDAD 2022",
+          "subtitle": "23 dic - 6 ene 2023",
+          "width": 528
+        },
+        {
           "id": "c_1_pre",
-          "title": "2.ª PARTE · CLASES",
-          "subtitle": "Transcurso Segunda Parte del Curso",
+          "title": "ENE - 13 FEB 2023",
+          "subtitle": "9 ene - 13 feb",
           "width": 566
         }
       ],
-      "cards": [
-        {
-          "id": "x_rnlzdms",
-          "type": "note",
-          "col": "c_1_p1a",
-          "color": "blue",
-          "pov": [
-            "W"
-          ],
-          "title": "Madición de Fidel",
-          "body": "",
-          "collapsed": true,
-          "foldedSections": {}
-        },
-        {
-          "id": "x_rcvpd7v",
-          "type": "note",
-          "col": "c_1_p1a",
-          "color": "yellow",
-          "pov": [
-            "W",
-            "E"
-          ],
-          "title": "Barrio / Gofre Pene",
-          "body": "",
-          "collapsed": true,
-          "foldedSections": {}
-        },
-        {
-          "id": "x_4uc68ip",
-          "type": "note",
-          "col": "c_1_p1a",
-          "color": "pink",
-          "pov": [
-            "E"
-          ],
-          "title": "Mensaje Debate",
-          "body": "",
-          "collapsed": true,
-          "foldedSections": {}
-        },
-        {
-          "id": "x_cuzcec7",
-          "type": "note",
-          "col": "c_1_pre",
-          "color": "green",
-          "pov": [
-            "W"
-          ],
-          "title": "Mensaje \"HE GANADO\" Debate / Nueva Etapa",
-          "body": "",
-          "collapsed": true,
-          "foldedSections": {}
-        },
-        {
-          "id": "x_8bax6kz",
-          "type": "note",
-          "col": "c_1_pre",
-          "color": "orange",
-          "pov": [
-            "W",
-            "E"
-          ],
-          "title": "Cumpleaños Williams",
-          "body": "",
-          "collapsed": true,
-          "foldedSections": {}
-        }
-      ]
+      "cards": []
     },
     {
       "id": "board_novios",
