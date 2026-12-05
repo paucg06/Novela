@@ -70,6 +70,7 @@ export function normalizeCard(c) {
     pov: cardType === 'chapter' ? [] : normalizePov(c.pov, body),
     title: c.title || '',
     body,
+    completed: cardType === 'chapter' ? false : Boolean(c.completed),
     collapsed: Boolean(c.collapsed),
     foldedSections: folded
   };

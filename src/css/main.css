@@ -655,6 +655,52 @@ html, body {
   padding: 0;
 }
 
+.card-done-btn {
+  width: 17px;
+  height: 17px;
+  margin-top: 1px;
+  padding: 0;
+  border-radius: 4px;
+  border: 2px solid rgba(15, 23, 42, 0.6);
+  background-color: rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.card-done-btn:hover {
+  border-color: #0f172a;
+  background-color: rgba(255, 255, 255, 0.78);
+}
+
+.card-done-btn.done {
+  background-color: #16a34a;
+  border-color: #14532d;
+  color: #ffffff;
+}
+
+.card-done-btn svg {
+  width: 11px;
+  height: 11px;
+}
+
+.postit-note.is-completed .card-title-inp,
+.full-title-inp.is-completed {
+  text-decoration: line-through;
+  text-decoration-thickness: 2.2px;
+  text-decoration-color: #0f172a;
+  opacity: 0.68;
+}
+
+.full-btn.done {
+  background-color: #16a34a;
+  border-color: #14532d;
+  color: #ffffff;
+}
+
 .card-act-btn {
   background: transparent;
   border: none;

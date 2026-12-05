@@ -375,9 +375,11 @@ function renderActiveBoard() {
 
       const theme = NOTE_COLORS[card.color] || NOTE_COLORS.yellow;
       const isCollapsed = Boolean(card.collapsed);
+      const isCompleted = Boolean(card.completed);
       const cardPov = Array.isArray(card.pov) ? card.pov : [];
       const povBadgesHtml = renderPovBadges(cardPov);
       const groupCls = currentChapterId ? 'in-chapter-group' : '';
+      const doneCls = isCompleted ? 'is-completed' : '';
       const swatchesHtml = (openColorMenuId === card.id) ? `
         <div class="swatch-row">
           ${Object.entries(NOTE_COLORS).map(([ck, cv]) => `
@@ -389,10 +391,11 @@ function renderActiveBoard() {
       ` : '';
 
       return `
-        <article class="postit-note ${groupCls}" style="background-color:${theme.bg};" data-card-id="${card.id}">
+        <article class="postit-note ${groupCls} ${doneCls}" style="background-color:${theme.bg};" data-card-id="${card.id}">
           ${povBadgesHtml}
           <div class="card-head ${isCollapsed ? '' : 'expanded'}">
             <span class="drag-handle card-grip" data-drag-card="${card.id}" title="Mover">${SVG.grip}</span>
+            <button type="button" data-action="toggle-complete" data-id="${card.id}" class="card-done-btn ${isCompleted ? 'done' : ''}" title="${isCompleted ? 'Marcar pendiente' : 'Marcar completado'}" aria-pressed="${isCompleted}">${isCompleted ? SVG.check : ''}</button>
             <textarea data-edit-field="title" data-id="${card.id}" data-min-h="20" rows="1" placeholder="Titulo..." class="auto-field card-title-inp chalk-font">${esc(card.title)}</textarea>
             <button type="button" data-action="open-full" data-id="${card.id}" class="card-act-btn" title="Abrir hoja completa">${SVG.pencil}</button>
             <button type="button" data-action="toggle-collapse" data-id="${card.id}" class="card-act-btn" title="${isCollapsed ? 'Desplegar' : 'Plegar'}">${isCollapsed ? SVG.expand : SVG.minus}</button>
@@ -628,11 +631,12 @@ function renderFullEditor() {
           ${renderPovPickerButtons(cardPov, 'data-full-pov', 'data-full-swap-pov')}
         </div>
         <div class="full-title-row">
-          <input type="text" id="full-title-inp" value="${esc(card.title)}" placeholder="Titulo..." class="full-title-inp chalk-font" />
+          <input type="text" id="full-title-inp" value="${esc(card.title)}" placeholder="Titulo..." class="full-title-inp chalk-font ${card.completed ? 'is-completed' : ''}" />
         </div>
       </div>
       <div class="full-controls">
         <button type="button" id="full-cloud-save" class="full-btn dark">Guardar</button>
+        <button type="button" id="full-done-btn" class="full-btn ${card.completed ? 'done' : ''}" title="${card.completed ? 'Marcar pendiente' : 'Marcar completado'}">${SVG.check} ${card.completed ? 'Completado' : 'Completar'}</button>
         <button type="button" id="full-color-btn" class="full-btn ${fullShowColors ? 'active' : ''}">Color</button>
         <button type="button" id="full-add-sub" class="full-btn">+ Subtitulo</button>
         <button type="button" data-full-mode="edit" class="full-btn ${mode === 'edit' ? 'active' : ''}">Editar</button>
@@ -665,6 +669,11 @@ function renderFullEditor() {
 
   document.getElementById('full-back').addEventListener('click', closeFullEditor);
   document.getElementById('full-cloud-save').addEventListener('click', e => handleCloudSave(e.currentTarget));
+  document.getElementById('full-done-btn').addEventListener('click', () => {
+    card.completed = !card.completed;
+    saveLocal();
+    renderFullEditor();
+  });
   document.getElementById('full-color-btn').addEventListener('click', () => {
     fullShowColors = !fullShowColors;
     renderFullEditor();
@@ -1075,6 +1084,7 @@ document.getElementById('new-save').addEventListener('click', () => {
     pov: [...modalPov],
     title,
     body,
+    completed: false,
     collapsed: false,
     foldedSections: {}
   });
@@ -1206,6 +1216,14 @@ document.getElementById('board').addEventListener('click', e => {
 
   if (action === 'open-full') {
     openFullEditor(id);
+  } else if (action === 'toggle-complete') {
+    const card = boardObj.cards.find(x => x.id === id);
+    if (card) {
+      pushHistory(card.completed ? 'Marcar pendiente' : 'Marcar completado');
+      card.completed = !card.completed;
+      saveLocal();
+      renderActiveBoard();
+    }
   } else if (action === 'toggle-color') {
     openColorMenuId = openColorMenuId === id ? null : id;
     renderActiveBoard();
