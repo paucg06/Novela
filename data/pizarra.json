@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T18:03:32.954Z",
+  "updatedAt": "2026-12-05T18:25:48.491Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -12,7 +12,7 @@
           "id": "c_4_p1a",
           "title": "1.ª PARTE · CLASES",
           "subtitle": "Transcurso Primera Parte del Curso",
-          "width": 425
+          "width": 410
         },
         {
           "id": "c_4_p1b",
@@ -73,10 +73,10 @@
           ],
           "title": "Rutina Diaria",
           "body": "/* Evelyn */\nAunque no me gusta cabrear a los profesores sin duda alguna a más de uno alguna vez lo habría enviado a la mierda, por desgracia tengo claro que si luchas contra ellos tiene más que perder que de ganar. Sobretodo si lo que apuestas son las notas que van a marcar tu futuro.\n\nAún no se como hay personas como ##Williams## esa capacidad con cero contención de decir las tonterías que se le pasan por la cabeza en el momento sin pensar en lo que va a pasar después. Después de varios meses he llegado a la conclusión de que no es __tonto__ porque no saca malas notas, tal vez solo es un chico que le gusta llamar la atención o a lo mejor solo le encanta pasar de todo. Desde el principio de curso lo he visto venir a clase hasta 7 días seguidos con la misma sudadera, además hay días que se queda dormido en clase o que decide migrar de asiento en mitad de clases para ir a hablar con otros de sus amigos. ##Ethan## por ejemplo a veces lo asalta para hablar sobre sus entrenamientos de baloncesto. ¿Cómo lo sé? \n\nPues desde hace unos meses, ese tal ##Ethan##, ha comenzado a salir mi hermana, ##Katelyn##. Por lo que me ha contado mi hermana, estos dos tiene un pique muy raro\nsobre quien es el mejor jugando de baloncesto del equipo y según lo que he escuchado se molestan mutuamente pellizcándose los culos cuando les toca defenderse uno al otro -estos tíos de verdad que son muy raros-. \n\nÚltimamente oigo bastante información de estos dos, os diría que es por curiosidad pero no es así, solo que el nuevo novio de mi hermana es una especie de lapa o una criatura similar. Siempre está a su lado tanto en clase, como fuera de ella. Hay veces que me pregunto si de verdad tiene casa o algo donde meterse para dejar de ver su cara, supuestamente vive a dos calles de mi casa, pero aún así últimamente solo hace que estar en la mía. Lo extraño es que por mucho que lo intente echar, para poder hacer mi vida tranquila y sin preocupaciones de tener un tío metido en mi espacio privado, parece que no capta las indirectas. ¿Tal vez es simplemente tonto? \n\nEl lugar perfecto para devolverle a mi hermana la tarifa de meter un nuevo ocupante en la vivienda son las clases de Muay-Thay. Aprovechamos para darnos unas buenas palizas, ya sean golpes, patadas o lo que haga falta para demostrar que con nosotras nadie se puede meter sin salir arrastras o por lo menos con varios huesos rotos.\n/* Williams */\nDesde el primer día odio madrugar e ir a clase, debería ser ilegal tener que espera el bus en la maldita parada durante 10 minutos a una temperatura donde hasta los pingüinos llevarían bufanda, lo único que me anima para entrar en esa prisión son las clases de Educación Física y hablar con ##Luke## sobre cualquier tontería que se nos pueda ocurrir en el momento.\n\nEn las clases lo más frecuente es que me tiren la bronca por hablar incluso cuando todos están haciendo lo mismo, la profesora que más me \"odia\" es la profesora de Lengua y Cultura. \n\nLlevamos ya varios meses de curso y la verdad que cada vez me doy más cuenta de porque adoro tanto las vacaciones. Desde hace ya una semana que en Lengua y Cultura que me han separado de ##Luke##, porque según esta profesora o mejor dicho esa momia arrugada y amargada, solo hacemos que hablar en clase. No es mi culpa que sus clases sean tan aburridas y que aunque mi mente se intente concentrar en la materia sus explicaciones somníferas hagan que decida hacer cualquier cosa en tal de sus clases pasen más rápido, sigo sin entender como hay personas que son capaces de aguantar este infierno. Parece que las gemelas del primer día son bastante empollonas, o eso creo ya que saben responder a las preguntas de la momia, por el contrario creo que tengo el récord personal de la clase en faltas de ortografía he llegado a perder hasta 3,5 puntos por faltas y lo mejor es que en mis exámenes siempre consigo sacar sobre un 6 si la dislexia no me diera tantos estragos, sin duda podría competir cara a cara contra esas dos.\n\nMientras estoy pensado y garabateando en mi libreta ##Luke## me lanza un papel desde 2 filas más atrás y con su mala puntería le da a la profesora en la cara. Se me escapa una risa contenida, pensando que es lo mínimo que se merece por separarme de mi fiel amigo. Entonces la profesora grita...\n\n- __Williams, fora de clase!__\n\n- ¿Yo? Pero si yo no he sido - le contesto alzando la voz. - Ha sido ##Luke##.\n\nEntonces Luke contesta rápidamente a mí acusación.\n\n- ¿Pero que dices? Yo no he sido.\n\nSerá cabrón además de mala puntería, traidor. Cuando lo pille en el cambio de clases le parto las piernas, va a tener que subir las escaleras con los codos. \n\nEntonces la profesora repite:\n\n- __Fora de clase he dit.__\n\nSin más remedio que hacerle caso salgo fuera de clase mientras me quejo de la situación, ##Luke## parece que estaba pasando el mejor momento de su vida esta rojísimo y desde el principio se esta riendo como un maldito poseso, bueno el y el reto de clase. Estaban riéndose de la situación surrealista que estaban viviendo, por lo menos además de visitar el solitario pasillo otra vez, he conseguido arreglar el ambiente de esta clase somnífera.",
-          "collapsed": true,
+          "collapsed": false,
           "foldedSections": {
-            "sec_1": false,
-            "sec_2": false
+            "sec_1": true,
+            "sec_2": true
           }
         },
         {
@@ -143,7 +143,7 @@
           ],
           "title": "Cazador de Gatitas",
           "body": "/* Williams */\nDesde hace tiempo el tema más candente en el curso en el viaje de fin de curso, a lo largo del curso ya he conocido a todos y cada uno de mis compañeros de clase. Es muy curioso ver como cada uno de ellos tiene una forma diferente de afrontar las clases.\n\nY estas últimas semanas hemos creado un grupo bastante extraño, en este se encuentran dos chicas que se podría decir que están bastante locas, aunque no deberían ser palabras que salgan de mi boca, ya que sin duda ##Luke## y yo no estamos ni cerca mejores que ellas. Se llaman ##Natalie## y ##Samantha##, hablamos de todo a la hora del patio, a veces de romance, otras aprovechamos para criticar a ##Ethan## que también forma parte de este grupo, al igual que su novia.\n\nPor ahora se me está haciendo más fácil de lo que creía diferenciar a las gemelas (por mucho que ellas me digan que son mellizas, no les creo se parecen demasiado), el truco es el siguiente quien tiene a ##Ethan## pegada es ##Katelyn##, a ##Evelyn## por el contrario me cuesta más verla, a la hora del patio suele estar con sus amigas en un grupo diferente y a decir verdad no hemos hablado casi desde el inicio de curso.\n\nComo actualización extraña podría decir que últimamente a ##Luke##, la ha dado por denominarse mi maestro, solo hace que hablar de como seducir mujeres y que me va a enseñar a ser un buen \"cazador\". Por si había alguna duda ##Luke## no tiene pareja y tampoco lo he visto ligar más allá de usar su bonita carita para atraer a alguna chica desprevenida (creo que ##Samantha## ha sido otra victima de sus encantos), pero bueno no me importa es divertido. Además últimamente estamos incluso hablando de escribir un libro \"El Cazador de Gatitas\", quien sabe tal vez así no tenga que vender las papeletas para el viaje de fin de curso a mi inocente familia. \n\nHemos decidido ir todos juntos en el viaje de fin de curso, la verdad sería muy divertido no sé muy bien la razón pero cuando hay un toque femenino en las conversaciones se me hacen muy interesantes. Ya hemos decidido los compañeros de habitación y obviamente el compañero del largo viaje de bus de unas 8 horas. Yo voy con ##Luke##, ahora solo falta esperar unas semanas y salir de viaje.",
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {
             "sec_1": false
           }
@@ -315,7 +315,7 @@
             "E",
             "W"
           ],
-          "title": "Raquetazo a Vic",
+          "title": "Raquetazo",
           "body": "",
           "collapsed": false,
           "foldedSections": {}
