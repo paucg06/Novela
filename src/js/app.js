@@ -1,4 +1,4 @@
-import { esc, formatInlineText, parseBodySections, serializeBodySections } from './formatter.js';
+import { esc, formatInlineText, formatLiveEditorHtml, parseBodySections, serializeBodySections } from './formatter.js';
 import {
   NOTE_COLORS,
   uid,
@@ -90,8 +90,11 @@ let searchQuery = '';
 let openColorMenuId = null;
 let editingSection = null; // { cardId, secKey }
 let fullEditorCardId = null;
-let fullEditorMode = window.innerWidth >= 900 ? 'split' : 'edit';
+let fullEditorMode = 'edit';
 let fullShowColors = false;
+let editorUndoStack = [];
+let editorRedoStack = [];
+let editorLastUndoAt = 0;
 let modalColor = 'yellow';
 let modalPov = [];
 let historyStack = loadHistory();
@@ -578,6 +581,103 @@ function render() {
 }
 
 // ==================== FULL-PAGE POST-IT EDITOR ====================
+function extractLiveEditorText(root) {
+  let out = '';
+  const walk = (node) => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      out += node.nodeValue || '';
+      return;
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE) return;
+    if (node.tagName === 'BR') {
+      if (!node.hasAttribute('data-sentinel')) out += '\n';
+      return;
+    }
+    const isBlock = node !== root && (node.tagName === 'DIV' || node.tagName === 'P');
+    if (isBlock && out.length > 0 && !out.endsWith('\n')) out += '\n';
+    node.childNodes.forEach(walk);
+  };
+  walk(root);
+  return out.replace(/\r\n?/g, '\n');
+}
+
+function getLiveEditorOffsets(root) {
+  const sel = window.getSelection();
+  if (!sel || sel.rangeCount === 0 || !root.contains(sel.anchorNode)) {
+    const len = extractLiveEditorText(root).length;
+    return { start: len, end: len };
+  }
+  const range = sel.getRangeAt(0);
+  const measureTo = (targetNode, targetOffset) => {
+    let count = 0;
+    let done = false;
+    const walk = (node) => {
+      if (done) return;
+      if (node === targetNode) {
+        if (node.nodeType === Node.TEXT_NODE) {
+          count += Math.min(targetOffset, (node.nodeValue || '').length);
+        } else {
+          for (let i = 0; i < targetOffset && i < node.childNodes.length; i++) {
+            count += extractLiveEditorText(node.childNodes[i]).length;
+          }
+        }
+        done = true;
+        return;
+      }
+      if (node.nodeType === Node.TEXT_NODE) {
+        count += (node.nodeValue || '').length;
+        return;
+      }
+      if (node.nodeType !== Node.ELEMENT_NODE) return;
+      if (node.tagName === 'BR') {
+        if (!node.hasAttribute('data-sentinel')) count += 1;
+        return;
+      }
+      const isBlock = node !== root && (node.tagName === 'DIV' || node.tagName === 'P');
+      if (isBlock && count > 0) count += 1;
+      for (const child of node.childNodes) {
+        walk(child);
+        if (done) return;
+      }
+    };
+    walk(root);
+    return count;
+  };
+  const a = measureTo(range.startContainer, range.startOffset);
+  const b = range.collapsed ? a : measureTo(range.endContainer, range.endOffset);
+  return { start: Math.min(a, b), end: Math.max(a, b) };
+}
+
+function setLiveEditorOffsets(root, start, end = start) {
+  const resolvePoint = (target) => {
+    let remaining = Math.max(0, target);
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    let node;
+    let lastText = null;
+    while ((node = walker.nextNode())) {
+      lastText = node;
+      const len = (node.nodeValue || '').length;
+      if (remaining <= len) {
+        return { node, offset: remaining };
+      }
+      remaining -= len;
+    }
+    if (lastText) return { node: lastText, offset: (lastText.nodeValue || '').length };
+    return { node: root, offset: 0 };
+  };
+
+  const p1 = resolvePoint(start);
+  const p2 = start === end ? p1 : resolvePoint(end);
+  const range = document.createRange();
+  range.setStart(p1.node, p1.offset);
+  range.setEnd(p2.node, p2.offset);
+  const sel = window.getSelection();
+  if (sel) {
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+}
+
 function openFullEditor(cardId) {
   const found = findCardById(cardId);
   if (!found) return;
@@ -585,6 +685,9 @@ function openFullEditor(cardId) {
   focusBeforeSnap = JSON.stringify(state);
   fullEditorCardId = cardId;
   fullShowColors = false;
+  editorUndoStack = [];
+  editorRedoStack = [];
+  editorLastUndoAt = 0;
   if (window.innerWidth < 900 && fullEditorMode === 'split') fullEditorMode = 'edit';
   renderFullEditor();
 }
@@ -597,6 +700,8 @@ function closeFullEditor() {
   focusBeforeSnap = null;
   fullEditorCardId = null;
   fullShowColors = false;
+  editorUndoStack = [];
+  editorRedoStack = [];
   render();
 }
 
@@ -656,7 +761,9 @@ function renderFullEditor() {
     <div class="full-workspace ${mode === 'split' ? 'split' : ''}">
       ${(mode === 'edit' || mode === 'split') ? `
         <div class="full-pane full-pane-edit">
-          <textarea id="full-body-ta" spellcheck="true" lang="es" placeholder="Escribe aqui... Usa /* subtitulo */, ##negrita##, __cursiva__" class="full-textarea">${esc(card.body)}</textarea>
+          <div class="full-doc-sheet" id="full-doc-sheet">
+            <div id="full-body-ed" class="full-live-editor ${!card.body ? 'is-empty' : ''}" contenteditable="true" spellcheck="true" lang="es" data-placeholder="Escribe aqui... Usa /* subtitulo */, ##negrita##, __cursiva__">${formatLiveEditorHtml(card.body)}</div>
+          </div>
         </div>
       ` : ''}
       ${(mode === 'preview' || mode === 'split') ? `
@@ -719,32 +826,112 @@ function renderFullEditor() {
     saveLocal();
   });
 
-  const fullTa = document.getElementById('full-body-ta');
-  if (fullTa) {
-    fullTa.addEventListener('input', e => {
-      card.body = e.target.value;
-      saveLocal();
-      const pv = document.getElementById('full-preview-box');
-      if (pv) pv.innerHTML = renderFormattedBody(card, { readOnlyPreview: true });
+  const fullEd = document.getElementById('full-body-ed');
+  const fullSheet = document.getElementById('full-doc-sheet');
+  let isComposing = false;
+
+  const pushEditorUndo = (text, offset, force = false) => {
+    const now = Date.now();
+    if (!force && editorUndoStack.length && (now - editorLastUndoAt) < 450) return;
+    if (editorUndoStack.length && editorUndoStack[editorUndoStack.length - 1].text === text) return;
+    editorUndoStack.push({ text, offset });
+    if (editorUndoStack.length > 80) editorUndoStack.shift();
+    editorRedoStack = [];
+    editorLastUndoAt = now;
+  };
+
+  const syncEditorRender = (newText, caretStart, caretEnd = caretStart) => {
+    card.body = newText;
+    saveLocal();
+    if (fullEd) {
+      fullEd.classList.toggle('is-empty', !newText);
+      fullEd.innerHTML = formatLiveEditorHtml(newText);
+      setLiveEditorOffsets(fullEd, caretStart, caretEnd);
+    }
+    const pv = document.getElementById('full-preview-box');
+    if (pv) pv.innerHTML = renderFormattedBody(card, { readOnlyPreview: true });
+  };
+
+  if (fullSheet && fullEd) {
+    fullSheet.addEventListener('click', e => {
+      if (e.target === fullSheet) {
+        fullEd.focus();
+        const len = (card.body || '').length;
+        setLiveEditorOffsets(fullEd, len, len);
+      }
+    });
+  }
+
+  if (fullEd) {
+    fullEd.addEventListener('compositionstart', () => { isComposing = true; });
+    fullEd.addEventListener('compositionend', () => {
+      isComposing = false;
+      const { start, end } = getLiveEditorOffsets(fullEd);
+      const nextText = extractLiveEditorText(fullEd);
+      syncEditorRender(nextText, start, end);
+    });
+
+    fullEd.addEventListener('input', () => {
+      if (isComposing) return;
+      const { start, end } = getLiveEditorOffsets(fullEd);
+      const nextText = extractLiveEditorText(fullEd);
+      pushEditorUndo(card.body || '', Math.max(0, start - 1), false);
+      syncEditorRender(nextText, start, end);
+    });
+
+    fullEd.addEventListener('keydown', e => {
+      const mod = e.ctrlKey || e.metaKey;
+      if (mod && !e.shiftKey && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        if (!editorUndoStack.length) return;
+        const curOff = getLiveEditorOffsets(fullEd).start;
+        editorRedoStack.push({ text: card.body || '', offset: curOff });
+        const prev = editorUndoStack.pop();
+        syncEditorRender(prev.text, prev.offset);
+        return;
+      }
+      if (mod && (e.key.toLowerCase() === 'y' || (e.shiftKey && e.key.toLowerCase() === 'z'))) {
+        e.preventDefault();
+        if (!editorRedoStack.length) return;
+        const curOff = getLiveEditorOffsets(fullEd).start;
+        editorUndoStack.push({ text: card.body || '', offset: curOff });
+        const next = editorRedoStack.pop();
+        syncEditorRender(next.text, next.offset);
+        return;
+      }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const { start, end } = getLiveEditorOffsets(fullEd);
+        const cur = card.body || '';
+        pushEditorUndo(cur, start, true);
+        const nextText = cur.slice(0, start) + '\n' + cur.slice(end);
+        syncEditorRender(nextText, start + 1);
+      }
+    });
+
+    fullEd.addEventListener('paste', e => {
+      e.preventDefault();
+      const pasted = (e.clipboardData || window.clipboardData).getData('text/plain').replace(/\r\n?/g, '\n');
+      const { start, end } = getLiveEditorOffsets(fullEd);
+      const cur = card.body || '';
+      pushEditorUndo(cur, start, true);
+      const nextText = cur.slice(0, start) + pasted + cur.slice(end);
+      syncEditorRender(nextText, start + pasted.length);
     });
   }
 
   document.getElementById('full-add-sub').addEventListener('click', () => {
-    const snippet = (card.body && !card.body.endsWith('\n')) ? '\n/* Nuevo subtitulo */\n' : '/* Nuevo subtitulo */\n';
-    if (fullTa) {
-      const start = fullTa.selectionStart ?? card.body.length;
-      const end = fullTa.selectionEnd ?? card.body.length;
-      card.body = card.body.slice(0, start) + snippet + card.body.slice(end);
-      fullTa.value = card.body;
-      saveLocal();
-      fullTa.focus();
-      const pos = start + snippet.length;
-      fullTa.setSelectionRange(pos, pos);
-      const pv = document.getElementById('full-preview-box');
-      if (pv) pv.innerHTML = renderFormattedBody(card, { readOnlyPreview: true });
+    const cur = card.body || '';
+    const snippet = (cur && !cur.endsWith('\n')) ? '\n/* Nuevo subtitulo */\n' : '/* Nuevo subtitulo */\n';
+    if (fullEd) {
+      const { start, end } = getLiveEditorOffsets(fullEd);
+      pushEditorUndo(cur, start, true);
+      const nextText = cur.slice(0, start) + snippet + cur.slice(end);
+      fullEd.focus();
+      syncEditorRender(nextText, start + snippet.length);
     } else {
-      card.body += snippet;
-      fullEditorMode = window.innerWidth >= 900 ? 'split' : 'edit';
+      card.body = cur + snippet;
+      fullEditorMode = 'edit';
       saveLocal();
       renderFullEditor();
     }

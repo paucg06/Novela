@@ -18,6 +18,41 @@ export function formatInlineText(rawSegment) {
   return html;
 }
 
+export function formatLiveEditorHtml(rawText) {
+  const src = String(rawText || '').replace(/\r\n?/g, '\n');
+  if (!src) return '<br data-sentinel="1">';
+
+  const tokenRe = /(\/\*[\s\S]*?\*\/|##[^#\n]+?##|__[^_\n]+?__)/g;
+  let out = '';
+  let lastIdx = 0;
+  let m;
+
+  while ((m = tokenRe.exec(src)) !== null) {
+    if (m.index > lastIdx) {
+      out += esc(src.slice(lastIdx, m.index));
+    }
+    const tok = m[0];
+    if (tok.startsWith('/*')) {
+      out += `<span class="md-heading">${esc(tok)}</span>`;
+    } else if (tok.startsWith('##')) {
+      out += `<span class="md-bold">${esc(tok)}</span>`;
+    } else if (tok.startsWith('__')) {
+      out += `<span class="md-italic">${esc(tok)}</span>`;
+    } else {
+      out += esc(tok);
+    }
+    lastIdx = tokenRe.lastIndex;
+  }
+
+  if (lastIdx < src.length) {
+    out += esc(src.slice(lastIdx));
+  }
+  if (src.endsWith('\n')) {
+    out += '<br data-sentinel="1">';
+  }
+  return out;
+}
+
 export function parseBodySections(raw) {
   const parts = String(raw || '').split(/(\/\*[\s\S]*?\*\/)/g);
   let intro = '';
