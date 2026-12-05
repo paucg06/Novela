@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T20:08:12.126Z",
+  "updatedAt": "2026-12-05T20:08:18.285Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -268,10 +268,12 @@
           "type": "note",
           "col": "c_4_p2",
           "color": "orange",
-          "pov": [],
+          "pov": [
+            "W"
+          ],
           "title": "Dibujo Will Smith",
           "body": "",
-          "collapsed": true,
+          "collapsed": false,
           "foldedSections": {}
         },
         {
