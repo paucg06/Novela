@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T20:08:33.264Z",
+  "updatedAt": "2026-12-05T20:08:38.063Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -331,10 +331,12 @@
           "type": "note",
           "col": "c_4_p2",
           "color": "green",
-          "pov": [],
+          "pov": [
+            "W"
+          ],
           "title": "Vela",
           "body": "",
-          "collapsed": true,
+          "collapsed": false,
           "foldedSections": {}
         },
         {
