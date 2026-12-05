@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T20:47:48.652Z",
+  "updatedAt": "2026-12-05T20:47:57.420Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -402,11 +402,13 @@
           "type": "note",
           "col": "c_4_ver",
           "color": "pink",
-          "pov": [],
+          "pov": [
+            "W"
+          ],
           "title": "Bolos",
           "body": "",
           "completed": false,
-          "collapsed": true,
+          "collapsed": false,
           "foldedSections": {}
         }
       ]
