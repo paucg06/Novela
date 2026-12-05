@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T20:43:40.673Z",
+  "updatedAt": "2026-12-05T20:46:39.840Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -222,7 +222,9 @@
           "body": "/* Williams */\nUna de las noches los profesores se ponen serios e imponen toque de queda estricto en las habitaciones. ##Luke## decide quedarse tranquilo en la nuestra, pero a ##Ethan## y a mí nos da exactamente igual y nos escapamos a la habitación de las chicas donde están ##Katelyn##, ##Evelyn##, ##Noah## y ##Samantha##.\n\nPara poder volver sin quedarnos encerrados fuera, salimos por la escalera de emergencia y pongo una mantita trabando la puerta para que no se cierre del todo. Estamos allí un buen rato de risas y confiados hasta que me vibra el móvil: es ##Luke## llamando en pánico para avisar de que el profesor acaba de llamar a nuestra puerta y está haciendo ronda por el pasillo.\n\nSalimos disparados de la habitación como si nos persiguiera la policía. Más tarde nos cuentan que literalmente dos segundos después de cerrar nosotros la puerta, el profesor llamó a la habitación de las chicas. Todavía no sé cómo no nos pillaron de milagro, pero fue una de las noches más épicas del viaje.",
           "completed": false,
           "collapsed": true,
-          "foldedSections": {}
+          "foldedSections": {
+            "sec_1": false
+          }
         },
         {
           "id": "x_xvasgav",
@@ -251,8 +253,10 @@
           "title": "Vuelta Bus",
           "body": "/* Evelyn */\nLa vuelta a la rutina después del viaje me deja la cabeza hecha un lío. Paso una semana entera dándole vueltas, intentando convencerme de que es solo la emoción de esos días, hasta que ya no puedo engañarme más, no me saco a ##Williams## de la cabeza y me gusta de verdad.\n\nNecesito soltarlo, así que se lo confieso primero a ##Katelyn## y, poco después, también a ##Ethan## por la confianza que tenemos. Si esperaba algún tipo de apoyo, me equivoco de pleno. \n\n##Ethan## me mira muy serio y me desaconseja totalmente intentar nada con ##Williams##, me dice sin rodeos que es un gilipollas y que no me conviene nada. Entre eso y que en el viaje ya vimos todos cómo miraba a ##Alice##, parece que el universo entero se empeña en decirme que me olvide del tema.",
           "completed": false,
-          "collapsed": false,
-          "foldedSections": {}
+          "collapsed": true,
+          "foldedSections": {
+            "sec_1": false
+          }
         },
         {
           "id": "chap_6wdc9r0",
