@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T21:07:16.674Z",
+  "updatedAt": "2026-12-05T21:10:12.178Z",
   "activeBoardId": "board_1bach",
   "boards": [
     {
@@ -417,10 +417,27 @@
           "id": "c_1_pre",
           "title": "2.ª PARTE · CLASES",
           "subtitle": "Transcurso Segunda Parte del Curso",
-          "width": 516
+          "width": 482
+        },
+        {
+          "id": "col_nxy81mw",
+          "title": "PRIMERAS CITAS",
+          "subtitle": "Citas Iniciales",
+          "width": 467
         }
       ],
       "cards": [
+        {
+          "id": "chap_capm8cq",
+          "type": "chapter",
+          "col": "c_1_p1a",
+          "color": "yellow",
+          "pov": [],
+          "title": "Capitulo 1",
+          "body": "",
+          "collapsed": false,
+          "foldedSections": {}
+        },
         {
           "id": "x_aat03fr",
           "col": "c_1_p1a",
@@ -462,6 +479,17 @@
           "foldedSections": {}
         },
         {
+          "id": "chap_72ohwau",
+          "type": "chapter",
+          "col": "c_1_pre",
+          "color": "yellow",
+          "pov": [],
+          "title": "Capitulo 2",
+          "body": "",
+          "collapsed": false,
+          "foldedSections": {}
+        },
+        {
           "id": "x_0e7yxe0",
           "col": "c_1_pre",
           "color": "yellow",
@@ -498,6 +526,30 @@
             "E"
           ],
           "title": "San Valentín",
+          "body": "",
+          "completed": false,
+          "collapsed": false,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_f9lwldi",
+          "col": "col_nxy81mw",
+          "color": "green",
+          "pov": [
+            "W"
+          ],
+          "title": "Carnaval",
+          "body": "",
+          "completed": false,
+          "collapsed": false,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_d04pfi0",
+          "col": "col_nxy81mw",
+          "color": "orange",
+          "pov": [],
+          "title": "Titanic",
           "body": "",
           "completed": false,
           "collapsed": false,
