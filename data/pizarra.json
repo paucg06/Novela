@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-05T20:57:10.906Z",
-  "activeBoardId": "board_4eso",
+  "updatedAt": "2026-12-05T21:01:29.730Z",
+  "activeBoardId": "board_1bach",
   "boards": [
     {
       "id": "board_4eso",
@@ -325,7 +325,7 @@
           "title": "Vela y Williams",
           "body": "",
           "completed": false,
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         },
         {
@@ -350,7 +350,7 @@
           "title": "Cine",
           "body": "",
           "completed": false,
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         },
         {
@@ -409,8 +409,8 @@
       "columns": [
         {
           "id": "c_1_p1a",
-          "title": "1.ª PARTE · SEP - DIC",
-          "subtitle": "12 sep - 22 dic 2022",
+          "title": "1.ª PARTE · CLASES",
+          "subtitle": "Transcurso Primera Parte del Curso",
           "width": 453
         },
         {
@@ -426,7 +426,35 @@
           "width": 566
         }
       ],
-      "cards": []
+      "cards": [
+        {
+          "id": "x_aat03fr",
+          "col": "c_1_p1a",
+          "color": "blue",
+          "pov": [
+            "E"
+          ],
+          "title": "Madición Inicio Curso",
+          "body": "",
+          "completed": false,
+          "collapsed": false,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_se9dwdk",
+          "col": "c_1_p1a",
+          "color": "pink",
+          "pov": [
+            "W",
+            "E"
+          ],
+          "title": "Barrio / Gofre Pene",
+          "body": "",
+          "completed": false,
+          "collapsed": false,
+          "foldedSections": {}
+        }
+      ]
     },
     {
       "id": "board_novios",
