@@ -82,7 +82,9 @@ const SVG = {
   trash: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>',
   check: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
   povW: '<svg class="pov-token" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/><line x1="8" y1="8" x2="16" y2="16" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/><line x1="16" y1="8" x2="8" y2="16" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/></svg>',
-  povE: '<svg class="pov-token" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2.4"/><circle cx="12" cy="12" r="5" fill="none" stroke="#ffffff" stroke-width="2.6"/></svg>'
+  povE: '<svg class="pov-token" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.2" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2.4"/><circle cx="12" cy="12" r="5" fill="none" stroke="#ffffff" stroke-width="2.6"/></svg>',
+  doneEmpty: '<svg class="done-token" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.2" y="2.2" width="19.6" height="19.6" rx="4.5" fill="rgba(255,255,255,0.45)" stroke="#334155" stroke-width="2.2"/></svg>',
+  doneChecked: '<svg class="done-token" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.2" y="2.2" width="19.6" height="19.6" rx="4.5" fill="#64748b" stroke="#334155" stroke-width="2.2"/><polyline points="7 12.5 10.6 16 17.2 8.5" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
 
 let state = normalizeState(FALLBACK_PRESET);
@@ -298,15 +300,24 @@ function renderTabs() {
   }).join('');
 }
 
+function countCardWords(body) {
+  const cleaned = String(body || '')
+    .replace(/\/\*[\s\S]*?\*\//g, ' ')
+    .replace(/##|__/g, '')
+    .trim();
+  if (!cleaned) return 0;
+  return cleaned.split(/\s+/).filter(Boolean).length;
+}
+
 function renderPovBadges(pov) {
   const list = Array.isArray(pov) ? pov : [];
   if (!list.length) return '';
-  return `<div class="card-pov-row">${list.map(k => {
+  return list.map(k => {
     const isW = k === 'W';
     const label = isW ? 'Williams' : 'Evelyn';
     const icon = isW ? SVG.povW : SVG.povE;
     return `<span class="card-pov-item" title="POV: ${label}">${icon}<span>${label}</span></span>`;
-  }).join('')}</div>`;
+  }).join('');
 }
 
 function togglePovValue(list, key) {
@@ -381,6 +392,7 @@ function renderActiveBoard() {
       const isCompleted = Boolean(card.completed);
       const cardPov = Array.isArray(card.pov) ? card.pov : [];
       const povBadgesHtml = renderPovBadges(cardPov);
+      const wordCount = countCardWords(card.body);
       const groupCls = currentChapterId ? 'in-chapter-group' : '';
       const doneCls = isCompleted ? 'is-completed' : '';
       const swatchesHtml = (openColorMenuId === card.id) ? `
@@ -395,10 +407,15 @@ function renderActiveBoard() {
 
       return `
         <article class="postit-note ${groupCls} ${doneCls}" style="background-color:${theme.bg};" data-card-id="${card.id}">
-          ${povBadgesHtml}
+          <div class="card-meta-row">
+            <div class="card-pov-row">${povBadgesHtml}</div>
+            <div class="card-meta-right">
+              <span class="card-word-count" data-word-count="${card.id}" title="${wordCount} palabras">${wordCount} pal.</span>
+              <button type="button" data-action="toggle-complete" data-id="${card.id}" class="card-done-btn ${isCompleted ? 'done' : ''}" title="${isCompleted ? 'Marcar pendiente' : 'Marcar completado'}" aria-pressed="${isCompleted}">${isCompleted ? SVG.doneChecked : SVG.doneEmpty}</button>
+            </div>
+          </div>
           <div class="card-head ${isCollapsed ? '' : 'expanded'}">
             <span class="drag-handle card-grip" data-drag-card="${card.id}" title="Mover">${SVG.grip}</span>
-            <button type="button" data-action="toggle-complete" data-id="${card.id}" class="card-done-btn ${isCompleted ? 'done' : ''}" title="${isCompleted ? 'Marcar pendiente' : 'Marcar completado'}" aria-pressed="${isCompleted}">${isCompleted ? SVG.check : ''}</button>
             <textarea data-edit-field="title" data-id="${card.id}" data-min-h="20" rows="1" placeholder="Titulo..." class="auto-field card-title-inp chalk-font">${esc(card.title)}</textarea>
             <button type="button" data-action="open-full" data-id="${card.id}" class="card-act-btn" title="Abrir hoja completa">${SVG.pencil}</button>
             <button type="button" data-action="toggle-collapse" data-id="${card.id}" class="card-act-btn" title="${isCollapsed ? 'Desplegar' : 'Plegar'}">${isCollapsed ? SVG.expand : SVG.minus}</button>
@@ -468,6 +485,12 @@ function renderActiveBoard() {
           const taIntro = secWrap.querySelector('textarea[data-edit-sec-intro]');
           if (taIntro) {
             card.body = serializeBodySections(taIntro.value, baseSections, allowEmptyHeading);
+            const wcEl = boardEl.querySelector(`[data-word-count="${card.id}"]`);
+            if (wcEl) {
+              const wc = countCardWords(card.body);
+              wcEl.textContent = `${wc} pal.`;
+              wcEl.title = `${wc} palabras`;
+            }
             saveLocal();
           }
           return;
@@ -484,6 +507,12 @@ function renderActiveBoard() {
             };
           });
           card.body = serializeBodySections(baseIntro, updated, allowEmptyHeading);
+          const wcEl = boardEl.querySelector(`[data-word-count="${card.id}"]`);
+          if (wcEl) {
+            const wc = countCardWords(card.body);
+            wcEl.textContent = `${wc} pal.`;
+            wcEl.title = `${wc} palabras`;
+          }
           saveLocal();
         }
       };

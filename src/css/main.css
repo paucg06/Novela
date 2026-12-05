@@ -655,15 +655,38 @@ html, body {
   padding: 0;
 }
 
+.card-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 19px;
+}
+
+.card-meta-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.card-word-count {
+  font-size: 10px;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: rgba(15, 23, 42, 0.62);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  user-select: none;
+}
+
 .card-done-btn {
-  width: 17px;
-  height: 17px;
-  margin-top: 1px;
+  width: 19px;
+  height: 19px;
   padding: 0;
-  border-radius: 4px;
-  border: 2px solid rgba(15, 23, 42, 0.6);
-  background-color: rgba(255, 255, 255, 0.45);
-  color: #ffffff;
+  border: none;
+  background: transparent;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -672,19 +695,13 @@ html, body {
 }
 
 .card-done-btn:hover {
-  border-color: #0f172a;
-  background-color: rgba(255, 255, 255, 0.78);
+  transform: scale(1.06);
 }
 
-.card-done-btn.done {
-  background-color: #16a34a;
-  border-color: #14532d;
-  color: #ffffff;
-}
-
-.card-done-btn svg {
-  width: 11px;
-  height: 11px;
+.done-token {
+  width: 19px;
+  height: 19px;
+  display: block;
 }
 
 .postit-note.is-completed .card-title-inp,
@@ -696,8 +713,8 @@ html, body {
 }
 
 .full-btn.done {
-  background-color: #16a34a;
-  border-color: #14532d;
+  background-color: #64748b;
+  border-color: #334155;
   color: #ffffff;
 }
 
@@ -1169,7 +1186,7 @@ html, body {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  margin-bottom: 4px;
+  min-width: 0;
 }
 
 .card-pov-item {
