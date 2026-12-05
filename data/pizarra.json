@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T20:06:12.447Z",
+  "updatedAt": "2026-12-05T20:07:59.844Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -222,7 +222,9 @@
           "title": "Patinaje Sobre Hielo",
           "body": "/* Evelyn */\nUno de los últimos días nos llevan a una pista de hielo enorme en el centro de Andorra. A mí se me da bien patinar desde pequeña, así que entro confiada, pero lo que no me esperaba era ver a ##Williams## defenderse tan bien sobre el hielo cuando literalmente nadie en el grupo daba un duro por él.\n\nComo ninguno de los dos sabe estarse quieto, acabamos picándonos en una carrera de velocidad él contra ##Katelyn## y contra mí, mientras ##Ethan## se dedica a comprobar la dureza del suelo cada tres metros porque es un desastre patinando. Después de la carrera nos ponemos los tres a hacer el tonto intentando giros artísticos. ##Katelyn## y yo aguantamos el equilibrio bastante bien, y ##Williams##, por no quedarse atrás y chulear un poco, intenta imitarnos y se pega un golpetazo monumental contra el hielo mientras nosotras nos morimos de risa. Es una tontería, pero entre piques y risas me lo paso tan bien con él que me doy cuenta de que cada vez me cuesta más disimular lo mucho que me gusta.",
           "collapsed": true,
-          "foldedSections": {}
+          "foldedSections": {
+            "sec_1": false
+          }
         },
         {
           "id": "x_ucyxobi",
@@ -277,10 +279,13 @@
           "type": "note",
           "col": "c_4_p2",
           "color": "blue",
-          "pov": [],
+          "pov": [
+            "W",
+            "E"
+          ],
           "title": "Baile Educación Física",
           "body": "",
-          "collapsed": true,
+          "collapsed": false,
           "foldedSections": {}
         },
         {
