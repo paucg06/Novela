@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-04T04:09:38.887Z",
-  "activeBoardId": "board_1bach",
+  "updatedAt": "2026-12-05T17:59:25.700Z",
+  "activeBoardId": "board_4eso",
   "boards": [
     {
       "id": "board_4eso",
@@ -422,6 +422,7 @@
       "cards": [
         {
           "id": "x_rnlzdms",
+          "type": "note",
           "col": "c_1_p1a",
           "color": "blue",
           "pov": [
@@ -434,6 +435,7 @@
         },
         {
           "id": "x_rcvpd7v",
+          "type": "note",
           "col": "c_1_p1a",
           "color": "yellow",
           "pov": [
@@ -447,6 +449,7 @@
         },
         {
           "id": "x_4uc68ip",
+          "type": "note",
           "col": "c_1_p1a",
           "color": "pink",
           "pov": [
@@ -459,6 +462,7 @@
         },
         {
           "id": "x_cuzcec7",
+          "type": "note",
           "col": "c_1_pre",
           "color": "green",
           "pov": [
@@ -471,6 +475,7 @@
         },
         {
           "id": "x_8bax6kz",
+          "type": "note",
           "col": "c_1_pre",
           "color": "orange",
           "pov": [
