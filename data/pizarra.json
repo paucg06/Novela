@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-05T21:16:48.922Z",
-  "activeBoardId": "board_4eso",
+  "updatedAt": "2026-12-05T21:53:35.455Z",
+  "activeBoardId": "board_novios",
   "boards": [
     {
       "id": "board_4eso",
@@ -12,25 +12,25 @@
           "id": "c_4_p1a",
           "title": "1.ª PARTE · CLASES",
           "subtitle": "Transcurso Primera Parte del Curso",
-          "width": 586
+          "width": 390
         },
         {
           "id": "c_4_p1b",
           "title": "VIAJE FIN DE CURSO",
           "subtitle": "Formación Oficial del Grupo de Culos",
-          "width": 607
+          "width": 428
         },
         {
           "id": "c_4_p2",
           "title": "2.ª PARTE · CLASES",
           "subtitle": "Transcurso Segunda Parte del Curso",
-          "width": 601
+          "width": 428
         },
         {
           "id": "c_4_ver",
           "title": "VERANO 2022",
           "subtitle": "18 jun - 11 sep 2022",
-          "width": 454
+          "width": 403
         }
       ],
       "cards": [
@@ -109,7 +109,7 @@
           "title": "Clase de Lengua y Cultura",
           "body": "/* Evelyn */\nLas clases de Lengua y Cultura son perfectas para adelantar el resto de asignaturas, además también son bastante divertidas; no sé cómo lo hace ##Williams## para liarla en todas las clases. La profesora no es que se entere de mucho de lo que pasa en el aula, la verdad: a veces les veo enseñar siempre los mismos deberes y ni se da cuenta.\n\nLa profesora empieza a dar clase, pero toda el aula sigue hablando, incluso yo. Sus clases son muy aburridas y últimamente pasarlas es mucho más entretenido gracias a mi nuevo grupo de amigas. Me llevo especialmente bien con ##Alice##; mientras la profesora explica, nos pasamos la hora susurrando en voz baja e imitándole la pronunciación, los gestos y sus frases míticas.\n\n—«Vinga, reina, perla…» —murmura ##Alice## poniendo exactamente su tono de voz y su cara seria.\n\n—«Ets molt bonica, eh, però per dins» —le respondo yo por lo bajo tapándome la boca para no soltar la carcajada.\n\nEs imposible no reírse con ella. Mientras se escucha un barullo general en toda la clase, la profesora corta de golpe y suelta:\n\n—##Williams##, fora de classe!\n\n—¿Otra vez? ¿Yo? Lo tuyo es manía, si estaban hablando todos.\n\nEn cierta parte es verdad, todos hablábamos, pero parece que su voz llamativa no solo consigue llamar mi atención sino también la de los profesores. Pienso «pobrecito», pero bueno, el resultado ya está decidido.\n\n##Williams## sale fuera resoplando y la profesora continúa la clase ahora con un ambiente más callado. Al cabo de unos minutos se gira hacia mí y empieza a preguntarme qué tal me había ido el fin de semana. Mientras intento explicarle tranquilamente que había ido al cine, veo por el rabillo del ojo a ##Williams## colándose por la puerta de cuclillas en plan ninja por detrás de la profesora. De repente, cuando llega a su altura, se tira al suelo con cero sigilo y empieza a arrastrarse como un gusano hacia su sitio.\n\nTengo un ojo puesto en la profesora y el otro en un chaval de 1,85 arrastrándose por el suelo sin ningún tipo de vergüenza. Hago la mejor cara de póker de mi vida para no delatarlo ni echarme a reír mientras sigo hablando del cine como si nada. No comprendo cómo la profesora no se entera si ya se percibe un murmullo de risa general y ha avanzado casi 3 metros hacia su sitio arrastrándose como si de una misión secreta se tratara.\n\nEntonces veo a la profesora girarse y encontrárselo tirado en el suelo, sin moverse, como si pensara que quedándose quieto sería invisible o algo.\n\n—__##Williams##!! Fora de classe!__\n\nToda la clase se empieza a reír obviamente y yo no estoy exenta; no sé cómo este chico es capaz de crear situaciones tan surrealistas en un aula de instituto, pienso intentando contener la risa.",
           "completed": false,
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {
             "sec_1": false,
             "sec_2": true,
@@ -336,6 +336,7 @@
           "pov": [],
           "title": "Capitulo 5",
           "body": "",
+          "completed": false,
           "collapsed": false,
           "foldedSections": {}
         },
@@ -411,19 +412,19 @@
           "id": "c_1_p1a",
           "title": "1.ª PARTE · CLASES",
           "subtitle": "Transcurso Primera Parte del Curso",
-          "width": 453
+          "width": 528
         },
         {
           "id": "c_1_pre",
           "title": "2.ª PARTE · CLASES",
           "subtitle": "Transcurso Segunda Parte del Curso",
-          "width": 477
+          "width": 566
         },
         {
           "id": "col_nxy81mw",
           "title": "PRIMERAS CITAS",
           "subtitle": "Citas Iniciales",
-          "width": 493
+          "width": 573
         }
       ],
       "cards": [
@@ -435,11 +436,13 @@
           "pov": [],
           "title": "Capitulo 5",
           "body": "",
+          "completed": false,
           "collapsed": false,
           "foldedSections": {}
         },
         {
           "id": "x_aat03fr",
+          "type": "note",
           "col": "c_1_p1a",
           "color": "blue",
           "pov": [
@@ -448,11 +451,12 @@
           "title": "Madición Inicio Curso",
           "body": "",
           "completed": false,
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         },
         {
           "id": "x_se9dwdk",
+          "type": "note",
           "col": "c_1_p1a",
           "color": "pink",
           "pov": [
@@ -462,11 +466,12 @@
           "title": "Barrio / Gofre Pene",
           "body": "",
           "completed": false,
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         },
         {
           "id": "x_54nxtwx",
+          "type": "note",
           "col": "c_1_p1a",
           "color": "green",
           "pov": [
@@ -475,7 +480,7 @@
           "title": "Mensaje Debate",
           "body": "",
           "completed": false,
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         },
         {
@@ -486,11 +491,13 @@
           "pov": [],
           "title": "Capitulo 6",
           "body": "",
+          "completed": false,
           "collapsed": false,
           "foldedSections": {}
         },
         {
           "id": "x_0e7yxe0",
+          "type": "note",
           "col": "c_1_pre",
           "color": "yellow",
           "pov": [
@@ -500,11 +507,12 @@
           "title": "\"HE GANADO\" Debate / Nueva Etapa",
           "body": "",
           "completed": false,
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         },
         {
           "id": "x_cut3cwz",
+          "type": "note",
           "col": "c_1_pre",
           "color": "orange",
           "pov": [
@@ -514,21 +522,7 @@
           "title": "Cumpleaños Williams",
           "body": "",
           "completed": false,
-          "collapsed": false,
-          "foldedSections": {}
-        },
-        {
-          "id": "x_ls4509d",
-          "col": "c_1_pre",
-          "color": "coral",
-          "pov": [
-            "E",
-            "W"
-          ],
-          "title": "San Valentín",
-          "body": "",
-          "completed": false,
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         },
         {
@@ -539,11 +533,13 @@
           "pov": [],
           "title": "Capitulo 7",
           "body": "",
+          "completed": false,
           "collapsed": false,
           "foldedSections": {}
         },
         {
           "id": "x_f9lwldi",
+          "type": "note",
           "col": "col_nxy81mw",
           "color": "green",
           "pov": [
@@ -552,11 +548,12 @@
           "title": "Saludos Clase / Carnaval",
           "body": "",
           "completed": false,
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         },
         {
           "id": "x_d04pfi0",
+          "type": "note",
           "col": "col_nxy81mw",
           "color": "orange",
           "pov": [
@@ -565,21 +562,37 @@
           "title": "Titanic",
           "body": "",
           "completed": false,
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         },
         {
           "id": "x_yv3qfrk",
+          "type": "note",
           "col": "col_nxy81mw",
           "color": "yellow",
           "pov": [
             "E",
             "W"
           ],
-          "title": "Parque",
+          "title": "Parque Columpio",
           "body": "",
           "completed": false,
-          "collapsed": false,
+          "collapsed": true,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_ls4509d",
+          "type": "note",
+          "col": "c_1_pre",
+          "color": "coral",
+          "pov": [
+            "E",
+            "W"
+          ],
+          "title": "San Valentín",
+          "body": "",
+          "completed": false,
+          "collapsed": true,
           "foldedSections": {}
         }
       ]
@@ -592,7 +605,7 @@
       "columns": [
         {
           "id": "c_n_ver",
-          "title": "VERANO 2023",
+          "title": "CLASE",
           "subtitle": "22 jun - 10 sep 2023"
         },
         {
@@ -611,7 +624,22 @@
           "subtitle": "8 ene - 14 feb 2024"
         }
       ],
-      "cards": []
+      "cards": [
+        {
+          "id": "x_a6z6o22",
+          "col": "c_n_ver",
+          "color": "yellow",
+          "pov": [
+            "W",
+            "E"
+          ],
+          "title": "Patios",
+          "body": "",
+          "completed": false,
+          "collapsed": false,
+          "foldedSections": {}
+        }
+      ]
     }
   ]
 }
