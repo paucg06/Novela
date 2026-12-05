@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T20:56:46.961Z",
+  "updatedAt": "2026-12-05T20:56:55.222Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -320,12 +320,13 @@
           "col": "c_4_p2",
           "color": "green",
           "pov": [
-            "W"
+            "W",
+            "E"
           ],
           "title": "Vela y Williams",
           "body": "",
           "completed": false,
-          "collapsed": true,
+          "collapsed": false,
           "foldedSections": {}
         },
         {
