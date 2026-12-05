@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T21:10:12.178Z",
+  "updatedAt": "2026-12-05T21:10:18.765Z",
   "activeBoardId": "board_1bach",
   "boards": [
     {
@@ -548,7 +548,9 @@
           "id": "x_d04pfi0",
           "col": "col_nxy81mw",
           "color": "orange",
-          "pov": [],
+          "pov": [
+            "E"
+          ],
           "title": "Titanic",
           "body": "",
           "completed": false,
