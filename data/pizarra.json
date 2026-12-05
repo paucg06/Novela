@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T20:47:59.580Z",
+  "updatedAt": "2026-12-05T20:56:24.479Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -83,18 +83,6 @@
           }
         },
         {
-          "id": "chap_hxi3wod",
-          "type": "chapter",
-          "col": "c_4_p1a",
-          "color": "yellow",
-          "pov": [],
-          "title": "Capítulo 2",
-          "body": "",
-          "completed": false,
-          "collapsed": false,
-          "foldedSections": {}
-        },
-        {
           "id": "x_bamaeu2",
           "type": "note",
           "col": "c_4_p1a",
@@ -134,27 +122,11 @@
           "col": "c_4_p1b",
           "color": "yellow",
           "pov": [],
-          "title": "Capitulo 3",
+          "title": "Capítulo 2",
           "body": "",
           "completed": false,
           "collapsed": false,
           "foldedSections": {}
-        },
-        {
-          "id": "x_74n006h",
-          "type": "note",
-          "col": "c_4_p1b",
-          "color": "yellow",
-          "pov": [
-            "W"
-          ],
-          "title": "Cazador de Gatitas",
-          "body": "/* Williams */\nDesde hace tiempo que espero este viaje de fin de curso; a lo largo del año posiblemente ya he conocido a todos y cada uno de mis compañeros de clase. Entre estos nuevos conocidos se encuentran dos chicas que se podría decir que están bastante locas, aunque no deberían ser palabras que salgan de mi boca, ya que sin duda ##Luke## y yo no estamos ni cerca de estar mejor que ellas. Se llaman ##Noah## y ##Samantha##; desde hace tiempo hablamos de todo a la hora del patio, a veces de romance, otras aprovechamos para criticar a ##Ethan## —que también forma parte de este grupo— y otras para hablar de gustos amorosos.\n\nAdemás últimamente a ##Luke## le ha dado por denominarse mi maestro; solo hace que hablar de cómo seducir mujeres y de que me va a enseñar a ser un buen «cazador». No, por si había alguna duda, ##Luke## no tiene pareja y tampoco lo he visto ligar más allá de usar su preciosa carita para atraer a alguna chica desprevenida (creo que ##Samantha## ha sido otra víctima), pero bueno, no me importa, es divertido. Además últimamente estamos incluso hablando de escribir un libro, «El Cazador de Gatitas»; quién sabe, tal vez así no tenga que vender las papeletas para el viaje de fin de curso a mi inocente familia.",
-          "completed": false,
-          "collapsed": true,
-          "foldedSections": {
-            "sec_1": false
-          }
         },
         {
           "id": "x_7stwrsg",
@@ -199,18 +171,6 @@
           "foldedSections": {}
         },
         {
-          "id": "chap_9387dez",
-          "type": "chapter",
-          "col": "c_4_p1b",
-          "color": "yellow",
-          "pov": [],
-          "title": "Capitulo 4",
-          "body": "",
-          "completed": false,
-          "collapsed": false,
-          "foldedSections": {}
-        },
-        {
           "id": "x_2ebj5re",
           "type": "note",
           "col": "c_4_p1b",
@@ -243,32 +203,32 @@
           }
         },
         {
+          "id": "chap_6wdc9r0",
+          "type": "chapter",
+          "col": "c_4_p2",
+          "color": "yellow",
+          "pov": [],
+          "title": "Capitulo 3",
+          "body": "",
+          "completed": false,
+          "collapsed": false,
+          "foldedSections": {}
+        },
+        {
           "id": "x_ucyxobi",
           "type": "note",
-          "col": "c_4_p1b",
+          "col": "c_4_p2",
           "color": "yellow",
           "pov": [
             "E"
           ],
-          "title": "Vuelta Bus",
+          "title": "Vuelta a Clase",
           "body": "/* Evelyn */\nLa vuelta a la rutina después del viaje me deja la cabeza hecha un lío. Paso una semana entera dándole vueltas, intentando convencerme de que es solo la emoción de esos días, hasta que ya no puedo engañarme más, no me saco a ##Williams## de la cabeza y me gusta de verdad.\n\nNecesito soltarlo, así que se lo confieso primero a ##Katelyn## y, poco después, también a ##Ethan## por la confianza que tenemos. Si esperaba algún tipo de apoyo, me equivoco de pleno. \n\n##Ethan## me mira muy serio y me desaconseja totalmente intentar nada con ##Williams##, me dice sin rodeos que es un gilipollas y que no me conviene nada. Entre eso y que en el viaje ya vimos todos cómo miraba a ##Alice##, parece que el universo entero se empeña en decirme que me olvide del tema.",
           "completed": false,
           "collapsed": true,
           "foldedSections": {
             "sec_1": false
           }
-        },
-        {
-          "id": "chap_6wdc9r0",
-          "type": "chapter",
-          "col": "c_4_p2",
-          "color": "yellow",
-          "pov": [],
-          "title": "Capitulo 5",
-          "body": "",
-          "completed": false,
-          "collapsed": false,
-          "foldedSections": {}
         },
         {
           "id": "x_eoh8twc",
@@ -278,7 +238,7 @@
           "pov": [
             "W"
           ],
-          "title": "Presentación Historia",
+          "title": "Alice / Presentación Historia",
           "body": "/* Williams */\nDe vuelta en el instituto toca hacer exposiciones grupales de Historia sobre la Revolución Industrial y el siglo XIX. Me toca salir a exponer con ##Luke## y con Muñoz. Hasta aquí todo normal, si no fuera porque mi dislexia decide activarse al cien por cien justo delante de toda la clase.\n\nEn mi parte del guion tengo que mencionar Sicilia, pero mi cerebro decide que suena mejor «Cilicia» y lo suelto mal. La profesora me corrige con paciencia:\n\n—Venga, ##Williams##, que no es Cilicia, es Sicilia.\n\n—Vale, vale, profe, te prometo que es la última —le digo convencido.\n\nCojo aire, vuelvo a leer la frase… y lo vuelvo a decir exactamente al revés. Para la cuarta o quinta vez ya es imposible mantener la seriedad. Toda la clase está roja llorando de la risa —incluida ##Evelyn## desde su sitio— y hasta la propia profesora acaba descojonándose sin poder dar clase. Al menos me aseguro de que nadie olvide nuestra exposición.",
           "completed": false,
           "collapsed": true,
@@ -320,7 +280,7 @@
           "col": "c_4_p2",
           "color": "yellow",
           "pov": [],
-          "title": "Capitulo 6",
+          "title": "Capitulo 4",
           "body": "",
           "completed": false,
           "collapsed": false,
@@ -362,10 +322,21 @@
           "pov": [
             "W"
           ],
-          "title": "Vela",
+          "title": "Vela y Williams",
           "body": "",
           "completed": false,
           "collapsed": true,
+          "foldedSections": {}
+        },
+        {
+          "id": "chap_cwi4awu",
+          "type": "chapter",
+          "col": "c_4_ver",
+          "color": "yellow",
+          "pov": [],
+          "title": "Capitulo 5",
+          "body": "",
+          "collapsed": false,
           "foldedSections": {}
         },
         {
@@ -379,7 +350,7 @@
           "title": "Cine",
           "body": "",
           "completed": false,
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         },
         {
@@ -394,7 +365,7 @@
           "title": "Playa",
           "body": "",
           "completed": false,
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         },
         {
@@ -409,8 +380,24 @@
           "title": "Bolos",
           "body": "",
           "completed": false,
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
+        },
+        {
+          "id": "x_74n006h",
+          "type": "note",
+          "col": "c_4_p1a",
+          "color": "yellow",
+          "pov": [
+            "W"
+          ],
+          "title": "Cazador de Gatitas",
+          "body": "/* Williams */\nDesde hace tiempo que espero este viaje de fin de curso; a lo largo del año posiblemente ya he conocido a todos y cada uno de mis compañeros de clase. Entre estos nuevos conocidos se encuentran dos chicas que se podría decir que están bastante locas, aunque no deberían ser palabras que salgan de mi boca, ya que sin duda ##Luke## y yo no estamos ni cerca de estar mejor que ellas. Se llaman ##Noah## y ##Samantha##; desde hace tiempo hablamos de todo a la hora del patio, a veces de romance, otras aprovechamos para criticar a ##Ethan## —que también forma parte de este grupo— y otras para hablar de gustos amorosos.\n\nAdemás últimamente a ##Luke## le ha dado por denominarse mi maestro; solo hace que hablar de cómo seducir mujeres y de que me va a enseñar a ser un buen «cazador». No, por si había alguna duda, ##Luke## no tiene pareja y tampoco lo he visto ligar más allá de usar su preciosa carita para atraer a alguna chica desprevenida (creo que ##Samantha## ha sido otra víctima), pero bueno, no me importa, es divertido. Además últimamente estamos incluso hablando de escribir un libro, «El Cazador de Gatitas»; quién sabe, tal vez así no tenga que vender las papeletas para el viaje de fin de curso a mi inocente familia.",
+          "completed": false,
+          "collapsed": true,
+          "foldedSections": {
+            "sec_1": false
+          }
         }
       ]
     },
