@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T21:02:22.831Z",
+  "updatedAt": "2026-12-05T21:03:31.118Z",
   "activeBoardId": "board_1bach",
   "boards": [
     {
@@ -414,15 +414,9 @@
           "width": 453
         },
         {
-          "id": "c_1_nav",
-          "title": "NAVIDAD 2022",
-          "subtitle": "23 dic - 6 ene 2023",
-          "width": 528
-        },
-        {
           "id": "c_1_pre",
-          "title": "ENE - 13 FEB 2023",
-          "subtitle": "9 ene - 13 feb",
+          "title": "2.ª PARTE · CLASES",
+          "subtitle": "Transcurso Segunda Parte del Curso",
           "width": 566
         }
       ],
@@ -462,6 +456,33 @@
             "E"
           ],
           "title": "Mensaje Debate",
+          "body": "",
+          "completed": false,
+          "collapsed": false,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_0e7yxe0",
+          "col": "c_1_pre",
+          "color": "yellow",
+          "pov": [
+            "E",
+            "W"
+          ],
+          "title": "\"HE GANADO\" Debate / Nueva Etapa",
+          "body": "",
+          "completed": false,
+          "collapsed": false,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_cut3cwz",
+          "col": "c_1_pre",
+          "color": "orange",
+          "pov": [
+            "W"
+          ],
+          "title": "Cumpleaños Williams",
           "body": "",
           "completed": false,
           "collapsed": false,
