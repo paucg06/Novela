@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T20:08:18.285Z",
+  "updatedAt": "2026-12-05T20:08:33.264Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -318,10 +318,12 @@
           "type": "note",
           "col": "c_4_p2",
           "color": "yellow",
-          "pov": [],
+          "pov": [
+            "W"
+          ],
           "title": "Llamada Accidental",
           "body": "",
-          "collapsed": true,
+          "collapsed": false,
           "foldedSections": {}
         },
         {
