@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T21:01:37.070Z",
+  "updatedAt": "2026-12-05T21:01:42.586Z",
   "activeBoardId": "board_1bach",
   "boards": [
     {
@@ -432,7 +432,6 @@
           "col": "c_1_p1a",
           "color": "blue",
           "pov": [
-            "E",
             "W"
           ],
           "title": "Madición Inicio Curso",
