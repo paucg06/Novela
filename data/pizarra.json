@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T21:02:19.576Z",
+  "updatedAt": "2026-12-05T21:02:22.831Z",
   "activeBoardId": "board_1bach",
   "boards": [
     {
@@ -459,7 +459,7 @@
           "col": "c_1_p1a",
           "color": "green",
           "pov": [
-            "W"
+            "E"
           ],
           "title": "Mensaje Debate",
           "body": "",
