@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T21:53:35.455Z",
+  "updatedAt": "2026-12-05T21:54:10.257Z",
   "activeBoardId": "board_novios",
   "boards": [
     {
@@ -636,7 +636,20 @@
           "title": "Patios",
           "body": "",
           "completed": false,
-          "collapsed": false,
+          "collapsed": true,
+          "foldedSections": {}
+        },
+        {
+          "id": "x_mwptnz8",
+          "col": "c_n_ver",
+          "color": "orange",
+          "pov": [
+            "E"
+          ],
+          "title": "Alicante",
+          "body": "",
+          "completed": false,
+          "collapsed": true,
           "foldedSections": {}
         }
       ]
