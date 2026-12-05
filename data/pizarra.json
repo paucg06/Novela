@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T20:56:24.479Z",
+  "updatedAt": "2026-12-05T20:56:46.961Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -345,12 +345,12 @@
           "col": "c_4_ver",
           "color": "yellow",
           "pov": [
-            "E"
+            "W"
           ],
           "title": "Cine",
           "body": "",
           "completed": false,
-          "collapsed": true,
+          "collapsed": false,
           "foldedSections": {}
         },
         {
