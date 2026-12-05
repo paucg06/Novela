@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T21:10:18.765Z",
+  "updatedAt": "2026-12-05T21:12:25.812Z",
   "activeBoardId": "board_1bach",
   "boards": [
     {
@@ -423,7 +423,7 @@
           "id": "col_nxy81mw",
           "title": "PRIMERAS CITAS",
           "subtitle": "Citas Iniciales",
-          "width": 467
+          "width": 483
         }
       ],
       "cards": [
@@ -433,7 +433,7 @@
           "col": "c_1_p1a",
           "color": "yellow",
           "pov": [],
-          "title": "Capitulo 1",
+          "title": "Capitulo 5",
           "body": "",
           "collapsed": false,
           "foldedSections": {}
@@ -484,7 +484,7 @@
           "col": "c_1_pre",
           "color": "yellow",
           "pov": [],
-          "title": "Capitulo 2",
+          "title": "Capitulo 6",
           "body": "",
           "collapsed": false,
           "foldedSections": {}
@@ -532,6 +532,17 @@
           "foldedSections": {}
         },
         {
+          "id": "chap_2ow2221",
+          "type": "chapter",
+          "col": "col_nxy81mw",
+          "color": "yellow",
+          "pov": [],
+          "title": "Capitulo 7",
+          "body": "",
+          "collapsed": false,
+          "foldedSections": {}
+        },
+        {
           "id": "x_f9lwldi",
           "col": "col_nxy81mw",
           "color": "green",
@@ -556,6 +567,20 @@
           "completed": false,
           "collapsed": false,
           "foldedSections": {}
+        },
+        {
+          "id": "x_yv3qfrk",
+          "col": "col_nxy81mw",
+          "color": "yellow",
+          "pov": [
+            "E",
+            "W"
+          ],
+          "title": "Parque",
+          "body": "",
+          "completed": false,
+          "collapsed": false,
+          "foldedSections": {}
         }
       ]
     },
@@ -565,11 +590,6 @@
       "subtitle": "14 Feb 2023 - 14 Feb 2024",
       "accent": "#f0abfc",
       "columns": [
-        {
-          "id": "c_n_pas",
-          "title": "PRIMERAS CITAS",
-          "subtitle": "Transcurso Segunda Parte del Curso"
-        },
         {
           "id": "c_n_ver",
           "title": "VERANO 2023",
