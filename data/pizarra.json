@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T20:46:39.840Z",
+  "updatedAt": "2026-12-05T20:47:48.652Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -12,19 +12,19 @@
           "id": "c_4_p1a",
           "title": "1.ª PARTE · CLASES",
           "subtitle": "Transcurso Primera Parte del Curso",
-          "width": 578
+          "width": 586
         },
         {
           "id": "c_4_p1b",
           "title": "VIAJE FIN DE CURSO",
           "subtitle": "Formación Oficial del Grupo de Culos",
-          "width": 569
+          "width": 607
         },
         {
           "id": "c_4_p2",
           "title": "2.ª PARTE · CLASES",
           "subtitle": "Transcurso Segunda Parte del Curso",
-          "width": 470
+          "width": 601
         },
         {
           "id": "c_4_ver",
@@ -373,11 +373,13 @@
           "type": "note",
           "col": "c_4_ver",
           "color": "yellow",
-          "pov": [],
+          "pov": [
+            "E"
+          ],
           "title": "Cine",
           "body": "",
           "completed": false,
-          "collapsed": true,
+          "collapsed": false,
           "foldedSections": {}
         },
         {
@@ -385,11 +387,14 @@
           "type": "note",
           "col": "c_4_ver",
           "color": "blue",
-          "pov": [],
+          "pov": [
+            "E",
+            "W"
+          ],
           "title": "Playa",
           "body": "",
           "completed": false,
-          "collapsed": true,
+          "collapsed": false,
           "foldedSections": {}
         },
         {
