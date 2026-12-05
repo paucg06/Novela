@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T21:12:25.812Z",
+  "updatedAt": "2026-12-05T21:12:36.361Z",
   "activeBoardId": "board_1bach",
   "boards": [
     {
@@ -522,8 +522,8 @@
           "col": "c_1_pre",
           "color": "coral",
           "pov": [
-            "W",
-            "E"
+            "E",
+            "W"
           ],
           "title": "San Valentín",
           "body": "",
