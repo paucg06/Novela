@@ -524,6 +524,19 @@ html, body {
   padding: 0;
 }
 
+.chapter-words-pill {
+  font-size: 10px;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #fde68a;
+  background-color: #1e293b;
+  border: 1px solid #475569;
+  border-radius: 999px;
+  padding: 1px 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .chapter-count-pill {
   font-size: 10px;
   font-weight: 800;

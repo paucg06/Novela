@@ -356,15 +356,18 @@ function renderActiveBoard() {
     });
 
     const chapterChildCounts = new Map();
+    const chapterWordCounts = new Map();
     const chapterAnyExpanded = new Map();
     let activeChapId = null;
     list.forEach(c => {
       if (c.type === 'chapter') {
         activeChapId = c.id;
         chapterChildCounts.set(c.id, 0);
+        chapterWordCounts.set(c.id, 0);
         chapterAnyExpanded.set(c.id, false);
       } else if (activeChapId) {
         chapterChildCounts.set(activeChapId, (chapterChildCounts.get(activeChapId) || 0) + 1);
+        chapterWordCounts.set(activeChapId, (chapterWordCounts.get(activeChapId) || 0) + countCardWords(c.body));
         if (!c.collapsed) chapterAnyExpanded.set(activeChapId, true);
       }
     });
@@ -374,12 +377,14 @@ function renderActiveBoard() {
       if (card.type === 'chapter') {
         currentChapterId = card.id;
         const cnt = chapterChildCounts.get(card.id) || 0;
+        const chapWords = chapterWordCounts.get(card.id) || 0;
         const anyOpen = chapterAnyExpanded.get(card.id);
         return `
           <article class="chapter-divider-card" data-card-id="${card.id}">
             <span class="drag-handle card-grip" style="color:rgba(248,250,252,0.75);" data-drag-card="${card.id}" title="Mover separador">${SVG.grip}</span>
             <span class="chapter-div-tag">CAP</span>
             <textarea data-edit-field="title" data-id="${card.id}" data-min-h="18" rows="1" placeholder="Nombre del capitulo..." class="auto-field chapter-div-inp chalk-font">${esc(card.title)}</textarea>
+            <span class="chapter-words-pill" data-chapter-words="${card.id}" title="${chapWords} palabras en este capitulo">${chapWords} pal.</span>
             <span class="chapter-count-pill" title="Posits en este capitulo">${cnt}</span>
             ${cnt > 0 ? `<button type="button" data-action="toggle-chapter-group" data-id="${card.id}" class="card-act-btn" title="${anyOpen ? 'Plegar posits del capitulo' : 'Desplegar posits del capitulo'}">${anyOpen ? SVG.minus : SVG.expand}</button>` : ''}
             <button type="button" data-action="del" data-id="${card.id}" class="card-act-btn danger" title="Quitar separador">${SVG.close}</button>
@@ -479,18 +484,41 @@ function renderActiveBoard() {
       const baseSections = initialParsed.sections;
       const targetIdx = baseSections.findIndex(s => s.key === editingSection.secKey);
 
+      const refreshCardAndChapterWordCounts = () => {
+        if (!card) return;
+        const wcEl = boardEl.querySelector(`[data-word-count="${card.id}"]`);
+        if (wcEl) {
+          const wc = countCardWords(card.body);
+          wcEl.textContent = `${wc} pal.`;
+          wcEl.title = `${wc} palabras`;
+        }
+        const colCards = boardObj.cards.filter(c => c.col === card.col);
+        let curChap = null;
+        const totals = new Map();
+        colCards.forEach(c => {
+          if (c.type === 'chapter') {
+            curChap = c.id;
+            totals.set(curChap, 0);
+          } else if (curChap) {
+            totals.set(curChap, (totals.get(curChap) || 0) + countCardWords(c.body));
+          }
+        });
+        totals.forEach((tot, chapId) => {
+          const el = boardEl.querySelector(`[data-chapter-words="${chapId}"]`);
+          if (el) {
+            el.textContent = `${tot} pal.`;
+            el.title = `${tot} palabras en este capitulo`;
+          }
+        });
+      };
+
       const commitSection = (allowEmptyHeading = true) => {
         if (!card) return;
         if (editingSection.secKey === 'intro') {
           const taIntro = secWrap.querySelector('textarea[data-edit-sec-intro]');
           if (taIntro) {
             card.body = serializeBodySections(taIntro.value, baseSections, allowEmptyHeading);
-            const wcEl = boardEl.querySelector(`[data-word-count="${card.id}"]`);
-            if (wcEl) {
-              const wc = countCardWords(card.body);
-              wcEl.textContent = `${wc} pal.`;
-              wcEl.title = `${wc} palabras`;
-            }
+            refreshCardAndChapterWordCounts();
             saveLocal();
           }
           return;
@@ -507,12 +535,7 @@ function renderActiveBoard() {
             };
           });
           card.body = serializeBodySections(baseIntro, updated, allowEmptyHeading);
-          const wcEl = boardEl.querySelector(`[data-word-count="${card.id}"]`);
-          if (wcEl) {
-            const wc = countCardWords(card.body);
-            wcEl.textContent = `${wc} pal.`;
-            wcEl.title = `${wc} palabras`;
-          }
+          refreshCardAndChapterWordCounts();
           saveLocal();
         }
       };
