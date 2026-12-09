@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-09T10:45:10.408Z",
-  "activeBoardId": "board_1bach",
+  "updatedAt": "2026-12-09T10:47:48.683Z",
+  "activeBoardId": "board_novios",
   "boards": [
     {
       "id": "board_4eso",
@@ -611,22 +611,25 @@
           "id": "c_n_ver",
           "title": "CLASE",
           "subtitle": "22 jun - 10 sep 2023",
-          "width": 359
+          "width": 482
         },
         {
           "id": "c_n_2b1",
           "title": "2.º BACH · SEP - DIC",
-          "subtitle": "11 sep - 22 dic 2023"
+          "subtitle": "11 sep - 22 dic 2023",
+          "width": 489
         },
         {
           "id": "c_n_nav",
           "title": "NAVIDAD 2023",
-          "subtitle": "23 dic - 7 ene 2024"
+          "subtitle": "23 dic - 7 ene 2024",
+          "width": 420
         },
         {
           "id": "c_n_end",
           "title": "ENE - 14 FEB 2024",
-          "subtitle": "8 ene - 14 feb 2024"
+          "subtitle": "8 ene - 14 feb 2024",
+          "width": 436
         }
       ],
       "cards": [
