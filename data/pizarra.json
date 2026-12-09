@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T10:40:20.948Z",
+  "updatedAt": "2026-12-09T10:44:53.567Z",
   "activeBoardId": "board_4eso",
   "boards": [
     {
@@ -12,25 +12,25 @@
           "id": "c_4_p1a",
           "title": "1.ª PARTE · CLASES",
           "subtitle": "Transcurso Primera Parte del Curso",
-          "width": 390
+          "width": 447
         },
         {
           "id": "c_4_p1b",
           "title": "VIAJE FIN DE CURSO",
           "subtitle": "Formación Oficial del Grupo de Culos",
-          "width": 428
+          "width": 464
         },
         {
           "id": "c_4_p2",
           "title": "2.ª PARTE · CLASES",
           "subtitle": "Transcurso Segunda Parte del Curso",
-          "width": 428
+          "width": 468
         },
         {
           "id": "c_4_ver",
           "title": "VERANO 2022",
           "subtitle": "18 jun - 11 sep 2022",
-          "width": 403
+          "width": 449
         }
       ],
       "cards": [
@@ -139,8 +139,10 @@
           "title": "Preparación Viaje de Fin / Llegada",
           "body": "/* Evelyn */\nMañana es el viaje de fin de curso, y tengo bastantes ganas la verdad, creo que es la forma perfecta para desconectar de las clases y poder relajarme fuera de los libros de historia, matemáticas o física. Además desde hace un tiempo que me muevo con un nuevo grupo con el que por fin siento que encajo de verdad. Las clases siguen como siempre, esta semana han echado solo una vez fuera de clase a  ##Williams## creo que es su record personal, se nota que también está ilusionado con el viaje de fin de curso y no tiene ganas de tener problemas tan cerca del viaje. Últimamente paso los patios con ##Alice##, Marta y ##Lucy## son bastante divertidos y me siento cómoda, por fin tengo mi grupo de amigas y alejado de ##Katelyn## es bastante liberador no formar parte de todo lo que conforma mi hermana. \n\nRecientemente al salir al patio a veces veo a ##Williams## y con ##Luke##, se pasán los patios hablando con su nuevo grupo . Llevo varios días pensando en que me voy a llevar al viaje por lo que he mirado parece que durante los 4 días va a hacer bastante frío, además también han dicho que habrán días con actividades acuáticas hasta hay un día de spa. \n\nAsí que cuando subimos al autobús de ida doy por hecho que voy a pasar todo el viaje pegada a ellas y compartiendo habitación.\n\nEl problema llega en cuanto pisamos el albergue. No nos habían dicho de cuántas plazas eran las habitaciones hasta ese mismo momento y, entre que mis amigas se reparten rápido y que yo llevaba el neceser compartido con mi hermana, me quedo fuera de su habitación. Al final me toca meterme con ##Katelyn##, ##Noah##, ##Samantha## y otra chica de clase.\n\nAl principio me fastidia bastante porque con ##Noah## y ##Samantha## apenas había tenido trato en todo el curso. Pero, para mi sorpresa, en cuestión de horas me caen genial y cogemos muchísima confianza. Sin saberlo, ese cambio de habitación a última hora acaba siendo lo que me acerca al otro grupo: al estar con ellas, empiezo a juntarme mucho más con ##Luke##, ##Ethan## y, cómo no, con ##Williams##.",
           "completed": false,
-          "collapsed": false,
-          "foldedSections": {}
+          "collapsed": true,
+          "foldedSections": {
+            "sec_1": false
+          }
         },
         {
           "id": "x_hne5zwp",
@@ -154,7 +156,9 @@
           "body": "/* Evelyn */\nEn este viaje pasamos casi tantas horas metidos en el autobús yendo de excursión en excursión como fuera de él, y al final nuestros grupos acaban mezclándose en los asientos formando una especie de cuadrado: yo voy con Marta, cerca están ##Alice## y Lucía, justo delante se sientan ##Williams## y ##Luke##, y a nuestro lado van ##Noah##, ##Samantha##, ##Katelyn## y ##Ethan##.\n\nEntre charla y charla acabamos hablando de libros y de personajes atractivos, hasta que ##Williams## se gira y me pregunta cuál es mi tipo de chico. La ironía es que, entre las risas de estos días, me estoy empezando a fijar en él más de la cuenta; pero cuando me pregunta me sale el piloto automático de lectora y suelto la descripción más opuesta a él que existe: alto, moreno, misterioso, sarcástico pero divertido. Vamos, el típico personaje de portada de libro que no tiene nada que ver con un rubio escandaloso.\n\nCuando le devolvemos la pregunta a él, lo primero que suelta sin filtro ninguno es:\n\n—Un buen culo.\n\nNos reímos todas llamándole salido mientras él intenta arreglarlo añadiendo el resto de requisitos: una chica bajita, con el pelo largo y con carácter. Me quedo mirándolo por dentro pensando: «Soy bajita, llevo el pelo casi por la cintura y tengo mala hostia desde que nací… me acabas de describir a mí, abre los ojos». Obviamente él ni se entera. Pero la frase se vuelve mítica al instante y, sumada a la broma interna que ya arrastraban los chicos, sirve para bautizar el grupo de WhatsApp que creamos ahí mismo los que estamos juntos en el viaje: «¡Viva los Culos!».",
           "completed": false,
           "collapsed": true,
-          "foldedSections": {}
+          "foldedSections": {
+            "sec_1": false
+          }
         },
         {
           "id": "x_hz0dk3m",
