@@ -640,12 +640,12 @@ function extractLiveEditorText(root) {
       out += node.nodeValue || '';
       return;
     }
-    if (node.nodeType !== Node.ELEMENT_NODE) return;
-    if (node.tagName === 'BR') {
+    if (node.nodeType !== Node.ELEMENT_NODE && node.nodeType !== Node.DOCUMENT_FRAGMENT_NODE) return;
+    if (node.nodeType === Node.ELEMENT_NODE && node.tagName === 'BR') {
       if (!node.hasAttribute('data-sentinel')) out += '\n';
       return;
     }
-    const isBlock = node !== root && (node.tagName === 'DIV' || node.tagName === 'P');
+    const isBlock = node !== root && node.nodeType === Node.ELEMENT_NODE && (node.tagName === 'DIV' || node.tagName === 'P');
     if (isBlock && out.length > 0 && !out.endsWith('\n')) out += '\n';
     node.childNodes.forEach(walk);
   };
@@ -871,9 +871,12 @@ function renderFullEditor() {
     card.body = newText;
     saveLocal();
     if (fullEd) {
+      const pane = fullEd.closest('.full-pane');
+      const prevScroll = pane ? pane.scrollTop : 0;
       fullEd.classList.toggle('is-empty', !newText);
       fullEd.innerHTML = formatLiveEditorHtml(newText);
       setLiveEditorOffsets(fullEd, caretStart, caretEnd);
+      if (pane) pane.scrollTop = prevScroll;
     }
     const pv = document.getElementById('full-preview-box');
     if (pv) pv.innerHTML = renderFormattedBody(card, { readOnlyPreview: true });
