@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-05T22:30:18.789Z",
-  "activeBoardId": "board_1bach",
+  "updatedAt": "2026-12-09T09:27:34.591Z",
+  "activeBoardId": "board_4eso",
   "boards": [
     {
       "id": "board_4eso",
@@ -137,9 +137,9 @@
             "E"
           ],
           "title": "Preparación Viaje de Fin / Llegada",
-          "body": "/* Evelyn */\nLlevo semanas esperando el viaje de fin de curso, sobre todo porque desde hace un tiempo me muevo en un grupo nuevo con el que por fin siento que encajo de verdad. Entre ##Alice##, Marta y Lucía me lo paso genial y me siento cómoda, así que cuando subimos al autobús de ida doy por hecho que voy a pasar todo el viaje pegada a ellas y compartiendo habitación.\n\nEl problema llega en cuanto pisamos el albergue. No nos habían dicho de cuántas plazas eran las habitaciones hasta ese mismo momento y, entre que mis amigas se reparten rápido y que yo llevaba el neceser compartido con mi hermana, me quedo fuera de su habitación. Al final me toca meterme con ##Katelyn##, ##Noah##, ##Samantha## y otra chica de clase.\n\nAl principio me fastidia bastante porque con ##Noah## y ##Samantha## apenas había tenido trato en todo el curso. Pero, para mi sorpresa, en cuestión de horas me caen genial y cogemos muchísima confianza. Sin saberlo, ese cambio de habitación a última hora acaba siendo lo que me acerca al otro grupo: al estar con ellas, empiezo a juntarme mucho más con ##Luke##, ##Ethan## y, cómo no, con ##Williams##.",
+          "body": "/* Evelyn */\nMañana es el viaje de fin de curso, desde hace un tiempo que me muevo con un grupo nuevo con el que por fin siento que encajo de verdad. Los patios y clases con ##Alice##, Marta y Lucía  son bastante divertidos y me siento cómoda, por fin tengo mi grupo de amigas independiente y alejado de ##Katelyn## es bastante liberador no formar parte de todo lo que conforma mi hermana. Además dentro de poco se acerca el viaje de fin de curso tengo bastantes ganas la verdad, creo que es la forma perfecta para desconectar de las clases y poder relajarme fuera de los libros de historia, matemáticas o física. Llevo varios días pensando en que me voy a llevar al viaje por lo que he mirado parece que durante los 4 días va a hacer bastante frío, además también han dicho que habrán días con actividades acuáticas hasta hay un día de spa. \n\nAsí que cuando subimos al autobús de ida doy por hecho que voy a pasar todo el viaje pegada a ellas y compartiendo habitación.\n\nEl problema llega en cuanto pisamos el albergue. No nos habían dicho de cuántas plazas eran las habitaciones hasta ese mismo momento y, entre que mis amigas se reparten rápido y que yo llevaba el neceser compartido con mi hermana, me quedo fuera de su habitación. Al final me toca meterme con ##Katelyn##, ##Noah##, ##Samantha## y otra chica de clase.\n\nAl principio me fastidia bastante porque con ##Noah## y ##Samantha## apenas había tenido trato en todo el curso. Pero, para mi sorpresa, en cuestión de horas me caen genial y cogemos muchísima confianza. Sin saberlo, ese cambio de habitación a última hora acaba siendo lo que me acerca al otro grupo: al estar con ellas, empiezo a juntarme mucho más con ##Luke##, ##Ethan## y, cómo no, con ##Williams##.",
           "completed": false,
-          "collapsed": true,
+          "collapsed": false,
           "foldedSections": {}
         },
         {
@@ -606,7 +606,8 @@
         {
           "id": "c_n_ver",
           "title": "CLASE",
-          "subtitle": "22 jun - 10 sep 2023"
+          "subtitle": "22 jun - 10 sep 2023",
+          "width": 359
         },
         {
           "id": "c_n_2b1",
@@ -627,6 +628,7 @@
       "cards": [
         {
           "id": "x_a6z6o22",
+          "type": "note",
           "col": "c_n_ver",
           "color": "yellow",
           "pov": [
@@ -641,6 +643,7 @@
         },
         {
           "id": "x_mwptnz8",
+          "type": "note",
           "col": "c_n_ver",
           "color": "orange",
           "pov": [
