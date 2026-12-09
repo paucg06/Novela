@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-09T10:44:53.567Z",
-  "activeBoardId": "board_4eso",
+  "updatedAt": "2026-12-09T10:45:10.408Z",
+  "activeBoardId": "board_1bach",
   "boards": [
     {
       "id": "board_4eso",
@@ -416,19 +416,19 @@
           "id": "c_1_p1a",
           "title": "1.ª PARTE · CLASES",
           "subtitle": "Transcurso Primera Parte del Curso",
-          "width": 528
+          "width": 586
         },
         {
           "id": "c_1_pre",
           "title": "2.ª PARTE · CLASES",
           "subtitle": "Transcurso Segunda Parte del Curso",
-          "width": 566
+          "width": 631
         },
         {
           "id": "col_nxy81mw",
           "title": "PRIMERAS CITAS",
           "subtitle": "Citas Iniciales",
-          "width": 573
+          "width": 623
         }
       ],
       "cards": [
