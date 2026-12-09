@@ -660,43 +660,18 @@ function getLiveEditorOffsets(root) {
     return { start: len, end: len };
   }
   const range = sel.getRangeAt(0);
-  const measureTo = (targetNode, targetOffset) => {
-    let count = 0;
-    let done = false;
-    const walk = (node) => {
-      if (done) return;
-      if (node === targetNode) {
-        if (node.nodeType === Node.TEXT_NODE) {
-          count += Math.min(targetOffset, (node.nodeValue || '').length);
-        } else {
-          for (let i = 0; i < targetOffset && i < node.childNodes.length; i++) {
-            count += extractLiveEditorText(node.childNodes[i]).length;
-          }
-        }
-        done = true;
-        return;
-      }
-      if (node.nodeType === Node.TEXT_NODE) {
-        count += (node.nodeValue || '').length;
-        return;
-      }
-      if (node.nodeType !== Node.ELEMENT_NODE) return;
-      if (node.tagName === 'BR') {
-        if (!node.hasAttribute('data-sentinel')) count += 1;
-        return;
-      }
-      const isBlock = node !== root && (node.tagName === 'DIV' || node.tagName === 'P');
-      if (isBlock && count > 0) count += 1;
-      for (const child of node.childNodes) {
-        walk(child);
-        if (done) return;
-      }
-    };
-    walk(root);
-    return count;
+  const measureOffset = (container, offset) => {
+    try {
+      const pre = document.createRange();
+      pre.selectNodeContents(root);
+      pre.setEnd(container, offset);
+      return extractLiveEditorText(pre.cloneContents()).length;
+    } catch (e) {
+      return extractLiveEditorText(root).length;
+    }
   };
-  const a = measureTo(range.startContainer, range.startOffset);
-  const b = range.collapsed ? a : measureTo(range.endContainer, range.endOffset);
+  const a = measureOffset(range.startContainer, range.startOffset);
+  const b = range.collapsed ? a : measureOffset(range.endContainer, range.endOffset);
   return { start: Math.min(a, b), end: Math.max(a, b) };
 }
 
@@ -923,6 +898,25 @@ function renderFullEditor() {
       syncEditorRender(nextText, start, end);
     });
 
+    fullEd.addEventListener('beforeinput', e => {
+      if (isComposing) return;
+      const { start, end } = getLiveEditorOffsets(fullEd);
+      if (start === end) return;
+      const cur = card.body || '';
+      if (e.inputType === 'insertText' && typeof e.data === 'string') {
+        e.preventDefault();
+        pushEditorUndo(cur, start, true);
+        const nextText = cur.slice(0, start) + e.data + cur.slice(end);
+        syncEditorRender(nextText, start + e.data.length);
+      } else if (e.inputType === 'deleteContentBackward' || e.inputType === 'deleteContentForward' || e.inputType === 'deleteByCut') {
+        if (e.inputType === 'deleteByCut') return;
+        e.preventDefault();
+        pushEditorUndo(cur, start, true);
+        const nextText = cur.slice(0, start) + cur.slice(end);
+        syncEditorRender(nextText, start);
+      }
+    });
+
     fullEd.addEventListener('input', () => {
       if (isComposing) return;
       const { start, end } = getLiveEditorOffsets(fullEd);
@@ -933,8 +927,10 @@ function renderFullEditor() {
 
     fullEd.addEventListener('keydown', e => {
       const mod = e.ctrlKey || e.metaKey;
-      if (mod && !e.shiftKey && e.key.toLowerCase() === 'z') {
+      const k = e.key.toLowerCase();
+      if (mod && !e.shiftKey && k === 'z') {
         e.preventDefault();
+        e.stopPropagation();
         if (!editorUndoStack.length) return;
         const curOff = getLiveEditorOffsets(fullEd).start;
         editorRedoStack.push({ text: card.body || '', offset: curOff });
@@ -942,13 +938,19 @@ function renderFullEditor() {
         syncEditorRender(prev.text, prev.offset);
         return;
       }
-      if (mod && (e.key.toLowerCase() === 'y' || (e.shiftKey && e.key.toLowerCase() === 'z'))) {
+      if (mod && (k === 'y' || (e.shiftKey && k === 'z'))) {
         e.preventDefault();
+        e.stopPropagation();
         if (!editorRedoStack.length) return;
         const curOff = getLiveEditorOffsets(fullEd).start;
         editorUndoStack.push({ text: card.body || '', offset: curOff });
         const next = editorRedoStack.pop();
         syncEditorRender(next.text, next.offset);
+        return;
+      }
+      if (mod && (k === 'b' || k === 'i' || k === 'u')) {
+        e.preventDefault();
+        e.stopPropagation();
         return;
       }
       if (e.key === 'Enter') {
@@ -1905,8 +1907,10 @@ document.getElementById('btn-lock-app').addEventListener('click', () => {
 
 // Keyboard Undo/Redo
 document.addEventListener('keydown', e => {
-  const tag = document.activeElement ? document.activeElement.tagName : '';
-  const isTyping = (tag === 'INPUT' || tag === 'TEXTAREA') && !document.activeElement.readOnly;
+  if (fullEditorCardId) return;
+  const active = document.activeElement;
+  const tag = active ? active.tagName : '';
+  const isTyping = ((tag === 'INPUT' || tag === 'TEXTAREA') && !active.readOnly) || Boolean(active && active.isContentEditable);
   if (isTyping) return;
   if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z') {
     e.preventDefault();
