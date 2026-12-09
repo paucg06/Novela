@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-09T23:41:40.218Z",
-  "activeBoardId": "board_4eso",
+  "updatedAt": "2026-12-09T23:45:45.752Z",
+  "activeBoardId": "board_novios",
   "boards": [
     {
       "id": "board_4eso",
@@ -540,7 +540,7 @@
             "E",
             "W"
           ],
-          "title": "San Valentín",
+          "title": "San Valentín Innolvidable",
           "body": "",
           "completed": false,
           "collapsed": true,
@@ -580,7 +580,7 @@
           "pov": [
             "E"
           ],
-          "title": "Titanic",
+          "title": "El Titanic en 3D",
           "body": "/* Evelyn */\n- Primera cita oficial: ##Williams## la recoge en su portal bajo la lluvia (bromas del paraguas compartido y el pelo encrespado).\n- Ven *Titanic* en 3D en el cine Odeón (gafas clavadas en la nariz y una señora cotilla mirando desde la butaca de al lado).\n- ##Evelyn## cumple su ilusión de apoyar la cabeza en el hombro de ##Williams##, dejándolo totalmente trastocado.\n- Cenan juntos y vuelven paseando sin prisas hasta medianoche; nace la broma recurrente de celos con Jack Dawson.",
           "completed": false,
           "collapsed": true,
@@ -765,13 +765,15 @@
           "col": "c_n_pascua",
           "color": "pink",
           "pov": [
-            "E"
+            "W"
           ],
           "title": "Reto de los Delantales",
           "body": "/* Evelyn */\n- Cumplen la recompensa pactada por el contador de los «Ah bueno»: quedarse solos en el piso para cocinar crepes de Nocilla llevando puestos únicamente delantales graciosos.\n- Siguen una receta del libro de francés de ##Evelyn## (con báscula nueva comprada por ##Williams##). Ella lleva debajo solo un tanga y luce la marca del bronceado en la cadera, lo que distrae completamente a ##Williams## toda la noche.\n- Hacen crepes con formas de «arte abstracto» (un corazón y un oso-hamburguesa), ##Williams## despega las crepes con los dedos haciéndose el chef y ##Evelyn## le quema sin querer con la sartén.\n- Al volver a casa, ##Williams## manda foto de las crepes a su madre como prueba y ella no se cree que las haya hecho él.",
           "completed": false,
-          "collapsed": true,
-          "foldedSections": {}
+          "collapsed": false,
+          "foldedSections": {
+            "sec_1": false
+          }
         },
         {
           "id": "x_kt19wka",
