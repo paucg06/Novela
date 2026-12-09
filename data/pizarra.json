@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-09T23:11:50.180Z",
-  "activeBoardId": "board_novios",
+  "updatedAt": "2026-12-09T23:15:06.489Z",
+  "activeBoardId": "board_1bach",
   "boards": [
     {
       "id": "board_4eso",
@@ -29,7 +29,7 @@
         {
           "id": "c_4_ver",
           "title": "VERANO 2022",
-          "subtitle": "18 jun - 11 sep 2022",
+          "subtitle": "Vacaciones de Verano",
           "width": 449
         }
       ],
@@ -625,26 +625,26 @@
       "columns": [
         {
           "id": "c_n_pascua",
-          "title": "1.º BACH",
-          "subtitle": "Pascua y recta final de curso",
+          "title": "3.ª PARTE · CLASES",
+          "subtitle": "Transcurso Recta Final de Curso",
           "width": 370
         },
         {
           "id": "c_n_ver",
           "title": "VERANO 2023",
-          "subtitle": "18 jun - 10 sep 2023",
+          "subtitle": "Vacaciones de Verano",
           "width": 360
         },
         {
           "id": "c_n_2b1",
-          "title": "2.º BACH · SEP - NOV",
-          "subtitle": "11 sep - 30 nov 2023",
+          "title": "2.º BACH · INICIO",
+          "subtitle": "Transcurso Primera Parte del Curso",
           "width": 360
         },
         {
           "id": "c_n_nav",
-          "title": "DICIEMBRE Y FIN DE AÑO",
-          "subtitle": "Dic 2023 - 1 Ene 2024",
+          "title": "VACACIONES NAVIDAD",
+          "subtitle": "Navidad",
           "width": 360
         }
       ],
@@ -979,7 +979,7 @@
           "title": "Vez Especial",
           "body": "",
           "completed": false,
-          "collapsed": false,
+          "collapsed": true,
           "foldedSections": {}
         }
       ]
